@@ -1,0 +1,212 @@
+[
+  {
+    "id": "1",
+    "name": "American Football",
+    "category": "American Football",
+    "image": "/images/web-imgs/American-football-HL-AF-101.png",
+    "item-code": "HL-AF-101"
+  },
+  {
+    "id": "2",
+    "name": "Baseball",
+    "category": "Baseball",
+    "image": "/images/web-imgs/Baseball-HL-BS-101.png",
+    "item-code": "HL-BS-101"
+  },
+  {
+    "id": "3",
+    "name": "Basketball",
+    "category": "Basketball",
+    "image": "/images/web-imgs/Basketball-HL-BK-101.png",
+    "item-code": "HL-BK-101"
+  },
+  {
+    "id": "4",
+    "name": "Bomber Jacket",
+    "category": "Bomber Jackets",
+    "image": "/images/web-imgs/Bomber-jacket-HL-BJ-101.png",
+    "item-code": "HL-BJ-101"
+  },
+  {
+    "id": "5",
+    "name": "Ladies Capri Legging",
+    "category": "Ladies Capri Legging",
+    "image": "/images/web-imgs/HL-CL-101.png",
+    "item-code": "HL-LC-101"
+  },
+  {
+    "id": "6",
+    "name": "Ladies Gym Crop Top",
+    "category": "Ladies Gym Crop Top",
+    "image": "/images/web-imgs/HL-CT-101.png",
+    "item-code": "HL-CT-101"
+  },
+  {
+    "id": "7",
+    "name": "Ladies Gym Bra",
+    "category": "Ladies Gym Bra",
+    "image": "/images/web-imgs/HL-GB-101.png",
+    "item-code": "HL-GB-101"
+  },
+  {
+    "id": "8",
+    "name": "Men Gym Short",
+    "category": "Men Gym Short",
+    "image": "/images/web-imgs/HL-GS-101.png",
+    "item-code": "HL-GS-101"
+  },
+  {
+    "id": "9",
+    "name": "Women Gym Short",
+    "category": "Women Gym Short",
+    "image": "/images/web-imgs/HL-GS-201.png",
+    "item-code": "HL-GS-201"
+  },
+  {
+    "id": "10",
+    "name": "Ice Hockey",
+    "category": "Ice Hockey",
+    "image": "/images/web-imgs/HL-IH-101.png",
+    "item-code": "HL-IH-101"
+  },
+  {
+    "id": "11",
+    "name": "Lacrosse",
+    "category": "Lacrosse",
+    "image": "/images/web-imgs/HL-LC-101.png",
+    "item-code": "HL-LC-101"
+  },
+  {
+    "id": "12",
+    "name": "Ladies Long Legging",
+    "category": "Ladies Long Legging",
+    "image": "/images/web-imgs/HL-LL-101.png",
+    "item-code": "HL-LL-101"
+  },
+  {
+    "id": "13",
+    "name": "Puffer Jacket",
+    "category": "Puffer Jacket",
+    "image": "/images/web-imgs/HL-PJ-101.png",
+    "item-code": "HL-PJ-101"
+  },
+  {
+    "id": "14",
+    "name": "Polo Shirt",
+    "category": "Polo Shirt",
+    "image": "/images/web-imgs/HL-PS-101.png",
+    "item-code": "HL-PS-101"
+  },
+  {
+    "id": "15",
+    "name": "Men Gym Rag Top",
+    "category": "Men Gym Rag Top",
+    "image": "/images/web-imgs/HL-RT-101.png",
+    "item-code": "HL-RT-101"
+  },
+  {
+    "id": "16",
+    "name": "Soccer/Football",
+    "category": "Soccer",
+    "image": "/images/web-imgs/HL-SC-101.png",
+    "item-code": "HL-SC-101"
+  },
+  {
+    "id": "17",
+    "name": "Sports Hoodie",
+    "category": "Sports Hoodie",
+    "image": "/images/web-imgs/HL-SH-101.png",
+    "item-code": "HL-SH-101"
+  },
+  {
+    "id": "18",
+    "name": "Softshell Jacket",
+    "category": "Softshell Jacket",
+    "image": "/images/web-imgs/HL-SJ-101.png",
+    "item-code": "HL-SJ-101"
+  },
+  {
+    "id": "19",
+    "name": "Gym Singlet Men",
+    "category": "Gym Singlet Men",
+    "image": "/images/web-imgs/HL-SM-101.png",
+    "item-code": "HL-SM-101"
+  },
+  {
+    "id": "20",
+    "name": "Sports Short",
+    "category": "Sports Short",
+    "image": "/images/web-imgs/HL-SR-101.png",
+    "item-code": "HL-SR-101"
+  },
+  {
+    "id": "21",
+    "name": "Sweatsuit",
+    "category": "Sweatsuit",
+    "image": "/images/web-imgs/HL-SS-101.png",
+    "item-code": "HL-SS-101"
+  },
+  {
+    "id": "22",
+    "name": "T-Shirt",
+    "category": "T-Shirt",
+    "image": "/images/web-imgs/HL-ST-101.png",
+    "item-code": "HL-ST-101"
+  },
+  {
+    "id": "23",
+    "name": "Sports Trouser",
+    "category": "Sports Trouser",
+    "image": "/images/web-imgs/HL-TR-101.png",
+    "item-code": "HL-TR-101"
+  },
+  {
+    "id": "24",
+    "name": "Tracksuit",
+    "category": "Tracksuit",
+    "image": "/images/web-imgs/HL-TS-101.png",
+    "item-code": "HL-TS-101"
+  },
+  {
+    "id": "25",
+    "name": "Men Gym Tank Top",
+    "category": "Men Gym Tank Top",
+    "image": "/images/web-imgs/HL-TT-101.png",
+    "item-code": "HL-TT-101"
+  },
+  {
+    "id": "26",
+    "name": "Women Gym Tank Top",
+    "category": "Women Gym Tank Top",
+    "image": "/images/web-imgs/HL-TT-201.png",
+    "item-code": "HL-TT-201"
+  },
+  {
+    "id": "27",
+    "name": "Vollyball",
+    "category": "Vollyball",
+    "image": "/images/web-imgs/HL-VB-101.png",
+    "item-code": "HL-VB-101"
+  },
+  {
+    "id": "28",
+    "name": "Varsity Jacket",
+    "category": "Varsity Jacket",
+    "image": "/images/web-imgs/HL-VJ-101.png",
+    "item-code": "HL-VJ-101"
+  },
+  {
+    "id": "29",
+    "name": "Ladies Yoga Wear",
+    "category": "Ladies Yoga Wear",
+    "image": "/images/web-imgs/HL-YW-101.png",
+    "item-code": "HL-YW-101"
+  },
+  {
+    "id": "30",
+    "name": "Rugby",
+    "category": "Rugby",
+    "image": "/images/web-imgs/Rugby-HL-RB-101.png",
+    "item-code": "HL-RB-101"
+  }
+]

@@ -1,27 +1,31 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar"; // Adjust this import if yours is different!
+import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
 
-// --- THE SEO & LINK PREVIEW MAGIC ---
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.helanza.com"), // <-- ADD THIS EXACT LINE
+  metadataBase: new URL("https://www.helanza.com"),
   title: "Helanza Ind. | Custom Apparel Manufacturing",
   description:
     "Your direct OEM/ODM factory partner in Sialkot, Pakistan. We specialize in custom tracksuits, sports uniforms, and premium fitness wear.",
+
+  // --- GOOGLE VERIFICATION ADDED HERE ---
+  verification: {
+    google: "DOdvTq_nPaxp3HgfOmLET1ItYx0ob1cpwlWaB7GIDv0",
+  },
+  // ---------------------------------------
+
   openGraph: {
     title: "Helanza Ind. | Custom Apparel Manufacturing",
     description:
       "Direct OEM/ODM factory in Sialkot, Pakistan. High-quality custom activewear and uniforms.",
-    url: "https://www.helanza.com", // Change this when you get your real domain!
+    url: "https://www.helanza.com",
     siteName: "Helanza Ind.",
     images: [
       {
-        // This is the image WhatsApp will show!
         url: "/images/social-preview.png",
         width: 1200,
         height: 630,
@@ -43,11 +47,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <Navbar />
         {children}
-        {/* We can add your Footer here later! */}
-        {/* 7. FOOTER */}
-        <div>
-          <Footer />
-        </div>
+        <Footer />
       </body>
     </html>
   );

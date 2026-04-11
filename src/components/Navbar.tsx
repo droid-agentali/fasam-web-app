@@ -24,7 +24,7 @@ export default function Navbar() {
             <div className="relative w-10 h-10 md:w-12 md:h-12 overflow-hidden rounded-md flex-shrink-0">
               <Image
                 src="/icon.png"
-                alt="Helanza Logo"
+                alt="Helanza Ind. Logo"
                 fill
                 sizes="(max-width: 768px) 40px, 48px" /* <-- ADD THIS EXACT LINE */
                 className="object-contain group-hover:scale-105 transition-transform duration-300"
@@ -33,7 +33,7 @@ export default function Navbar() {
             </div>
             {/* The Brand Text */}
             <span className="font-bold text-2xl text-brand-dark tracking-tight group-hover:text-brand-navy transition-colors">
-              Helanza
+              Helanza Ind.
             </span>
           </Link>
           {/* --------------------------- */}

@@ -96,7 +96,7 @@ export default function AboutPage() {
             className="relative aspect-square w-full max-w-md mx-auto lg:max-w-none bg-gray-100 rounded-2xl overflow-hidden shadow-lg border-4 border-white"
           >
             <img
-              src="/images/ali.png"
+              src="/images/ali-hassan-ceo.png"
               alt="Ali Hassan - Founder"
               className="w-full h-full object-cover"
               onError={(e) => {

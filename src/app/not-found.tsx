@@ -40,7 +40,7 @@ export default function NotFound() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="border-2 border-brand-navy text-brand-dark px-8 py-3 rounded-xl font-bold hover:bg-[#F59E0B] hover:text-white transition-all"
+              className="border-2 border-brand-navy text-brand-dark px-8 py-3 rounded-xl font-bold hover:bg-brand-navy hover:text-white transition-all"
             >
               View Products
             </motion.button>

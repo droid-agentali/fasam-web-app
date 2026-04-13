@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 export default function AboutPage() {
   // Manufacturing Steps Data
@@ -95,18 +96,21 @@ export default function AboutPage() {
             viewport={{ once: true }}
             className="relative aspect-square w-full max-w-md mx-auto lg:max-w-none bg-gray-100 rounded-2xl overflow-hidden shadow-lg border-4 border-white"
           >
-            <img
+            <Image
               src="/images/ali-hassan-ceo.png"
-              alt="Ali Hassan - Founder"
-              className="w-full h-full object-cover"
-              onError={(e) => {
-                e.currentTarget.src =
-                  "https://via.placeholder.com/600x600?text=Ali+Hassan";
-              }}
+              alt="Ali Hassan - Founder & Proprietor of Helanza Ind."
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+              className="object-cover"
+              priority // Tells Next.js to load this image immediately
             />
-            <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-6 text-white text-center">
-              <p className="font-bold text-xl">Ali Hassan</p>
-              <p className="text-white font-medium">Founder & Proprietor</p>
+
+            {/* Overlay Text */}
+            <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-6 text-white text-center z-10">
+              <p className="font-bold text-xl text-white">Ali Hassan</p>
+              <p className="text-white/90 font-medium text-sm">
+                Founder & Proprietor
+              </p>
             </div>
           </motion.div>
 
@@ -167,18 +171,16 @@ export default function AboutPage() {
                 transition={{ delay: index * 0.1 }}
                 className="bg-transparent rounded-xl overflow-hidden flex flex-col group relative h-64 border border-gray-100 shadow-sm"
               >
-                <img
+                <Image
                   src={step.image}
                   alt={step.name}
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.currentTarget.src =
-                      "https://via.placeholder.com/400x300/e2e8f0/1e293b?text=" +
-                      step.name;
-                  }}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
 
-                <div className="absolute inset-0 bg-black/70 p-6 flex flex-col justify-end text-center transition-all duration-300 transform lg:opacity-0 lg:translate-y-4 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 opacity-100 translate-y-0 ">
+                {/* Overlay Content */}
+                <div className="absolute inset-0 bg-black/70 p-6 flex flex-col justify-end text-center transition-all duration-300 transform lg:opacity-0 lg:translate-y-4 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 opacity-100 translate-y-0 z-10">
                   <h3 className="text-lg font-bold text-white mb-2">
                     {step.name}
                   </h3>

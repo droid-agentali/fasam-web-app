@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import ContactSection from "@/components/ContactSection";
 import featuredProducts from "@/data/featured-products.json";
+import Image from "next/image";
 
 export default function Home() {
   // --- HERO SLIDER STATE ---
@@ -96,13 +97,17 @@ export default function Home() {
           >
             {/* --- FULL BACKGROUND IMAGE --- */}
             <div className="absolute inset-0 z-0">
-              <img
+              <Image
                 src={slides[currentSlide].image}
                 alt={slides[currentSlide].title}
-                className="w-full h-full object-cover object-right lg:object-right"
+                fill
+                priority // CRITICAL: This ensures the first slide loads immediately
+                sizes="100vw" // This is a full-screen background
+                className="object-cover object-right lg:object-right transition-opacity duration-1000"
               />
+
               {/* Subtle dark overlay to ensure text readability */}
-              <div className="absolute inset-0 bg-black/40 lg:bg-gradient-to-r lg:from-black/60 lg:to-transparent" />
+              <div className="absolute inset-0 bg-black/40 lg:bg-gradient-to-r lg:from-black/60 lg:to-transparent z-10" />
             </div>
 
             {/* --- CONTENT OVERLAY --- */}
@@ -209,11 +214,13 @@ export default function Home() {
                 transition={{ delay: idx * 0.1 }}
                 className="group cursor-pointer bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 overflow-hidden flex flex-col"
               >
-                <div className="relative aspect-[4/5] bg-gray-50 flex items-center justify-center p-4">
-                  <img
+                <div className="relative aspect-[4/5] bg-gray-50 flex items-center justify-center p-4 overflow-hidden">
+                  <Image
                     src={product.image}
                     alt={product.name}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-contain p-4 group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div className="p-4 text-center border-t border-gray-100 mt-auto">
@@ -247,17 +254,15 @@ export default function Home() {
                   transition={{ delay: idx * 0.05 }}
                   className="relative h-64 md:h-80 rounded-xl overflow-hidden group shadow-lg cursor-pointer bg-gray-200"
                 >
-                  <img
+                  <Image
                     src={cat.image}
                     alt={cat.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100"
-                    onError={(e) => {
-                      e.currentTarget.src =
-                        "https://via.placeholder.com/600x800/e2e8f0/1e293b?text=" +
-                        cat.name.replace(/ /g, "+");
-                    }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center p-6">
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center p-6 z-10">
                     <h3 className="text-xl md:text-2xl font-bold text-white group-hover:-translate-y-2 transition-transform duration-300 drop-shadow-md text-center">
                       {cat.name}
                     </h3>

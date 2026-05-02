@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.helanza.com"),
 
   // ── TITLE & DESCRIPTION ──────────────────────────────────────────────────
-  // Targets high-value B2B keywords like "Custom Apparel Manufacturer Pakistan" [cite: 13, 31]
   title: {
     default:
       "Custom Apparel Manufacturer Pakistan | OEM Sportswear Factory | Helanza Ind.",
@@ -20,7 +19,6 @@ export const metadata: Metadata = {
     "Helanza Ind. is a direct OEM/ODM apparel factory in Sialkot, Pakistan. We manufacture custom tracksuits, jackets, uniforms, activewear & sportswear for global brands. Low MOQ. Free quote.",
 
   // ── KEYWORDS ─────────────────────────────────────────────────────────────
-  // Targeted keywords for procurement managers and brand owners [cite: 11, 13]
   keywords: [
     "custom apparel manufacturer Pakistan",
     "OEM sportswear manufacturer Sialkot",
@@ -41,12 +39,10 @@ export const metadata: Metadata = {
     "Helanza sports",
   ],
 
-  // ── GOOGLE VERIFICATION ──────────────────────────────────────────────────
   verification: {
     google: "DOdvTq_nPaxp3HgfOmLET1ItYx0ob1cpwlWaB7GIDv0",
   },
 
-  // ── OPEN GRAPH ───────────────────────────────────────────────────────────
   openGraph: {
     title:
       "Custom Apparel Manufacturer Pakistan | OEM Sportswear Factory | Helanza Ind.",
@@ -66,7 +62,6 @@ export const metadata: Metadata = {
     type: "website",
   },
 
-  // ── TWITTER CARD ─────────────────────────────────────────────────────────
   twitter: {
     card: "summary_large_image",
     title: "Custom Apparel Manufacturer Pakistan | Helanza Ind.",
@@ -75,13 +70,10 @@ export const metadata: Metadata = {
     images: ["/images/social-preview.png"],
   },
 
-  // ── CANONICAL ────────────────────────────────────────────────────────────
-  // Prevents duplicate content issues [cite: 64]
   alternates: {
     canonical: "https://www.helanza.com",
   },
 
-  // ── ROBOTS ───────────────────────────────────────────────────────────────
   robots: {
     index: true,
     follow: true,
@@ -103,8 +95,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* ── ORGANIZATION & LOCAL BUSINESS SCHEMA (JSON-LD) ──────────────── */}
-        {/* Helps Google understand your business type, location, and expertise [cite: 33, 34, 35] */}
+        {/* ── STRUCTURED DATA SCHEMA ─────────────────────────────────────── */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -126,8 +117,8 @@ export default function RootLayout({
               },
               geo: {
                 "@type": "GeoCoordinates",
-                latitude: 32.47817543758891,
-                longitude: 74.51791973971179,
+                latitude: 32.478175,
+                longitude: 74.517919,
               },
               contactPoint: {
                 "@type": "ContactPoint",

@@ -32,8 +32,8 @@ function ContactFormContent() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    const formEndpoint = "https://formspree.io/f/xwvwdjqa";
+    const formId = process.env.NEXT_PUBLIC_FORMSPREE_KEY;
+    const formEndpoint = `https://formspree.io/f/${formId}`;
 
     try {
       const response = await fetch(formEndpoint, {

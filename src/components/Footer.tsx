@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -9,8 +10,17 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Column 1: Helanza Ind. */}
           <div>
-            <h3 className="text-sm font-bold tracking-widest text-brand-dark uppercase mb-6">
-              HELANZA IND.
+            <h3 className="text-sm font-bold tracking-widest text-brand-dark uppercase mb-6 flex justify-start items-center">
+              <span>
+                <Image
+                  src="/images/icon.png"
+                  alt="Helanza Ind. Logo"
+                  width={48}
+                  height={48}
+                  className="inline-block mr-3 p-1"
+                />
+              </span>
+              <span>HELANZA IND.</span>
             </h3>
             <p className="text-brand-slate text-sm leading-relaxed pr-4">
               Manufacturer from Sialkot, Pakistan. Your trusted partner for

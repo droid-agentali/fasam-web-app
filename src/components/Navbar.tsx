@@ -23,10 +23,10 @@ export default function Navbar() {
             {/* The Logo Image */}
             <div className="relative w-10 h-10 md:w-12 md:h-12 overflow-hidden rounded-md flex-shrink-0">
               <Image
-                src="/icon.png"
+                src="/images/social-preview.png"
                 alt="Helanza Ind. Logo"
                 fill
-                sizes="(max-width: 768px) 40px, 48px" /* <-- ADD THIS EXACT LINE */
+                sizes="(max-width: 768px) 40px, 48px"
                 className="object-contain group-hover:scale-105 transition-transform duration-300"
                 priority
               />

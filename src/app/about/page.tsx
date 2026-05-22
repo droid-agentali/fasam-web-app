@@ -120,28 +120,46 @@ export default function AboutPage() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl font-bold text-[#1F2937] mb-6 border-l-4 border-[#1E3A8A] pl-4">
-              Your Genuine Manufacturing Partner
+              Your Trusted OEM/ODM Sportswear Manufacturer in Sialkot, Pakistan
             </h2>
             <div className="space-y-4 text-[#475569] text-lg leading-relaxed">
               <p>
-                "Hello, I'm Ali Hassan, Founder of Helanza Ind. I established
-                this factory in Sialkot with one mission: to eliminate
-                communication breakdowns and provide global brands a direct,
-                honest manufacturing partnership.
+                <strong className="text-[#1F2937]">
+                  Founded by Ali Hassan
+                </strong>
+                , Helanza Ind. is a direct-to-brand sportswear and apparel
+                manufacturing factory based in{" "}
+                <strong className="text-[#1F2937]">Sialkot, Pakistan</strong> -
+                the global hub of premium sports goods manufacturing. Our
+                mission is simple: eliminate the communication gaps that slow
+                brands down and replace them with a transparent, accountable
+                manufacturing partnership.
               </p>
               <p>
-                When you choose Helanza Ind., you choose to work{" "}
-                <strong className="text-[#1F2937]">directly with me.</strong> I
-                personally oversee every stage - from tech packs and initial
-                prototypes to bulk production and logistics. This means direct
-                accountability and a partner 100% invested in your success.
+                When you work with Helanza Ind., you work{" "}
+                <strong className="text-[#1F2937]">directly with Ali</strong> -
+                not a sales agent or middleman. He personally oversees every
+                production stage: tech pack development, prototype sampling,
+                bulk cut-and-sew manufacturing, quality control, and export
+                logistics. This ensures full accountability and a partner who is
+                100% invested in your brand's growth.
               </p>
               <p>
-                We operate as a genuine OEM/ODM factory, supporting ambitious
-                startups with flexible MOQs and managing large production runs
-                for established brands. Critically, we maintain strict
-                non-disclosure agreements (NDAs) because protecting your
-                confidentiality is foundational to our relationship."
+                We specialize in{" "}
+                <strong className="text-[#1F2937]">
+                  custom OEM and ODM apparel manufacturing
+                </strong>{" "}
+                - supporting early-stage startups with{" "}
+                <strong className="text-[#1F2937]">
+                  low minimum order quantities (MOQs)
+                </strong>{" "}
+                and scaling to large production runs for established global
+                brands. Every partnership is protected under a strict{" "}
+                <strong className="text-[#1F2937]">
+                  non-disclosure agreement (NDA)
+                </strong>
+                , because your product confidentiality and IP protection are
+                non-negotiable to us.
               </p>
             </div>
           </motion.div>

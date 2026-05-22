@@ -269,16 +269,16 @@ export default function ProductsClientWrapper({
             </AnimatePresence>
           </motion.div>
 
-          {/* --- UPDATED PAGINATION CONTROLS --- */}
+          {/* --- RESPONSIVE PAGINATION CONTROLS --- */}
           {totalPages > 1 && (
-            <div className="mt-16 flex justify-center items-center gap-2">
+            <div className="mt-16 flex justify-center items-center gap-1.5 sm:gap-2 px-2">
               <button
                 onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
                 disabled={currentPage === 1}
-                className="p-3 rounded-xl border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-colors"
+                className="p-2.5 sm:p-3 rounded-xl border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-colors flex-shrink-0"
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-4 h-4 sm:w-5 sm:h-5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -292,16 +292,58 @@ export default function ProductsClientWrapper({
                 </svg>
               </button>
 
-              <div className="flex gap-2">
-                {[...Array(totalPages)].map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrentPage(i + 1)}
-                    className={`w-12 h-12 rounded-xl font-bold transition-all ${currentPage === i + 1 ? "bg-brand-navy text-white shadow-lg" : "bg-white border border-gray-200 text-brand-slate hover:border-brand-navy"}`}
-                  >
-                    {i + 1}
-                  </button>
-                ))}
+              <div className="flex gap-1 sm:gap-2 items-center max-w-[70vw] sm:max-w-none overflow-x-auto no-scrollbar py-1">
+                {[...Array(totalPages)].map((_, i) => {
+                  const pageNum = i + 1;
+
+                  // Hide excessive buttons on tiny mobile layouts
+                  const isMobileFiltered =
+                    totalPages > 5 &&
+                    Math.abs(currentPage - pageNum) > 1 &&
+                    pageNum !== 1 &&
+                    pageNum !== totalPages;
+
+                  if (isMobileFiltered) {
+                    if (pageNum === 2 && currentPage > 3) {
+                      return (
+                        <span
+                          key="ellipsis-start"
+                          className="text-gray-400 px-1 text-sm sm:text-base select-none"
+                        >
+                          ...
+                        </span>
+                      );
+                    }
+                    if (
+                      pageNum === totalPages - 1 &&
+                      currentPage < totalPages - 2
+                    ) {
+                      return (
+                        <span
+                          key="ellipsis-end"
+                          className="text-gray-400 px-1 text-sm sm:text-base select-none"
+                        >
+                          ...
+                        </span>
+                      );
+                    }
+                    return null;
+                  }
+
+                  return (
+                    <button
+                      key={i}
+                      onClick={() => setCurrentPage(pageNum)}
+                      className={`w-9 h-9 text-xs sm:w-12 sm:h-12 sm:text-base rounded-xl font-bold transition-all flex-shrink-0 flex items-center justify-center ${
+                        currentPage === pageNum
+                          ? "bg-brand-navy text-white shadow-lg"
+                          : "bg-white border border-gray-200 text-brand-slate hover:border-brand-navy"
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
               </div>
 
               <button
@@ -309,10 +351,10 @@ export default function ProductsClientWrapper({
                   setCurrentPage((prev) => Math.min(prev + 1, totalPages))
                 }
                 disabled={currentPage === totalPages}
-                className="p-3 rounded-xl border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-colors"
+                className="p-2.5 sm:p-3 rounded-xl border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-colors flex-shrink-0"
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-4 h-4 sm:w-5 sm:h-5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"

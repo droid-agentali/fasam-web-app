@@ -136,6 +136,7 @@ export default function RootLayout({
               ],
               knowsAbout: [
                 "Custom Apparel Manufacturing",
+                "Custom Sports Apparel Manufacturing",
                 "OEM Sportswear",
                 "Private Label Activewear",
                 "Tracksuit Manufacturing",

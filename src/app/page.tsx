@@ -18,6 +18,8 @@ export default function Home() {
       button: "Start Your Project",
       link: "#contact",
       image: "/images/hero-1.png",
+      // mobile-specific image (will display on small screens only)
+      mobileImage: "/images/mobile-hero-1.png",
     },
     {
       title: "Custom Tracksuits & Sweatsuits",
@@ -26,6 +28,7 @@ export default function Home() {
       button: "See Tracksuit Options",
       link: "/products",
       image: "/images/hero-2.png",
+      mobileImage: "/images/mobile-hero-2.png",
     },
     {
       title: "Sublimated Team Uniforms",
@@ -34,6 +37,7 @@ export default function Home() {
       button: "Inquire About Uniforms",
       link: "/products",
       image: "/images/hero-3.png",
+      mobileImage: "/images/mobile-hero-3.png",
     },
   ];
 
@@ -85,7 +89,7 @@ export default function Home() {
   return (
     <div className="w-full">
       {/* 1. HERO SLIDER */}
-      <section className="relative w-full h-[85vh] lg:h-[80vh] overflow-hidden">
+      <section className="relative w-full h-[85vh] lg:h-[85vh] overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSlide}
@@ -97,17 +101,32 @@ export default function Home() {
           >
             {/* --- FULL BACKGROUND IMAGE --- */}
             <div className="absolute inset-0 z-0">
-              <Image
-                src={slides[currentSlide].image}
-                alt={slides[currentSlide].title}
-                fill
-                priority // CRITICAL: This ensures the first slide loads immediately
-                sizes="100vw" // This is a full-screen background
-                className="object-cover object-right lg:object-right transition-opacity duration-1000"
-              />
+              <div className="relative w-full h-full">
+                {/* Desktop / larger screens image */}
+                <Image
+                  src={slides[currentSlide].image}
+                  alt={slides[currentSlide].title}
+                  fill
+                  priority // CRITICAL: This ensures the first slide loads immediately
+                  sizes="100vw" // This is a full-screen background
+                  className="hidden sm:block object-cover object-right md:object-right transition-opacity duration-1000"
+                />
+
+                {/* Mobile-only image (renders only on small screens) */}
+                <Image
+                  src={
+                    slides[currentSlide].mobileImage ??
+                    slides[currentSlide].image
+                  }
+                  alt={slides[currentSlide].title}
+                  fill
+                  sizes="100vw"
+                  className="block sm:hidden object-cover object-center transition-opacity duration-1000"
+                />
+              </div>
 
               {/* Subtle dark overlay to ensure text readability */}
-              <div className="absolute inset-0 bg-black/40 lg:bg-gradient-to-r lg:from-black/60 lg:to-transparent z-10" />
+              <div className="absolute inset-0 bg-black/70 md:bg-black/20 lg:bg-gradient-to-r lg:from-black/60 lg:to-transparent z-10" />
             </div>
 
             {/* --- CONTENT OVERLAY --- */}

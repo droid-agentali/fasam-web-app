@@ -216,7 +216,7 @@ export default function AboutPage() {
       <section
         className="py-24 w-full bg-[#1E3A8A]"
         style={{
-          backgroundImage: `linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7)), url('/images/gym-background.jpg')`,
+          backgroundImage: `linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7)), url('/images/fitness.png')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundAttachment: "fixed",

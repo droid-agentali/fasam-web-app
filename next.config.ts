@@ -46,8 +46,8 @@ const nextConfig: NextConfig = {
     ],
   },
 
-  // ── PERFORMANCE ───────────────────────────────────────────────────────
-  // Recommended for large projects like your product catalog
+  // ── PERFORMANCE & DEV ORIGINS ─────────────────────────────────────────
+  allowedDevOrigins: ["10.170.93.95", "localhost:3000"],
   poweredByHeader: false, // Security: Hides that you are using Next.js
   reactStrictMode: true, // Helps catch bugs early in development
 };

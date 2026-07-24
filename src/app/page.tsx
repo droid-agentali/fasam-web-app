@@ -12,30 +12,38 @@ export default function Home() {
 
   const slides = [
     {
+      badge: "✨ Genuine Factory Direct • Sialkot, Pakistan",
       title: "Your Premier Partner in Custom Apparel",
       subtitle:
-        "High-quality manufacturing exporter from Sialkot, Pakistan. We bring your designs to life.",
-      button: "Start Your Project",
+        "High-grade OEM & ODM manufacturing exporter. Custom sportswear, teamwear, and private label clothing crafted for global brands.",
+      button: "Start Custom Order",
       link: "#contact",
+      secondaryButton: "Explore Catalog",
+      secondaryLink: "/products",
       image: "/images/hero-1.png",
-      // mobile-specific image (will display on small screens only)
       mobileImage: "/images/mobile-hero-1.png",
     },
     {
+      badge: "🔥 Premium Apparel • Cut & Sew Experts",
       title: "Custom Tracksuits & Sweatsuits",
       subtitle:
-        "Full OEM/ODM service for premium fleece, polyester, and cut-and-sew designs.",
-      button: "See Tracksuit Options",
+        "Full OEM/ODM service for heavy-fleece, poly-spandex, and bespoke streetwear designs tailored to your brand.",
+      button: "View Tracksuit Options",
       link: "/products",
+      secondaryButton: "Request Quote",
+      secondaryLink: "#contact",
       image: "/images/hero-2.png",
       mobileImage: "/images/mobile-hero-2.png",
     },
     {
+      badge: "⚽ High Performance • Vibrant Sublimation",
       title: "Sublimated Team Uniforms",
       subtitle:
-        "Vibrant, custom-designed kits for soccer, basketball, baseball, and more. Export globally.",
-      button: "Inquire About Uniforms",
+        "Pro-level custom kits for soccer, basketball, baseball, ice hockey, and rugby. Global export with fast turnaround.",
+      button: "Inquire Team Kits",
       link: "/products",
+      secondaryButton: "Contact Direct",
+      secondaryLink: "#contact",
       image: "/images/hero-3.png",
       mobileImage: "/images/mobile-hero-3.png",
     },
@@ -44,9 +52,13 @@ export default function Home() {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
+    }, 5500);
     return () => clearInterval(timer);
   }, []);
+
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
+  const prevSlide = () =>
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
 
   // --- RANDOMIZED FEATURED PRODUCTS ---
   const [randomFeatured, setRandomFeatured] = useState<typeof featuredProducts>(
@@ -87,32 +99,37 @@ export default function Home() {
   ];
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-white text-brand-dark">
       {/* 1. HERO SLIDER */}
-      <section className="relative w-full h-[85vh] lg:h-[85vh] overflow-hidden">
+      <section className="relative w-full min-h-[85vh] lg:h-[90vh] overflow-hidden bg-white flex flex-col justify-between">
+        {/* SLIDE BACKGROUND & CONTENT */}
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSlide}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.7 }}
             className="absolute inset-0 w-full h-full"
           >
-            {/* --- FULL BACKGROUND IMAGE --- */}
+            {/* FULL BACKGROUND IMAGE - NO GRADIENTS OR TRANSPARENCY OVERLAYS */}
             <div className="absolute inset-0 z-0">
-              <div className="relative w-full h-full">
-                {/* Desktop / larger screens image */}
+              <motion.div
+                initial={{ scale: 1.05 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 5.5, ease: "easeOut" }}
+                className="relative w-full h-full"
+              >
+                {/* Desktop / Tablet Background */}
                 <Image
                   src={slides[currentSlide].image}
                   alt={slides[currentSlide].title}
                   fill
-                  priority // CRITICAL: This ensures the first slide loads immediately
-                  sizes="100vw" // This is a full-screen background
-                  className="hidden sm:block object-cover object-right md:object-right transition-opacity duration-1000"
+                  priority
+                  sizes="(min-width: 640px) 100vw, 1px"
+                  className="hidden sm:block object-cover object-right md:object-right"
                 />
-
-                {/* Mobile-only image (renders only on small screens) */}
+                {/* Mobile Background */}
                 <Image
                   src={
                     slides[currentSlide].mobileImage ??
@@ -120,64 +137,172 @@ export default function Home() {
                   }
                   alt={slides[currentSlide].title}
                   fill
-                  sizes="100vw"
-                  className="block sm:hidden object-cover object-center transition-opacity duration-1000"
+                  sizes="(max-width: 639px) 100vw, 1px"
+                  className="block sm:hidden object-cover object-center"
                 />
-              </div>
+              </motion.div>
 
-              {/* Subtle dark overlay to ensure text readability */}
-              <div className="absolute inset-0 bg-black/70 md:bg-black/20 lg:bg-gradient-to-r lg:from-black/60 lg:to-transparent z-10" />
+              {/* WHITE TRANSPARENCY OVERLAY FOR MOBILE ONLY - ZERO OVERLAY ON DESKTOP */}
+              <div className="block sm:hidden absolute inset-0 bg-white/75 pointer-events-none z-10" />
             </div>
 
-            {/* --- CONTENT OVERLAY --- */}
-            <div className="relative z-10 h-full max-w-4xl mx-auto lg:mx-0 px-6 sm:px-10 lg:px-24 flex flex-col justify-center items-center lg:items-start text-center lg:text-left">
-              <motion.h1
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
-                className="text-3xl md:text-4xl lg:text-6xl font-extrabold text-white mb-6 leading-tight drop-shadow-xl"
-              >
-                {slides[currentSlide].title}
-              </motion.h1>
+            {/* HERO TEXT & CONTENT OVERLAY WITH BLACK FONT */}
+            <div className="relative z-20 h-full max-w-2xl mx-12 px-6 sm:px-10 lg:px-16 flex flex-col justify-center pt-16 pb-24 md:py-0">
+              <div className="max-w-2xl text-left">
+                {/* BADGE TAG */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15, duration: 0.5 }}
+                  className="hidden lg:inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-gray-300 text-xs sm:text-sm font-extrabold text-brand-dark mb-6 shadow-md"
+                >
+                  {slides[currentSlide].badge}
+                </motion.div>
 
-              <motion.p
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.6 }}
-                className="text-lg md:text-xl lg:text-2xl text-gray-100 mb-10 max-w-2xl drop-shadow-md"
-              >
-                {slides[currentSlide].subtitle}
-              </motion.p>
+                {/* MAIN HEADLINE IN BLACK */}
+                <motion.h1
+                  initial={{ opacity: 0, y: 25 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.25, duration: 0.5 }}
+                  className="text-3xl sm:text-5xl lg:text-5xl font-black text-brand-dark tracking-tight leading-[1.1] mb-6 drop-shadow-sm"
+                >
+                  {slides[currentSlide].title}
+                </motion.h1>
 
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-              >
-                <Link href={slides[currentSlide].link}>
-                  <button className="bg-[#1E3A8A] text-white font-extrabold text-lg px-10 py-4 rounded-xl hover:bg-brand-dark transition-all shadow-2xl active:scale-95">
-                    {slides[currentSlide].button}
-                  </button>
-                </Link>
-              </motion.div>
+                {/* SUBTITLE IN BLACK / DARK SLATE */}
+                <motion.p
+                  initial={{ opacity: 0, y: 25 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35, duration: 0.5 }}
+                  className="text-base sm:text-lg lg:text-xl text-gray-900 mb-8 leading-relaxed drop-shadow-xs"
+                >
+                  {slides[currentSlide].subtitle}
+                </motion.p>
+
+                {/* DUAL CTA BUTTONS */}
+                <motion.div
+                  initial={{ opacity: 0, y: 25 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.45, duration: 0.5 }}
+                  className="flex flex-wrap items-center gap-4"
+                >
+                  <Link href={slides[currentSlide].link}>
+                    <button className="bg-brand-navy hover:bg-brand-dark text-white font-extrabold text-sm sm:text-base px-8 py-4 rounded-xl shadow-lg transition-all duration-300 flex items-center gap-2.5 group active:scale-95">
+                      <span>{slides[currentSlide].button}</span>
+                      <svg
+                        className="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2.5"
+                          d="M14 5l7 7m0 0l-7 7m7-7H3"
+                        />
+                      </svg>
+                    </button>
+                  </Link>
+
+                  <Link href={slides[currentSlide].secondaryLink}>
+                    <button className="bg-white border-2 border-brand-dark hover:bg-brand-dark hover:text-white text-brand-dark font-bold text-sm sm:text-base px-7 py-4 rounded-xl shadow-md transition-all duration-300 active:scale-95">
+                      {slides[currentSlide].secondaryButton}
+                    </button>
+                  </Link>
+                </motion.div>
+              </div>
             </div>
           </motion.div>
         </AnimatePresence>
 
-        {/* --- NAVIGATION DOTS --- */}
-        <div className="absolute bottom-10 left-0 right-0 flex justify-center space-x-4 z-30">
-          {slides.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => setCurrentSlide(idx)}
-              className={`h-1.5 transition-all duration-300 rounded-full ${
-                currentSlide === idx
-                  ? "w-12 bg-[#1E3A8A]"
-                  : "w-6 bg-white/40 hover:bg-white/70"
-              }`}
-              aria-label={`Go to slide ${idx + 1}`}
+        {/* MANUAL NAVIGATION CONTROLS (DESKTOP PREV / NEXT ARROWS) */}
+        <button
+          onClick={prevSlide}
+          className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white hover:bg-gray-100 border border-gray-300 text-brand-dark items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-lg"
+          aria-label="Previous slide"
+        >
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2.5"
+              d="M15 19l-7-7 7-7"
             />
-          ))}
+          </svg>
+        </button>
+
+        <button
+          onClick={nextSlide}
+          className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white hover:bg-gray-100 border border-gray-300 text-brand-dark items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-lg"
+          aria-label="Next slide"
+        >
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2.5"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </button>
+
+        {/* BOTTOM FLOATING BAR: STATS + PAGINATION + SCROLL INDICATOR */}
+        <div className="hidden relative z-30 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pb-8 pt-4 lg:flex flex-col md:flex-row justify-between items-center gap-6">
+          {/* STATS HIGHLIGHT CHIPS */}
+          <div className="hidden lg:flex items-center gap-6 text-xs text-brand-dark font-extrabold">
+            <div className="flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-lg border border-gray-300 shadow-sm">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>100% Genuine Factory Direct</span>
+            </div>
+            <div className="flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-lg border border-gray-300 shadow-sm">
+              <span>🌎 Global Shipping to 50+ Countries</span>
+            </div>
+          </div>
+
+          {/* SLIDE INDICATORS */}
+          <div className="flex items-center gap-2.5">
+            {slides.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentSlide(idx)}
+                className={`h-2.5 transition-all duration-500 rounded-full ${currentSlide === idx
+                  ? "w-10 bg-brand-navy shadow-md"
+                  : "w-2.5 bg-gray-300 hover:bg-gray-400"
+                  }`}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
+            ))}
+          </div>
+
+          {/* SCROLL DOWN INVITATION */}
+          <button
+            onClick={() =>
+              window.scrollTo({
+                top: window.innerHeight * 0.75,
+                behavior: "smooth",
+              })
+            }
+            className="hidden lg:flex items-center gap-2 text-xs font-black text-brand-dark bg-white px-3 py-2 rounded-lg uppercase tracking-widest transition-colors cursor-pointer hover:text-brand-navy"
+          >
+            <span>Scroll To Discover</span>
+            <motion.span
+              animate={{ y: [0, 4, 0] }}
+              transition={{ repeat: Infinity, duration: 1.5 }}
+            >
+              ↓
+            </motion.span>
+          </button>
         </div>
       </section>
 

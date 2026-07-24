@@ -59,6 +59,7 @@ export default function ProductsClientWrapper({
   const [activeMainCategory, setActiveMainCategory] = useState("All Products");
   const [activeSubCategory, setActiveSubCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   // Pagination State
   const [currentPage, setCurrentPage] = useState(1);
@@ -79,8 +80,18 @@ export default function ProductsClientWrapper({
   const handleMainCategoryClick = (mainCat: string) => {
     setActiveMainCategory(mainCat);
     setActiveSubCategory("All");
+  };
+
+  const handleResetFilters = () => {
+    setActiveMainCategory("All Products");
+    setActiveSubCategory("All");
     setSearchQuery("");
   };
+
+  const activeFiltersCount =
+    (activeMainCategory !== "All Products" ? 1 : 0) +
+    (activeSubCategory !== "All" ? 1 : 0) +
+    (searchQuery.trim() !== "" ? 1 : 0);
 
   const filteredProducts = useMemo(() => {
     let filtered = initialProducts;
@@ -127,265 +138,518 @@ export default function ProductsClientWrapper({
   return (
     <div className="w-full">
       {/* --- FIXED SEARCH & HEADER SECTION --- */}
-      <div className="sticky top-[80px] z-30 bg-white border-b border-gray-100 mb-8 pb-6 pt-2">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div className="sticky top-[80px] z-30 bg-white border-b border-gray-100 mb-6 pb-4 pt-2 shadow-xs w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-extrabold text-brand-dark">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-dark">
               Products Catalog
             </h1>
-            <p className="text-brand-slate text-sm mt-1">
+            <p className="text-brand-slate text-xs sm:text-sm mt-1">
               {filteredProducts.length} items found
             </p>
           </div>
 
-          <div className="relative w-full md:w-80 lg:w-96">
-            <input
-              type="text"
-              placeholder="Search by name, category, or code..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-10 py-3.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-navy outline-none shadow-sm transition-all text-brand-dark placeholder-gray-400 bg-gray-50/50"
-            />
-            <svg
-              className="absolute left-4 top-4 w-5 h-5 text-gray-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+          <div className="flex items-center gap-2.5 w-full md:w-auto">
+            {/* Search Input */}
+            <div className="relative flex-1 md:w-80 lg:w-96">
+              <input
+                type="text"
+                placeholder="Search by name, category, or code..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-9 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-navy outline-none shadow-xs transition-all text-sm text-brand-dark placeholder-gray-400 bg-gray-50/50"
               />
-            </svg>
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-3.5 w-7 h-7 flex items-center justify-center rounded-full bg-gray-200 text-gray-600 hover:bg-brand-navy hover:text-white transition-colors"
+              <svg
+                className="absolute left-3.5 top-3.5 w-4 h-4 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
               >
-                ✕
-              </button>
-            )}
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2.5 top-3 w-6 h-6 flex items-center justify-center rounded-full bg-gray-200 text-gray-600 hover:bg-brand-navy hover:text-white transition-colors text-xs"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+
+            {/* Mobile Filters Dialog Trigger Button */}
+            <button
+              onClick={() => setIsMobileFilterOpen(true)}
+              className="lg:hidden flex items-center gap-2 bg-brand-navy hover:bg-brand-dark text-white px-4 py-3 rounded-xl font-bold text-sm shadow-sm transition-all active:scale-95 flex-shrink-0"
+              aria-label="Open Category Filters"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+                />
+              </svg>
+              {/* <span>Filters</span> */}
+              {activeFiltersCount > 0 && (
+                <span className="w-5 h-5 rounded-full bg-white text-brand-navy text-xs font-black flex items-center justify-center">
+                  {activeFiltersCount}
+                </span>
+              )}
+            </button>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-8">
-        {/* --- SIDEBAR --- */}
-        <div className="w-full lg:w-64 flex-shrink-0">
-          <div className="sticky top-48 bg-gray-50 p-5 rounded-2xl border border-gray-200 shadow-sm">
-            <h2 className="text-sm font-bold tracking-widest text-brand-dark uppercase mb-4 border-b border-gray-200 pb-2">
-              Categories
-            </h2>
-            <ul className="grid grid-cols-2 gap-2 lg:flex lg:flex-col">
-              {Object.keys(CATEGORY_MAP).map((mainCat) => (
-                <li key={mainCat}>
-                  <button
-                    onClick={() => handleMainCategoryClick(mainCat)}
-                    className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${activeMainCategory === mainCat ? "bg-brand-navy text-white shadow-md scale-[1.02]" : "text-brand-slate hover:bg-gray-200"}`}
-                  >
-                    {mainCat}
-                  </button>
-                </li>
-              ))}
-            </ul>
+      {/* --- ACTIVE FILTER CHIPS / BADGES --- */}
+      {activeFiltersCount > 0 && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+          <div className="flex flex-wrap items-center gap-2 bg-gray-50/80 p-3 rounded-xl border border-gray-100">
+            <span className="text-xs font-bold text-brand-slate uppercase tracking-wider">
+              Active Filters:
+            </span>
+
+            {activeMainCategory !== "All Products" && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-navy text-white shadow-xs">
+                Category: {activeMainCategory}
+                <button
+                  onClick={() => {
+                    setActiveMainCategory("All Products");
+                    setActiveSubCategory("All");
+                  }}
+                  className="hover:text-red-300 ml-1 font-bold"
+                >
+                  ✕
+                </button>
+              </span>
+            )}
+
+            {activeSubCategory !== "All" && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white shadow-xs">
+                Sub: {activeSubCategory}
+                <button
+                  onClick={() => setActiveSubCategory("All")}
+                  className="hover:text-red-300 ml-1 font-bold"
+                >
+                  ✕
+                </button>
+              </span>
+            )}
+
+            {searchQuery && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gray-800 text-white shadow-xs">
+                Query: &quot;{searchQuery}&quot;
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="hover:text-red-300 ml-1 font-bold"
+                >
+                  ✕
+                </button>
+              </span>
+            )}
+
+            <button
+              onClick={handleResetFilters}
+              className="text-xs font-bold text-brand-navy hover:underline ml-auto"
+            >
+              Clear All
+            </button>
           </div>
         </div>
+      )}
 
-        {/* --- PRODUCT GRID --- */}
-        <div className="flex-1">
-          {activeMainCategory !== "All Products" &&
-            currentSubCategories.length > 0 && (
-              <div className="hidden sm:block mb-8 bg-white p-2 rounded-xl">
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    onClick={() => setActiveSubCategory("All")}
-                    className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${activeSubCategory === "All" ? "bg-brand-dark text-white" : "bg-gray-100 text-brand-slate hover:bg-gray-200"}`}
-                  >
-                    All {activeMainCategory}
-                  </button>
-                  {currentSubCategories.map((subCat) => (
-                    <button
-                      key={subCat}
-                      onClick={() => setActiveSubCategory(subCat)}
-                      className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${activeSubCategory === subCat ? "bg-brand-dark text-white" : "bg-gray-100 text-brand-slate hover:bg-gray-200"}`}
-                    >
-                      {subCat}
-                    </button>
-                  ))}
+      {/* --- MOBILE FILTER DIALOG MODAL --- */}
+      <AnimatePresence>
+        {isMobileFilterOpen && (
+          <>
+            {/* Backdrop Overlay */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMobileFilterOpen(false)}
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50"
+            />
+
+            {/* Modal Dialog Sheet */}
+            <motion.div
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "100%", opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 250 }}
+              className="fixed inset-x-0 bottom-0 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 max-h-[85vh] sm:max-w-lg sm:mx-auto bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col z-50 overflow-hidden"
+            >
+              {/* Modal Header */}
+              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/80">
+                <div>
+                  <h2 className="text-lg font-bold text-brand-dark">
+                    Category &amp; Filters
+                  </h2>
+                  <p className="text-xs text-brand-slate">
+                    Select categories and sub-menu options
+                  </p>
                 </div>
+                <button
+                  onClick={() => setIsMobileFilterOpen(false)}
+                  className="w-8 h-8 rounded-full bg-gray-200 hover:bg-brand-navy hover:text-white flex items-center justify-center text-gray-700 font-bold transition-colors"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Modal Body: Categories & Sub-categories Menu */}
+              <div className="flex-1 overflow-y-auto p-5 space-y-4">
+                <div className="space-y-3">
+                  {Object.keys(CATEGORY_MAP).map((mainCat) => {
+                    const isSelected = activeMainCategory === mainCat;
+                    const subCats = CATEGORY_MAP[mainCat];
+                    const hasSubCats = subCats.length > 0;
+
+                    return (
+                      <div
+                        key={mainCat}
+                        className={`rounded-2xl border transition-all overflow-hidden ${isSelected
+                            ? "border-brand-navy bg-blue-50/20 shadow-xs"
+                            : "border-gray-200 bg-white"
+                          }`}
+                      >
+                        {/* Main Category Header Button */}
+                        <button
+                          onClick={() => handleMainCategoryClick(mainCat)}
+                          className={`w-full flex items-center justify-between px-4 py-3.5 text-left font-bold text-sm transition-colors ${isSelected
+                              ? "bg-brand-navy text-white"
+                              : "text-brand-dark hover:bg-gray-50"
+                            }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <span>{mainCat}</span>
+                            {isSelected && (
+                              <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-normal">
+                                Active
+                              </span>
+                            )}
+                          </span>
+                          {hasSubCats && (
+                            <svg
+                              className={`w-4 h-4 transition-transform duration-200 ${isSelected ? "rotate-180 text-white" : "text-gray-400"
+                                }`}
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
+                                d="M19 9l-7 7-7-7"
+                              />
+                            </svg>
+                          )}
+                        </button>
+
+                        {/* Sub-category Sub-menu */}
+                        {isSelected && hasSubCats && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            className="p-3 bg-blue-50/40 border-t border-blue-100"
+                          >
+                            <p className="text-[11px] font-bold tracking-wider uppercase text-brand-navy mb-2 px-1">
+                              Sub-Categories Sub-Menu:
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              <button
+                                onClick={() => setActiveSubCategory("All")}
+                                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${activeSubCategory === "All"
+                                    ? "bg-brand-dark text-white shadow-xs"
+                                    : "bg-white text-brand-dark border border-gray-200 hover:bg-gray-100"
+                                  }`}
+                              >
+                                All {mainCat}
+                              </button>
+                              {subCats.map((subCat) => (
+                                <button
+                                  key={subCat}
+                                  onClick={() => setActiveSubCategory(subCat)}
+                                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${activeSubCategory === subCat
+                                      ? "bg-brand-dark text-white shadow-xs"
+                                      : "bg-white text-brand-dark border border-gray-200 hover:bg-gray-100"
+                                    }`}
+                                >
+                                  {subCat}
+                                </button>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="p-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between gap-3">
+                <button
+                  onClick={handleResetFilters}
+                  className="px-4 py-2.5 text-xs font-bold text-brand-slate hover:text-brand-dark transition-colors"
+                >
+                  Reset All
+                </button>
+                <button
+                  onClick={() => setIsMobileFilterOpen(false)}
+                  className="flex-1 bg-brand-navy hover:bg-brand-dark text-white font-bold py-3 px-4 rounded-xl text-sm transition-all shadow-md active:scale-95 text-center"
+                >
+                  Show {filteredProducts.length} Results
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* --- DESKTOP SIDEBAR --- */}
+          <div className="hidden lg:block w-64 flex-shrink-0">
+            <div className="sticky top-48 bg-gray-50 p-5 rounded-2xl border border-gray-200 shadow-xs">
+              <h2 className="text-sm font-bold tracking-widest text-brand-dark uppercase mb-4 border-b border-gray-200 pb-2">
+                Categories
+              </h2>
+              <ul className="flex flex-col gap-1.5">
+                {Object.keys(CATEGORY_MAP).map((mainCat) => (
+                  <li key={mainCat}>
+                    <button
+                      onClick={() => handleMainCategoryClick(mainCat)}
+                      className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${activeMainCategory === mainCat
+                          ? "bg-brand-navy text-white shadow-md scale-[1.02]"
+                          : "text-brand-slate hover:bg-gray-200/70"
+                        }`}
+                    >
+                      {mainCat}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* --- PRODUCT GRID --- */}
+          <div className="flex-1">
+            {/* Desktop Sub-Category Filter Bar */}
+            {activeMainCategory !== "All Products" &&
+              currentSubCategories.length > 0 && (
+                <div className="hidden lg:block mb-8 bg-white p-3 rounded-xl border border-gray-100 shadow-xs">
+                  <p className="text-xs font-bold uppercase tracking-wider text-brand-slate mb-2">
+                    Sub-Categories:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => setActiveSubCategory("All")}
+                      className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${activeSubCategory === "All"
+                          ? "bg-brand-dark text-white"
+                          : "bg-gray-100 text-brand-slate hover:bg-gray-200"
+                        }`}
+                    >
+                      All {activeMainCategory}
+                    </button>
+                    {currentSubCategories.map((subCat) => (
+                      <button
+                        key={subCat}
+                        onClick={() => setActiveSubCategory(subCat)}
+                        className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${activeSubCategory === subCat
+                            ? "bg-brand-dark text-white"
+                            : "bg-gray-100 text-brand-slate hover:bg-gray-200"
+                          }`}
+                      >
+                        {subCat}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+            <motion.div
+              layout
+              className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6"
+            >
+              <AnimatePresence mode="popLayout">
+                {currentItems.map((product, index) => (
+                  <motion.div
+                    layout
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: 0.3, delay: index * 0.05 }}
+                    key={product.id}
+                    className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col group border-b-4 border-b-transparent hover:border-b-brand-navy"
+                  >
+                    <div className="relative aspect-[4/5] w-full bg-[#f8fafc] overflow-hidden flex-shrink-0">
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 300px"
+                        priority={index < 4}
+                        className="object-contain p-6 group-hover:scale-110 transition-transform duration-700"
+                      />
+                    </div>
+                    <div className="p-5 flex flex-col flex-grow">
+                      <h3 className="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-navy transition-colors line-clamp-1">
+                        {product.name}
+                      </h3>
+                      <p className="text-[10px] font-black tracking-[0.2em] text-brand-slate uppercase mb-3">
+                        {product.category}
+                      </p>
+                      <div className="mt-auto">
+                        <span className="text-[11px] font-mono text-brand-navy bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100">
+                          Code: {product["item-code"]}
+                        </span>
+                        <Link
+                          href={`/contact?item=${product["item-code"]}`}
+                          className="mt-5 block w-full"
+                        >
+                          <button className="w-full bg-white border-2 border-brand-navy text-brand-navy font-bold py-3 rounded-xl hover:bg-brand-navy hover:text-white transition-all duration-300 text-sm active:scale-95 shadow-sm">
+                            Request Quote
+                          </button>
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+
+            {/* --- RESPONSIVE PAGINATION CONTROLS --- */}
+            {totalPages > 1 && (
+              <div className="mt-16 flex justify-center items-center gap-1.5 sm:gap-2 px-2">
+                <button
+                  onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                  className="p-2.5 sm:p-3 rounded-xl border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-colors flex-shrink-0"
+                >
+                  <svg
+                    className="w-4 h-4 sm:w-5 sm:h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </button>
+
+                <div className="flex gap-1 sm:gap-2 items-center max-w-[70vw] sm:max-w-none overflow-x-auto no-scrollbar py-1">
+                  {[...Array(totalPages)].map((_, i) => {
+                    const pageNum = i + 1;
+
+                    // Hide excessive buttons on tiny mobile layouts
+                    const isMobileFiltered =
+                      totalPages > 5 &&
+                      Math.abs(currentPage - pageNum) > 1 &&
+                      pageNum !== 1 &&
+                      pageNum !== totalPages;
+
+                    if (isMobileFiltered) {
+                      if (pageNum === 2 && currentPage > 3) {
+                        return (
+                          <span
+                            key="ellipsis-start"
+                            className="text-gray-400 px-1 text-sm sm:text-base select-none"
+                          >
+                            ...
+                          </span>
+                        );
+                      }
+                      if (
+                        pageNum === totalPages - 1 &&
+                        currentPage < totalPages - 2
+                      ) {
+                        return (
+                          <span
+                            key="ellipsis-end"
+                            className="text-gray-400 px-1 text-sm sm:text-base select-none"
+                          >
+                            ...
+                          </span>
+                        );
+                      }
+                      return null;
+                    }
+
+                    return (
+                      <button
+                        key={i}
+                        onClick={() => setCurrentPage(pageNum)}
+                        className={`w-9 h-9 text-xs sm:w-12 sm:h-12 sm:text-base rounded-xl font-bold transition-all flex-shrink-0 flex items-center justify-center ${currentPage === pageNum
+                            ? "bg-brand-navy text-white shadow-lg"
+                            : "bg-white border border-gray-200 text-brand-slate hover:border-brand-navy"
+                          }`}
+                      >
+                        {pageNum}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                  }
+                  disabled={currentPage === totalPages}
+                  className="p-2.5 sm:p-3 rounded-xl border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-colors flex-shrink-0"
+                >
+                  <svg
+                    className="w-4 h-4 sm:w-5 sm:h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </button>
               </div>
             )}
 
-          <motion.div
-            layout
-            className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6"
-          >
-            <AnimatePresence mode="popLayout">
-              {currentItems.map((product, index) => (
-                <motion.div
-                  layout
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3, delay: index * 0.05 }}
-                  key={product.id}
-                  className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col group border-b-4 border-b-transparent hover:border-b-brand-navy"
+            {filteredProducts.length === 0 && (
+              <div className="text-center py-32 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200 mt-6">
+                <div className="text-5xl mb-4">🔍</div>
+                <p className="text-brand-slate text-lg font-medium mb-4">
+                  No products found matching your criteria.
+                </p>
+                <button
+                  onClick={handleResetFilters}
+                  className="text-brand-navy font-extrabold hover:underline"
                 >
-                  <div className="relative aspect-[4/5] w-full bg-[#f8fafc] overflow-hidden flex-shrink-0">
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 300px"
-                      priority={index < 4}
-                      className="object-contain p-6 group-hover:scale-110 transition-transform duration-700"
-                    />
-                  </div>
-                  <div className="p-5 flex flex-col flex-grow">
-                    <h3 className="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-navy transition-colors line-clamp-1">
-                      {product.name}
-                    </h3>
-                    <p className="text-[10px] font-black tracking-[0.2em] text-brand-slate uppercase mb-3">
-                      {product.category}
-                    </p>
-                    <div className="mt-auto">
-                      <span className="text-[11px] font-mono text-brand-navy bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100">
-                        Code: {product["item-code"]}
-                      </span>
-                      <Link
-                        href={`/contact?item=${product["item-code"]}`}
-                        className="mt-5 block w-full"
-                      >
-                        <button className="w-full bg-white border-2 border-brand-navy text-brand-navy font-bold py-3 rounded-xl hover:bg-brand-navy hover:text-white transition-all duration-300 text-sm active:scale-95 shadow-sm">
-                          Request Quote
-                        </button>
-                      </Link>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-
-          {/* --- RESPONSIVE PAGINATION CONTROLS --- */}
-          {totalPages > 1 && (
-            <div className="mt-16 flex justify-center items-center gap-1.5 sm:gap-2 px-2">
-              <button
-                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                disabled={currentPage === 1}
-                className="p-2.5 sm:p-3 rounded-xl border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-colors flex-shrink-0"
-              >
-                <svg
-                  className="w-4 h-4 sm:w-5 sm:h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M15 19l-7-7 7-7"
-                  />
-                </svg>
-              </button>
-
-              <div className="flex gap-1 sm:gap-2 items-center max-w-[70vw] sm:max-w-none overflow-x-auto no-scrollbar py-1">
-                {[...Array(totalPages)].map((_, i) => {
-                  const pageNum = i + 1;
-
-                  // Hide excessive buttons on tiny mobile layouts
-                  const isMobileFiltered =
-                    totalPages > 5 &&
-                    Math.abs(currentPage - pageNum) > 1 &&
-                    pageNum !== 1 &&
-                    pageNum !== totalPages;
-
-                  if (isMobileFiltered) {
-                    if (pageNum === 2 && currentPage > 3) {
-                      return (
-                        <span
-                          key="ellipsis-start"
-                          className="text-gray-400 px-1 text-sm sm:text-base select-none"
-                        >
-                          ...
-                        </span>
-                      );
-                    }
-                    if (
-                      pageNum === totalPages - 1 &&
-                      currentPage < totalPages - 2
-                    ) {
-                      return (
-                        <span
-                          key="ellipsis-end"
-                          className="text-gray-400 px-1 text-sm sm:text-base select-none"
-                        >
-                          ...
-                        </span>
-                      );
-                    }
-                    return null;
-                  }
-
-                  return (
-                    <button
-                      key={i}
-                      onClick={() => setCurrentPage(pageNum)}
-                      className={`w-9 h-9 text-xs sm:w-12 sm:h-12 sm:text-base rounded-xl font-bold transition-all flex-shrink-0 flex items-center justify-center ${
-                        currentPage === pageNum
-                          ? "bg-brand-navy text-white shadow-lg"
-                          : "bg-white border border-gray-200 text-brand-slate hover:border-brand-navy"
-                      }`}
-                    >
-                      {pageNum}
-                    </button>
-                  );
-                })}
+                  Clear all filters
+                </button>
               </div>
-
-              <button
-                onClick={() =>
-                  setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-                }
-                disabled={currentPage === totalPages}
-                className="p-2.5 sm:p-3 rounded-xl border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-colors flex-shrink-0"
-              >
-                <svg
-                  className="w-4 h-4 sm:w-5 sm:h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
-              </button>
-            </div>
-          )}
-
-          {filteredProducts.length === 0 && (
-            <div className="text-center py-32 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200 mt-6">
-              <div className="text-5xl mb-4">🔍</div>
-              <p className="text-brand-slate text-lg font-medium mb-4">
-                No products found matching your criteria.
-              </p>
-              <button
-                onClick={() => setSearchQuery("")}
-                className="text-brand-navy font-extrabold hover:underline"
-              >
-                Clear all filters
-              </button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </div>
   );
 }
+

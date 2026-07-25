@@ -54,20 +54,23 @@ export default function Home() {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 5500);
     return () => clearInterval(timer);
-  }, []);
+  }, [slides.length]);
 
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
   const prevSlide = () =>
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
 
-  // --- RANDOMIZED FEATURED PRODUCTS ---
-  const [randomFeatured, setRandomFeatured] = useState<typeof featuredProducts>(
-    [],
+  // --- RANDOMIZED FEATURED PRODUCTS (HYDRATION SAFE) ---
+  const [randomFeatured, setRandomFeatured] = useState(() =>
+    featuredProducts.slice(0, 4)
   );
 
   useEffect(() => {
-    const shuffled = [...featuredProducts].sort(() => 0.5 - Math.random());
-    setRandomFeatured(shuffled.slice(0, 4));
+    const timer = setTimeout(() => {
+      const shuffled = [...featuredProducts].sort(() => 0.5 - Math.random());
+      setRandomFeatured(shuffled.slice(0, 4));
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   // --- CONTENT ARRAYS ---
@@ -137,6 +140,7 @@ export default function Home() {
                   }
                   alt={slides[currentSlide].title}
                   fill
+                  priority
                   sizes="(max-width: 639px) 100vw, 1px"
                   className="block sm:hidden object-cover object-center"
                 />
@@ -147,7 +151,7 @@ export default function Home() {
             </div>
 
             {/* HERO TEXT & CONTENT OVERLAY WITH BLACK FONT */}
-            <div className="relative z-20 h-full max-w-2xl mx-12 px-6 sm:px-10 lg:px-16 flex flex-col justify-center pt-16 pb-24 md:py-0">
+            <div className="relative z-20 h-full max-w-2xl mx-12 px-6 sm:px-0 lg:px-16 flex flex-col justify-center pt-16 pb-24 md:py-0">
               <div className="max-w-2xl text-left">
                 {/* BADGE TAG */}
                 <motion.div

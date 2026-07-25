@@ -142,7 +142,7 @@ export default function AboutPage() {
                 production stage: tech pack development, prototype sampling,
                 bulk cut-and-sew manufacturing, quality control, and export
                 logistics. This ensures full accountability and a partner who is
-                100% invested in your brand's growth.
+                100% invested in your brand&apos;s growth.
               </p>
               <p>
                 We specialize in{" "}

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
 function ContactFormContent() {
@@ -10,18 +10,10 @@ function ContactFormContent() {
     name: "",
     email: "",
     company: "",
-    details: "",
+    details: itemCode
+      ? `Hi Ali, I am interested in getting a custom manufacturing quote for item: ${itemCode}.\n\nPlease let me know the MOQ and pricing details.`
+      : "",
   });
-
-  // Now it listens perfectly to the Next.js router!
-  useEffect(() => {
-    if (itemCode) {
-      setFormData((prev) => ({
-        ...prev,
-        details: `Hi Ali, I am interested in getting a custom manufacturing quote for item: ${itemCode}.\n\nPlease let me know the MOQ and pricing details.`,
-      }));
-    }
-  }, [itemCode]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -53,7 +45,7 @@ function ContactFormContent() {
           "Oops! There was a problem submitting your form. Please try again.",
         );
       }
-    } catch (error) {
+    } catch {
       alert("Oops! Network error. Please check your connection and try again.");
     }
   };
@@ -66,7 +58,7 @@ function ContactFormContent() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
         <div className="flex flex-col justify-center">
           <h2 className="text-4xl md:text-5xl font-extrabold text-[#1F2937] mb-4">
-            Let's Build Your Next Collection
+            Let&apos;s Build Your Next Collection
           </h2>
           <p className="text-[#475569] text-lg mb-10">
             Ready to turn your concepts into high-quality apparel? Fill out the

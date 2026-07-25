@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -31,61 +31,104 @@ const CATEGORY_MAP: Record<string, string[]> = {
     "Sports Hoodie",
   ],
   "Fitness Wear (Men)": [
-    "Men Gym Short",
-    "Men Gym Rag Top",
-    "Gym Singlet Men",
+    "Gym Short",
+    "Gym Rag Top",
+    "Gym Singlet",
     "Sports Short",
-    "Men Gym Tank Top",
+    "Gym Tank Top",
     "Sports Trouser",
   ],
   "Women Wear": [
-    "Ladies Capri Legging",
-    "Ladies Gym Crop Top",
-    "Ladies Gym Bra",
-    "Women Gym Short",
-    "Ladies Long Legging",
-    "Women Gym Tank Top",
-    "Ladies Yoga Wear",
+    "Capri Legging",
+    "Gym Crop Top",
+    "Gym Bra",
+    "Gym Short",
+    "Long Legging",
+    "Gym Tank Top",
+    "Yoga Wear",
   ],
   "Training Sets": ["Tracksuit", "Sweatsuit", "Sports Hoodie"],
 };
 
+function matchesSubCategory(
+  productCat: string,
+  subCat: string,
+  mainCat: string
+): boolean {
+  if (subCat === "All") return true;
+  const p = (productCat || "").toLowerCase().trim();
+  const s = (subCat || "").toLowerCase().trim();
+
+  if (p === s) return true;
+
+  if (p.includes(s) || s.includes(p)) {
+    if (
+      mainCat === "Fitness Wear (Men)" &&
+      p.includes("women") &&
+      !p.includes("men")
+    ) {
+      return false;
+    }
+    if (
+      mainCat === "Women Wear" &&
+      p.includes("men") &&
+      !p.includes("women")
+    ) {
+      return false;
+    }
+    return true;
+  }
+
+  return false;
+}
+
+function matchesMainCategory(productCat: string, mainCat: string): boolean {
+  if (mainCat === "All Products") return true;
+  const allowedSubCats = CATEGORY_MAP[mainCat] || [];
+  return allowedSubCats.some((subCat) =>
+    matchesSubCategory(productCat, subCat, mainCat)
+  );
+}
+
+interface Product {
+  id: string;
+  name: string;
+  category: string;
+  image: string;
+  "item-code": string;
+}
+
 export default function ProductsClientWrapper({
   initialProducts,
 }: {
-  initialProducts: any[];
+  initialProducts: Product[];
 }) {
   const searchParams = useSearchParams();
   const [activeMainCategory, setActiveMainCategory] = useState("All Products");
   const [activeSubCategory, setActiveSubCategory] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
+
+  const initialSearch = useMemo(
+    () => searchParams.get("item") || searchParams.get("category") || "",
+    [searchParams],
+  );
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   // Pagination State
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
 
-  useEffect(() => {
-    const categoryParam = searchParams.get("category");
-    const itemParam = searchParams.get("item");
-    if (itemParam) setSearchQuery(itemParam);
-    else if (categoryParam) setSearchQuery(categoryParam);
-  }, [searchParams]);
-
-  // Reset pagination when filters change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [activeMainCategory, activeSubCategory, searchQuery]);
-
   const handleMainCategoryClick = (mainCat: string) => {
     setActiveMainCategory(mainCat);
     setActiveSubCategory("All");
+    setCurrentPage(1);
   };
 
   const handleResetFilters = () => {
     setActiveMainCategory("All Products");
     setActiveSubCategory("All");
     setSearchQuery("");
+    setCurrentPage(1);
   };
 
   const activeFiltersCount =
@@ -96,11 +139,14 @@ export default function ProductsClientWrapper({
   const filteredProducts = useMemo(() => {
     let filtered = initialProducts;
     if (activeMainCategory !== "All Products") {
-      const allowedSubCats = CATEGORY_MAP[activeMainCategory];
-      filtered = filtered.filter((p) => allowedSubCats.includes(p.category));
+      filtered = filtered.filter((p) =>
+        matchesMainCategory(p.category, activeMainCategory)
+      );
     }
     if (activeSubCategory !== "All") {
-      filtered = filtered.filter((p) => p.category === activeSubCategory);
+      filtered = filtered.filter((p) =>
+        matchesSubCategory(p.category, activeSubCategory, activeMainCategory)
+      );
     }
     if (searchQuery.trim() !== "") {
       const query = searchQuery.toLowerCase().trim();
@@ -320,16 +366,16 @@ export default function ProductsClientWrapper({
                       <div
                         key={mainCat}
                         className={`rounded-2xl border transition-all overflow-hidden ${isSelected
-                            ? "border-brand-navy bg-blue-50/20 shadow-xs"
-                            : "border-gray-200 bg-white"
+                          ? "border-brand-navy bg-blue-50/20 shadow-xs"
+                          : "border-gray-200 bg-white"
                           }`}
                       >
                         {/* Main Category Header Button */}
                         <button
                           onClick={() => handleMainCategoryClick(mainCat)}
                           className={`w-full flex items-center justify-between px-4 py-3.5 text-left font-bold text-sm transition-colors ${isSelected
-                              ? "bg-brand-navy text-white"
-                              : "text-brand-dark hover:bg-gray-50"
+                            ? "bg-brand-navy text-white"
+                            : "text-brand-dark hover:bg-gray-50"
                             }`}
                         >
                           <span className="flex items-center gap-2">
@@ -373,8 +419,8 @@ export default function ProductsClientWrapper({
                               <button
                                 onClick={() => setActiveSubCategory("All")}
                                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${activeSubCategory === "All"
-                                    ? "bg-brand-dark text-white shadow-xs"
-                                    : "bg-white text-brand-dark border border-gray-200 hover:bg-gray-100"
+                                  ? "bg-brand-dark text-white shadow-xs"
+                                  : "bg-white text-brand-dark border border-gray-200 hover:bg-gray-100"
                                   }`}
                               >
                                 All {mainCat}
@@ -384,8 +430,8 @@ export default function ProductsClientWrapper({
                                   key={subCat}
                                   onClick={() => setActiveSubCategory(subCat)}
                                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${activeSubCategory === subCat
-                                      ? "bg-brand-dark text-white shadow-xs"
-                                      : "bg-white text-brand-dark border border-gray-200 hover:bg-gray-100"
+                                    ? "bg-brand-dark text-white shadow-xs"
+                                    : "bg-white text-brand-dark border border-gray-200 hover:bg-gray-100"
                                     }`}
                                 >
                                   {subCat}
@@ -434,8 +480,8 @@ export default function ProductsClientWrapper({
                     <button
                       onClick={() => handleMainCategoryClick(mainCat)}
                       className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${activeMainCategory === mainCat
-                          ? "bg-brand-navy text-white shadow-md scale-[1.02]"
-                          : "text-brand-slate hover:bg-gray-200/70"
+                        ? "bg-brand-navy text-white shadow-md scale-[1.02]"
+                        : "text-brand-slate hover:bg-gray-200/70"
                         }`}
                     >
                       {mainCat}
@@ -459,8 +505,8 @@ export default function ProductsClientWrapper({
                     <button
                       onClick={() => setActiveSubCategory("All")}
                       className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${activeSubCategory === "All"
-                          ? "bg-brand-dark text-white"
-                          : "bg-gray-100 text-brand-slate hover:bg-gray-200"
+                        ? "bg-brand-dark text-white"
+                        : "bg-gray-100 text-brand-slate hover:bg-gray-200"
                         }`}
                     >
                       All {activeMainCategory}
@@ -470,8 +516,8 @@ export default function ProductsClientWrapper({
                         key={subCat}
                         onClick={() => setActiveSubCategory(subCat)}
                         className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${activeSubCategory === subCat
-                            ? "bg-brand-dark text-white"
-                            : "bg-gray-100 text-brand-slate hover:bg-gray-200"
+                          ? "bg-brand-dark text-white"
+                          : "bg-gray-100 text-brand-slate hover:bg-gray-200"
                           }`}
                       >
                         {subCat}
@@ -598,8 +644,8 @@ export default function ProductsClientWrapper({
                         key={i}
                         onClick={() => setCurrentPage(pageNum)}
                         className={`w-9 h-9 text-xs sm:w-12 sm:h-12 sm:text-base rounded-xl font-bold transition-all flex-shrink-0 flex items-center justify-center ${currentPage === pageNum
-                            ? "bg-brand-navy text-white shadow-lg"
-                            : "bg-white border border-gray-200 text-brand-slate hover:border-brand-navy"
+                          ? "bg-brand-navy text-white shadow-lg"
+                          : "bg-white border border-gray-200 text-brand-slate hover:border-brand-navy"
                           }`}
                       >
                         {pageNum}

@@ -1,6 +1,51 @@
+import type { Metadata } from "next";
+import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How Helanza Ind. collects, uses, and protects the information you share with us, including data submitted through our contact and quote request forms.",
+  alternates: {
+    canonical: "https://www.helanza.com/privacy",
+  },
+  openGraph: {
+    title: "Privacy Policy | Helanza Ind.",
+    description:
+      "How Helanza Ind. collects, uses, and protects the information you share with us.",
+    url: "https://www.helanza.com/privacy",
+    siteName: "Helanza Ind.",
+    images: [
+      {
+        url: "/images/social-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | Helanza Ind.",
+    description:
+      "How Helanza Ind. collects, uses, and protects the information you share with us.",
+    images: ["/images/social-preview.png"],
+  },
+};
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", url: "https://www.helanza.com" },
+  { name: "Privacy Policy", url: "https://www.helanza.com/privacy" },
+]);
+
 export default function PrivacyPolicy() {
   return (
     <main className="bg-white min-h-screen pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Header Section */}
       <div className="bg-[#0F172A] py-20 text-center px-4">
         <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">

@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const CATEGORY_MAP: Record<string, string[]> = {
   "All Products": [],
@@ -14,7 +14,7 @@ const CATEGORY_MAP: Record<string, string[]> = {
     "Ice Hockey",
     "Lacrosse",
     "Soccer",
-    "Vollyball",
+    "Volleyball",
     "Rugby",
   ],
   Jackets: [
@@ -103,6 +103,7 @@ export default function ProductsClientWrapper({
 }: {
   initialProducts: Product[];
 }) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [activeMainCategory, setActiveMainCategory] = useState("All Products");
   const [activeSubCategory, setActiveSubCategory] = useState("All");
@@ -114,21 +115,29 @@ export default function ProductsClientWrapper({
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
-  // Pagination State
-  const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
+
+  // The page number lives in the URL (?page=N) so each page of the catalog
+  // is a real, crawlable address instead of hidden client state — otherwise
+  // search engines only ever see page 1.
+  const isFirstRender = useRef(true);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    router.replace("/products", { scroll: false });
+  }, [activeMainCategory, activeSubCategory, searchQuery, router]);
 
   const handleMainCategoryClick = (mainCat: string) => {
     setActiveMainCategory(mainCat);
     setActiveSubCategory("All");
-    setCurrentPage(1);
   };
 
   const handleResetFilters = () => {
     setActiveMainCategory("All Products");
     setActiveSubCategory("All");
     setSearchQuery("");
-    setCurrentPage(1);
   };
 
   const activeFiltersCount =
@@ -167,14 +176,23 @@ export default function ProductsClientWrapper({
     return filtered;
   }, [activeMainCategory, activeSubCategory, searchQuery, initialProducts]);
 
-  // Pagination Logic
+  // Pagination Logic — current page is derived from the URL and clamped to
+  // the current filtered result set.
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProducts.length / itemsPerPage),
+  );
+  const rawPage = parseInt(searchParams.get("page") || "1", 10);
+  const currentPage = Math.min(
+    Math.max(Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1, 1),
+    totalPages,
+  );
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredProducts.slice(
     indexOfFirstItem,
     indexOfLastItem,
   );
-  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
 
   const currentSubCategories =
     activeMainCategory === "All Products"
@@ -581,25 +599,43 @@ export default function ProductsClientWrapper({
             {/* --- RESPONSIVE PAGINATION CONTROLS --- */}
             {totalPages > 1 && (
               <div className="mt-16 flex justify-center items-center gap-1.5 sm:gap-2 px-2">
-                <button
-                  onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                  disabled={currentPage === 1}
-                  className="p-2.5 sm:p-3 rounded-xl border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-colors flex-shrink-0"
-                >
-                  <svg
-                    className="w-4 h-4 sm:w-5 sm:h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+                {currentPage > 1 ? (
+                  <Link
+                    href={`/products?page=${currentPage - 1}`}
+                    scroll={false}
+                    className="p-2.5 sm:p-3 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors flex-shrink-0 flex items-center justify-center"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M15 19l-7-7 7-7"
-                    />
-                  </svg>
-                </button>
+                    <svg
+                      className="w-4 h-4 sm:w-5 sm:h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M15 19l-7-7 7-7"
+                      />
+                    </svg>
+                  </Link>
+                ) : (
+                  <span className="p-2.5 sm:p-3 rounded-xl border border-gray-200 opacity-30 flex-shrink-0 flex items-center justify-center">
+                    <svg
+                      className="w-4 h-4 sm:w-5 sm:h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M15 19l-7-7 7-7"
+                      />
+                    </svg>
+                  </span>
+                )}
 
                 <div className="flex gap-1 sm:gap-2 items-center max-w-[70vw] sm:max-w-none overflow-x-auto no-scrollbar py-1">
                   {[...Array(totalPages)].map((_, i) => {
@@ -640,41 +676,58 @@ export default function ProductsClientWrapper({
                     }
 
                     return (
-                      <button
+                      <Link
                         key={i}
-                        onClick={() => setCurrentPage(pageNum)}
+                        href={`/products?page=${pageNum}`}
+                        scroll={false}
                         className={`w-9 h-9 text-xs sm:w-12 sm:h-12 sm:text-base rounded-xl font-bold transition-all flex-shrink-0 flex items-center justify-center ${currentPage === pageNum
                           ? "bg-brand-navy text-white shadow-lg"
                           : "bg-white border border-gray-200 text-brand-slate hover:border-brand-navy"
                           }`}
                       >
                         {pageNum}
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>
 
-                <button
-                  onClick={() =>
-                    setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-                  }
-                  disabled={currentPage === totalPages}
-                  className="p-2.5 sm:p-3 rounded-xl border border-gray-200 disabled:opacity-30 hover:bg-gray-50 transition-colors flex-shrink-0"
-                >
-                  <svg
-                    className="w-4 h-4 sm:w-5 sm:h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+                {currentPage < totalPages ? (
+                  <Link
+                    href={`/products?page=${currentPage + 1}`}
+                    scroll={false}
+                    className="p-2.5 sm:p-3 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors flex-shrink-0 flex items-center justify-center"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </button>
+                    <svg
+                      className="w-4 h-4 sm:w-5 sm:h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </Link>
+                ) : (
+                  <span className="p-2.5 sm:p-3 rounded-xl border border-gray-200 opacity-30 flex-shrink-0 flex items-center justify-center">
+                    <svg
+                      className="w-4 h-4 sm:w-5 sm:h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </span>
+                )}
               </div>
             )}
 

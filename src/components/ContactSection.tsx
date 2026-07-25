@@ -2,16 +2,19 @@
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
-function ContactFormContent() {
-  const searchParams = useSearchParams();
-  const itemCode = searchParams.get("item");
-
+function ContactFormFields({
+  headingLevel = "h2",
+  initialItemCode = "",
+}: {
+  headingLevel?: "h1" | "h2";
+  initialItemCode?: string;
+}) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
-    details: itemCode
-      ? `Hi Ali, I am interested in getting a custom manufacturing quote for item: ${itemCode}.\n\nPlease let me know the MOQ and pricing details.`
+    details: initialItemCode
+      ? `Hi Ali, I am interested in getting a custom manufacturing quote for item: ${initialItemCode}.\n\nPlease let me know the MOQ and pricing details.`
       : "",
   });
 
@@ -57,9 +60,15 @@ function ContactFormContent() {
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
         <div className="flex flex-col justify-center">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-[#1F2937] mb-4">
-            Let&apos;s Build Your Next Collection
-          </h2>
+          {headingLevel === "h1" ? (
+            <h1 className="text-4xl md:text-5xl font-extrabold text-[#1F2937] mb-4">
+              Let&apos;s Build Your Next Collection
+            </h1>
+          ) : (
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#1F2937] mb-4">
+              Let&apos;s Build Your Next Collection
+            </h2>
+          )}
           <p className="text-[#475569] text-lg mb-10">
             Ready to turn your concepts into high-quality apparel? Fill out the
             form or contact us directly. Our expert team in Sialkot is ready to
@@ -198,14 +207,40 @@ function ContactFormContent() {
   );
 }
 
-export default function ContactSection() {
+// Only the /contact page needs the ?item= prefill, and only that call site
+// pays for useSearchParams' Suspense requirement. Reading it unconditionally
+// here previously made Next.js freeze the Suspense fallback into the
+// homepage's static build output instead of the real section.
+function ContactFormWithItemParam({
+  headingLevel,
+}: {
+  headingLevel?: "h1" | "h2";
+}) {
+  const searchParams = useSearchParams();
+  const itemCode = searchParams.get("item") || "";
   return (
-    <Suspense
-      fallback={
-        <div className="py-20 text-center">Loading contact form...</div>
-      }
-    >
-      <ContactFormContent />
-    </Suspense>
+    <ContactFormFields headingLevel={headingLevel} initialItemCode={itemCode} />
   );
+}
+
+export default function ContactSection({
+  headingLevel = "h2",
+  readItemFromUrl = false,
+}: {
+  headingLevel?: "h1" | "h2";
+  readItemFromUrl?: boolean;
+}) {
+  if (readItemFromUrl) {
+    return (
+      <Suspense
+        fallback={
+          <div className="py-20 text-center">Loading contact form...</div>
+        }
+      >
+        <ContactFormWithItemParam headingLevel={headingLevel} />
+      </Suspense>
+    );
+  }
+
+  return <ContactFormFields headingLevel={headingLevel} />;
 }

@@ -1,14 +1,82 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import products from "@/data/products.json";
 import ProductsClientWrapper from "@/components/ProductsClientWrapper";
+import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema";
+
+// The ?page= param must be resolved per-request, not frozen into a static
+// build-time render — otherwise every visit (including crawlers) gets the
+// Suspense fallback instead of the actual catalog for every page.
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Product Catalog",
+  description:
+    "Browse Helanza Ind.'s custom apparel catalog: tracksuits, jackets, team uniforms, activewear, and more. OEM/ODM manufacturing from our Sialkot, Pakistan factory.",
+  alternates: {
+    canonical: "https://www.helanza.com/products",
+  },
+  openGraph: {
+    title: "Product Catalog | Helanza Ind. Custom Apparel Manufacturing",
+    description:
+      "Browse our custom apparel catalog: tracksuits, jackets, team uniforms, activewear, and more.",
+    url: "https://www.helanza.com/products",
+    siteName: "Helanza Ind.",
+    images: [
+      {
+        url: "/images/social-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Product Catalog | Helanza Ind. Custom Apparel Manufacturing",
+    description:
+      "Browse our custom apparel catalog: tracksuits, jackets, team uniforms, activewear, and more.",
+    images: ["/images/social-preview.png"],
+  },
+};
+
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: products.map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Product",
+      name: product.name,
+      sku: product["item-code"],
+      category: product.category,
+      image: `https://www.helanza.com${product.image}`,
+      url: `https://www.helanza.com/contact?item=${product["item-code"]}`,
+    },
+  })),
+};
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", url: "https://www.helanza.com" },
+  { name: "Product Catalog", url: "https://www.helanza.com/products" },
+]);
 
 export default function ProductsPage() {
   return (
     <main className="w-full py-6 sm:py-10 min-h-screen">
-      {/* By passing products directly to the client wrapper here, 
-          Next.js includes them in the server-rendered HTML. 
-          Googlebot will now see all your products!
-      */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {/* Products are passed in from the server so the initial HTML
+          includes the current page's items for crawlers. */}
       <Suspense
         fallback={
           <div className="text-center py-20 font-bold">Loading Catalog...</div>

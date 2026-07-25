@@ -1,6 +1,51 @@
+import type { Metadata } from "next";
+import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema";
+
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  description:
+    "The rules and guidelines for placing custom manufacturing orders with Helanza Ind., covering MOQs, export/shipping terms, and custom design rights.",
+  alternates: {
+    canonical: "https://www.helanza.com/terms",
+  },
+  openGraph: {
+    title: "Terms & Conditions | Helanza Ind.",
+    description:
+      "The rules and guidelines for placing custom manufacturing orders with Helanza Ind.",
+    url: "https://www.helanza.com/terms",
+    siteName: "Helanza Ind.",
+    images: [
+      {
+        url: "/images/social-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms & Conditions | Helanza Ind.",
+    description:
+      "The rules and guidelines for placing custom manufacturing orders with Helanza Ind.",
+    images: ["/images/social-preview.png"],
+  },
+};
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", url: "https://www.helanza.com" },
+  { name: "Terms & Conditions", url: "https://www.helanza.com/terms" },
+]);
+
 export default function TermsAndConditions() {
   return (
     <main className="bg-white min-h-screen pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Header Section */}
       <div className="bg-[#0F172A] py-20 text-center px-4">
         <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">

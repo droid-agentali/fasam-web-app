@@ -1,0 +1,101 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { blogPosts } from "@/data/blog-posts";
+import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema";
+
+export const metadata: Metadata = {
+  title: "Blog",
+  description:
+    "Guides on sourcing custom apparel manufacturing: choosing a factory in Pakistan, understanding MOQs, OEM vs ODM, and more from Helanza Ind.",
+  alternates: {
+    canonical: "https://www.helanza.com/blog",
+  },
+  openGraph: {
+    title: "Blog | Helanza Ind. Manufacturing Guides",
+    description:
+      "Guides on sourcing custom apparel manufacturing: choosing a factory in Pakistan, understanding MOQs, OEM vs ODM, and more.",
+    url: "https://www.helanza.com/blog",
+    siteName: "Helanza Ind.",
+    images: [
+      {
+        url: "/images/social-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog | Helanza Ind. Manufacturing Guides",
+    description:
+      "Guides on sourcing custom apparel manufacturing: choosing a factory in Pakistan, understanding MOQs, OEM vs ODM, and more.",
+    images: ["/images/social-preview.png"],
+  },
+};
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", url: "https://www.helanza.com" },
+  { name: "Blog", url: "https://www.helanza.com/blog" },
+]);
+
+function formatDate(isoDate: string) {
+  return new Date(isoDate).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export default function BlogIndexPage() {
+  const sortedPosts = [...blogPosts].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+  );
+
+  return (
+    <main className="w-full py-16 sm:py-20 min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-dark mb-4">
+            Manufacturing Guides
+          </h1>
+          <p className="text-brand-slate text-lg max-w-2xl mx-auto">
+            Practical guides on sourcing, MOQs, and manufacturing models for
+            brands building custom apparel and sportswear.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {sortedPosts.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              className="group flex flex-col bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden p-8"
+            >
+              <span className="text-xs font-black tracking-[0.2em] text-brand-navy uppercase mb-4">
+                {post.category}
+              </span>
+              <h2 className="text-xl font-bold text-brand-dark mb-3 group-hover:text-brand-navy transition-colors">
+                {post.title}
+              </h2>
+              <p className="text-brand-slate leading-relaxed mb-6 flex-grow">
+                {post.excerpt}
+              </p>
+              <div className="flex items-center justify-between text-xs text-brand-slate font-semibold pt-4 border-t border-gray-100">
+                <span>{formatDate(post.publishedAt)}</span>
+                <span>{post.readingTime}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}

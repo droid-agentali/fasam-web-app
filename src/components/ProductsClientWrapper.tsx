@@ -4,104 +4,21 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-
-const CATEGORY_MAP: Record<string, string[]> = {
-  "All Products": [],
-  Uniforms: [
-    "American Football",
-    "Baseball",
-    "Basketball",
-    "Ice Hockey",
-    "Lacrosse",
-    "Soccer",
-    "Volleyball",
-    "Rugby",
-  ],
-  Jackets: [
-    "Bomber Jackets",
-    "Puffer Jacket",
-    "Softshell Jacket",
-    "Varsity Jacket",
-  ],
-  "Casual Wear": [
-    "T-Shirt",
-    "Polo Shirt",
-    "Tracksuit",
-    "Sweatsuit",
-    "Sports Hoodie",
-  ],
-  "Fitness Wear (Men)": [
-    "Gym Short",
-    "Gym Rag Top",
-    "Gym Singlet",
-    "Sports Short",
-    "Gym Tank Top",
-    "Sports Trouser",
-  ],
-  "Women Wear": [
-    "Capri Legging",
-    "Gym Crop Top",
-    "Gym Bra",
-    "Gym Short",
-    "Long Legging",
-    "Gym Tank Top",
-    "Yoga Wear",
-  ],
-  "Training Sets": ["Tracksuit", "Sweatsuit", "Sports Hoodie"],
-};
-
-function matchesSubCategory(
-  productCat: string,
-  subCat: string,
-  mainCat: string
-): boolean {
-  if (subCat === "All") return true;
-  const p = (productCat || "").toLowerCase().trim();
-  const s = (subCat || "").toLowerCase().trim();
-
-  if (p === s) return true;
-
-  if (p.includes(s) || s.includes(p)) {
-    if (
-      mainCat === "Fitness Wear (Men)" &&
-      p.includes("women") &&
-      !p.includes("men")
-    ) {
-      return false;
-    }
-    if (
-      mainCat === "Women Wear" &&
-      p.includes("men") &&
-      !p.includes("women")
-    ) {
-      return false;
-    }
-    return true;
-  }
-
-  return false;
-}
-
-function matchesMainCategory(productCat: string, mainCat: string): boolean {
-  if (mainCat === "All Products") return true;
-  const allowedSubCats = CATEGORY_MAP[mainCat] || [];
-  return allowedSubCats.some((subCat) =>
-    matchesSubCategory(productCat, subCat, mainCat)
-  );
-}
-
-interface Product {
-  id: string;
-  name: string;
-  category: string;
-  image: string;
-  "item-code": string;
-}
+import {
+  CATEGORY_MAP,
+  CATEGORY_DESCRIPTIONS,
+  matchesSubCategory,
+  matchesMainCategory,
+  slugifyProduct,
+  type Product,
+} from "@/lib/product-catalog";
 
 export default function ProductsClientWrapper({
   initialProducts,
+  lastUpdated,
 }: {
   initialProducts: Product[];
+  lastUpdated: string;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -210,6 +127,15 @@ export default function ProductsClientWrapper({
             </h1>
             <p className="text-brand-slate text-xs sm:text-sm mt-1">
               {filteredProducts.length} items found
+            </p>
+            <p className="text-brand-slate/60 text-xs mt-1">
+              Last updated:{" "}
+              {new Date(lastUpdated).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                timeZone: "UTC",
+              })}
             </p>
           </div>
 
@@ -512,6 +438,13 @@ export default function ProductsClientWrapper({
 
           {/* --- PRODUCT GRID --- */}
           <div className="flex-1">
+            {/* Category Description */}
+            {CATEGORY_DESCRIPTIONS[activeMainCategory] && (
+              <p className="text-brand-slate text-sm sm:text-base leading-relaxed mb-6 max-w-3xl">
+                {CATEGORY_DESCRIPTIONS[activeMainCategory]}
+              </p>
+            )}
+
             {/* Desktop Sub-Category Filter Bar */}
             {activeMainCategory !== "All Products" &&
               currentSubCategories.length > 0 && (
@@ -560,20 +493,24 @@ export default function ProductsClientWrapper({
                     key={product.id}
                     className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col group border-b-4 border-b-transparent hover:border-b-brand-navy"
                   >
-                    <div className="relative aspect-[4/5] w-full bg-[#f8fafc] overflow-hidden flex-shrink-0">
-                      <Image
-                        src={product.image}
-                        alt={product.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 300px"
-                        priority={index < 4}
-                        className="object-contain p-6 group-hover:scale-110 transition-transform duration-700"
-                      />
-                    </div>
+                    <Link href={`/products/${slugifyProduct(product)}`}>
+                      <div className="relative aspect-[4/5] w-full bg-[#f8fafc] overflow-hidden flex-shrink-0">
+                        <Image
+                          src={product.image}
+                          alt={`Custom ${product.name} - Style ${product["item-code"]}`}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 300px"
+                          priority={index < 4}
+                          className="object-contain p-6 group-hover:scale-110 transition-transform duration-700"
+                        />
+                      </div>
+                    </Link>
                     <div className="p-5 flex flex-col flex-grow">
-                      <h3 className="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-navy transition-colors line-clamp-1">
-                        {product.name}
-                      </h3>
+                      <Link href={`/products/${slugifyProduct(product)}`}>
+                        <h3 className="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-navy transition-colors line-clamp-1">
+                          {product.name} — {product["item-code"]}
+                        </h3>
+                      </Link>
                       <p className="text-[10px] font-black tracking-[0.2em] text-brand-slate uppercase mb-3">
                         {product.category}
                       </p>
@@ -582,11 +519,11 @@ export default function ProductsClientWrapper({
                           Code: {product["item-code"]}
                         </span>
                         <Link
-                          href={`/contact?item=${product["item-code"]}`}
+                          href={`/products/${slugifyProduct(product)}`}
                           className="mt-5 block w-full"
                         >
                           <button className="w-full bg-white border-2 border-brand-navy text-brand-navy font-bold py-3 rounded-xl hover:bg-brand-navy hover:text-white transition-all duration-300 text-sm active:scale-95 shadow-sm">
-                            Request Quote
+                            View Details
                           </button>
                         </Link>
                       </div>

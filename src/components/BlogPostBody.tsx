@@ -47,7 +47,9 @@ export default function BlogPostBody({
             return (
               <p
                 key={index}
-                className="text-[#475569] text-lg leading-relaxed"
+                className={`text-[#475569] text-lg leading-relaxed${
+                  index === 0 ? " speakable-summary" : ""
+                }`}
               >
                 {renderInlineText(block.text)}
               </p>

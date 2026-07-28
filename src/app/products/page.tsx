@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import products from "@/data/products.json";
 import ProductsClientWrapper from "@/components/ProductsClientWrapper";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema";
+import { slugifyProduct } from "@/lib/product-catalog";
 
 // The ?page= param must be resolved per-request, not frozen into a static
 // build-time render — otherwise every visit (including crawlers) gets the
@@ -50,11 +51,11 @@ const itemListSchema = {
     position: index + 1,
     item: {
       "@type": "Product",
-      name: product.name,
+      name: `${product.name} - Style ${product["item-code"]}`,
       sku: product["item-code"],
       category: product.category,
       image: `https://www.helanza.com${product.image}`,
-      url: `https://www.helanza.com/contact?item=${product["item-code"]}`,
+      url: `https://www.helanza.com/products/${slugifyProduct(product)}`,
     },
   })),
 };
@@ -63,6 +64,17 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Home", url: "https://www.helanza.com" },
   { name: "Product Catalog", url: "https://www.helanza.com/products" },
 ]);
+
+// Bump this when the catalog's content actually changes (new products, copy, etc.).
+const lastUpdated = "2026-07-28";
+
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Product Catalog | Helanza Ind.",
+  url: "https://www.helanza.com/products",
+  dateModified: lastUpdated,
+};
 
 export default function ProductsPage() {
   return (
@@ -75,6 +87,10 @@ export default function ProductsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
       {/* Products are passed in from the server so the initial HTML
           includes the current page's items for crawlers. */}
       <Suspense
@@ -82,7 +98,7 @@ export default function ProductsPage() {
           <div className="text-center py-20 font-bold">Loading Catalog...</div>
         }
       >
-        <ProductsClientWrapper initialProducts={products} />
+        <ProductsClientWrapper initialProducts={products} lastUpdated={lastUpdated} />
       </Suspense>
     </main>
   );

@@ -1,5 +1,7 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog-posts";
+import products from "@/data/products.json";
+import { slugifyProduct, type Product } from "@/lib/product-catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Use your real domain here
@@ -8,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Bump this when page content actually changes — a dynamic new Date()
   // here regenerates on every build/request and makes lastmod meaningless
   // to crawlers.
-  const lastModified = new Date("2026-07-25");
+  const lastModified = new Date("2026-07-28");
 
   const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
@@ -16,6 +18,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.6,
   }));
+
+  const productEntries: MetadataRoute.Sitemap = (products as Product[]).map(
+    (product) => ({
+      url: `${baseUrl}/products/${slugifyProduct(product)}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    }),
+  );
 
   return [
     {
@@ -30,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...productEntries,
     {
       url: `${baseUrl}/about`,
       lastModified,

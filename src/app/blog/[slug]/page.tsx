@@ -19,15 +19,16 @@ export async function generateMetadata({
   if (!post) return {};
 
   const url = `https://www.helanza.com/blog/${post.slug}`;
+  const seoTitle = post.metaTitle ?? post.title;
 
   return {
-    title: post.title,
+    title: seoTitle,
     description: post.metaDescription,
     alternates: {
       canonical: url,
     },
     openGraph: {
-      title: post.title,
+      title: seoTitle,
       description: post.metaDescription,
       url,
       siteName: "Helanza Ind.",
@@ -45,7 +46,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: seoTitle,
       description: post.metaDescription,
       images: ["/images/social-preview.png"],
     },
@@ -82,9 +83,10 @@ export default async function BlogPostPage({
     url,
     image: `https://www.helanza.com/images/social-preview.png`,
     author: {
-      "@type": "Organization",
-      name: "Helanza Ind.",
-      url: "https://www.helanza.com",
+      "@type": "Person",
+      name: post.author,
+      jobTitle: post.authorTitle,
+      url: "https://www.helanza.com/about",
     },
     publisher: {
       "@type": "Organization",
@@ -97,6 +99,10 @@ export default async function BlogPostPage({
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", ".speakable-summary"],
     },
   };
 
@@ -155,7 +161,15 @@ export default async function BlogPostPage({
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-dark mt-4 mb-4">
             {post.title}
           </h1>
-          <div className="flex items-center gap-4 text-sm text-brand-slate font-semibold">
+          <div className="flex flex-wrap items-center gap-4 text-sm text-brand-slate font-semibold">
+            <span>
+              By{" "}
+              <Link href="/about" className="text-brand-navy hover:underline">
+                {post.author}
+              </Link>
+              , {post.authorTitle}
+            </span>
+            <span>·</span>
             <span>
               {new Date(post.publishedAt).toLocaleDateString("en-US", {
                 year: "numeric",

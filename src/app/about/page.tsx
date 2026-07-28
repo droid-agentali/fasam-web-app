@@ -7,7 +7,7 @@ import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Meet Ali Hassan, founder of Helanza Ind. - a direct OEM/ODM apparel and sportswear factory in Sialkot, Pakistan. See our manufacturing process, MOQs, and export logistics.",
+    "Meet Ali Hassan, founder of Helanza Ind. - a direct OEM/ODM apparel factory in Sialkot, Pakistan. See our manufacturing process, MOQs, and export logistics.",
   alternates: {
     canonical: "https://www.helanza.com/about",
   },
@@ -70,6 +70,17 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "About Us", url: "https://www.helanza.com/about" },
 ]);
 
+// Bump this when the About page's content actually changes.
+const lastUpdated = "2026-07-28";
+
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "About Helanza Ind.",
+  url: "https://www.helanza.com/about",
+  dateModified: lastUpdated,
+};
+
 export default function AboutPage() {
   return (
     <>
@@ -85,7 +96,11 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <AboutContent />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <AboutContent lastUpdated={lastUpdated} />
     </>
   );
 }

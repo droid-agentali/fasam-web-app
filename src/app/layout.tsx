@@ -11,12 +11,11 @@ export const metadata: Metadata = {
 
   // ── TITLE & DESCRIPTION ──────────────────────────────────────────────────
   title: {
-    default:
-      "Custom Apparel Manufacturer Pakistan | OEM Sportswear Factory | Helanza Ind.",
-    template: "%s | Helanza Ind. - Sialkot Apparel Manufacturer",
+    default: "Custom Apparel Manufacturer Pakistan | Helanza Ind.",
+    template: "%s | Helanza Ind.",
   },
   description:
-    "Helanza Ind. is a direct OEM/ODM apparel factory in Sialkot, Pakistan. We manufacture custom tracksuits, jackets, uniforms, activewear & sportswear for global brands. Low MOQ. Free quote.",
+    "Helanza Ind. is a direct OEM/ODM apparel factory in Sialkot, Pakistan, manufacturing custom tracksuits, jackets, uniforms & sportswear. Low MOQ. Free quote.",
 
   // ── KEYWORDS ─────────────────────────────────────────────────────────────
   keywords: [

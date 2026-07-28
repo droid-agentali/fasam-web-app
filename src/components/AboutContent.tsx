@@ -5,7 +5,7 @@ import Image from "next/image";
 import { manufacturingSteps } from "@/data/manufacturing-steps";
 import { aboutFaqs } from "@/data/about-faqs";
 
-export default function AboutContent() {
+export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
   // 4 Testimonials Carousel Data
   const testimonials = [
     {
@@ -75,6 +75,15 @@ export default function AboutContent() {
             <h1 className="text-3xl font-bold text-[#1F2937] mb-6 border-l-4 border-[#1E3A8A] pl-4">
               Your Trusted OEM/ODM Sportswear Manufacturer in Sialkot, Pakistan
             </h1>
+            <p className="text-sm text-brand-slate/70 mb-6">
+              Last updated:{" "}
+              {new Date(lastUpdated).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                timeZone: "UTC",
+              })}
+            </p>
             <div className="space-y-4 text-[#475569] text-lg leading-relaxed">
               <p>
                 <strong className="text-[#1F2937]">

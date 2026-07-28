@@ -8,11 +8,15 @@ export type BlogContentBlock =
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Shorter variant for <title>/OG tags when the display title is too long for SEO best practice. */
+  metaTitle?: string;
   excerpt: string;
   metaDescription: string;
   category: string;
   publishedAt: string;
   readingTime: string;
+  author: string;
+  authorTitle: string;
   content: BlogContentBlock[];
 }
 
@@ -20,13 +24,16 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-choose-a-custom-apparel-manufacturer-in-pakistan",
     title: "How to Choose a Custom Apparel Manufacturer in Pakistan",
+    metaTitle: "Choosing an Apparel Manufacturer in Pakistan",
     excerpt:
       "Confirming you're dealing with a real factory (not a trading agent), understanding MOQ and sampling upfront, and verifying export track record before you commit.",
     metaDescription:
-      "A practical guide to vetting custom apparel manufacturers in Pakistan: how to tell a factory from a trading agent, what questions to ask, and red flags to watch for.",
+      "A practical guide to vetting custom apparel manufacturers in Pakistan: telling a factory from a trading agent, key questions to ask, and red flags to watch for.",
     category: "Sourcing Guide",
     publishedAt: "2026-06-15",
     readingTime: "6 min read",
+    author: "Ali Hassan",
+    authorTitle: "Founder, Helanza Ind.",
     content: [
       {
         type: "paragraph",
@@ -81,13 +88,16 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "understanding-moqs-for-private-label-sportswear",
     title: "Understanding MOQs for Private Label Sportswear",
+    metaTitle: "MOQs for Private Label Sportswear",
     excerpt:
       "What a Minimum Order Quantity actually is, why it exists, typical ranges by product type, and how to work within it as a new brand.",
     metaDescription:
-      "A clear breakdown of Minimum Order Quantities (MOQ) for private label sportswear: why they exist, typical ranges by product type, and how new brands can work within them.",
+      "A clear breakdown of Minimum Order Quantities (MOQ) for private label sportswear: why they exist, typical ranges, and how new brands can work within them.",
     category: "Buyer Education",
     publishedAt: "2026-07-01",
     readingTime: "7 min read",
+    author: "Ali Hassan",
+    authorTitle: "Founder, Helanza Ind.",
     content: [
       {
         type: "paragraph",
@@ -164,6 +174,8 @@ export const blogPosts: BlogPost[] = [
     category: "Manufacturing Basics",
     publishedAt: "2026-07-20",
     readingTime: "6 min read",
+    author: "Ali Hassan",
+    authorTitle: "Founder, Helanza Ind.",
     content: [
       {
         type: "paragraph",

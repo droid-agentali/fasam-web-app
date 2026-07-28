@@ -171,10 +171,10 @@ export default async function ProductDetailPage({
 
             <p className="text-brand-slate leading-relaxed mb-8">
               This item is manufactured to order at our direct OEM/ODM factory
-              in Sialkot, Pakistan — your choice of fabric, colors, sizing, and
+              in Sialkot, Pakistan - your choice of fabric, colors, sizing, and
               branding (woven labels, heat-press logos, custom packaging).
               MOQs for new private label collections typically start at
-              50-100 pieces per style/color.
+              30-50 pieces per style/color.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-10">

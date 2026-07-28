@@ -53,13 +53,13 @@ export const CATEGORY_MAP: Record<string, string[]> = {
 
 export const CATEGORY_DESCRIPTIONS: Record<string, string> = {
   "All Products":
-    "Every category we manufacture as a direct OEM/ODM factory — custom fabric, colors, and branding on every item, with low MOQs for new private label collections.",
+    "Every category we manufacture as a direct OEM/ODM factory - custom fabric, colors, and branding on every item, with low MOQs for new private label collections.",
   Uniforms:
-    "Custom team uniforms for soccer, basketball, baseball, ice hockey, lacrosse, volleyball, rugby, and American football — sublimated to your team colors and logos, made to order.",
+    "Custom team uniforms for soccer, basketball, baseball, ice hockey, lacrosse, volleyball, rugby, and American football - sublimated to your team colors and logos, made to order.",
   Jackets:
     "Bomber, puffer, softshell, and varsity jackets manufactured to your spec, with your choice of fabric, lining, and custom embroidery or heat-press branding.",
   "Casual Wear":
-    "T-shirts, polos, tracksuits, sweatsuits, and sports hoodies produced as private label pieces — your labels, your colors, your branding.",
+    "T-shirts, polos, tracksuits, sweatsuits, and sports hoodies produced as private label pieces - your labels, your colors, your branding.",
   "Fitness Wear (Men)":
     "Gym shorts, rag tops, singlets, tank tops, and training trousers built for your brand's private label activewear line.",
   "Women Wear":

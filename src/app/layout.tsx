@@ -105,13 +105,13 @@ export default function RootLayout({
               url: "https://www.helanza.com",
               logo: "https://www.helanza.com/icon.png",
               description:
-                "Helanza Ind. is a direct OEM/ODM custom apparel and sportswear manufacturer based in Sialkot, Pakistan. We produce tracksuits, jackets, uniforms, activewear, and women's wear for global brands.",
+                "Helanza Ind. is a direct sportswear and OEM/ODM custom apparel manufacturer based in Sialkot, Pakistan. We produce tracksuits, jackets, uniforms, activewear, and women's wear for global brands.",
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "Abdullah Street, Mohalla Fateh Garh",
                 addressLocality: "Sialkot",
                 addressRegion: "Punjab",
-                postalCode: "51310",
+                postalCode: "51350",
                 addressCountry: "PK",
               },
               geo: {
@@ -122,14 +122,14 @@ export default function RootLayout({
               contactPoint: {
                 "@type": "ContactPoint",
                 email: "info@helanza.com",
-                telephone: "+92-346-6818926",
+                telephone: "+92 346 6818926",
                 contactType: "sales",
                 availableLanguage: "English",
               },
               sameAs: [
-                "https://www.linkedin.com/company/helanza-industry/",
-                "https://www.instagram.com/helanza_ind/",
-                "https://www.instagram.com/helanza_sports/",
+                "https://www.linkedin.com/company/helanza-industry",
+                "https://www.instagram.com/helanza_ind",
+                "https://www.instagram.com/helanza_sports",
                 "https://www.facebook.com/profile.php?id=61582720753301",
                 "https://x.com/HelanzaInd",
               ],

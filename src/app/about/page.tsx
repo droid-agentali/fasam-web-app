@@ -5,16 +5,16 @@ import { manufacturingSteps } from "@/data/manufacturing-steps";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About Us | Direct Apparel Manufacturing Factory",
   description:
-    "Meet Ali Hassan, founder of Helanza Ind. - a direct OEM/ODM apparel factory in Sialkot, Pakistan. See our manufacturing process, MOQs, and export logistics.",
+    "Helanza Ind. is a direct OEM/ODM apparel factory in Sialkot, Pakistan. Serving sportswear brands, sports teams, and businesses worldwide with quality apparel production.",
   alternates: {
     canonical: "https://www.helanza.com/about",
   },
   openGraph: {
     title: "About Helanza Ind. | OEM/ODM Apparel Factory in Sialkot, Pakistan",
     description:
-      "Meet the founder and see our manufacturing process, from cutting to shipping.",
+      "Direct apparel manufacturing for brands worldwide. Explore our cut-and-sew production, quality control, and global logistics.",
     url: "https://www.helanza.com/about",
     siteName: "Helanza Ind.",
     images: [
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
         url: "/images/social-preview.png",
         width: 1200,
         height: 630,
-        alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
+        alt: "Helanza Ind. - Direct Apparel Manufacturer Sialkot Pakistan",
       },
     ],
     locale: "en_US",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Helanza Ind. | OEM/ODM Apparel Factory in Sialkot, Pakistan",
     description:
-      "Meet the founder and see our manufacturing process, from cutting to shipping.",
+      "Direct apparel manufacturing for brands worldwide. Explore our cut-and-sew production, quality control, and global logistics.",
     images: ["/images/social-preview.png"],
   },
 };

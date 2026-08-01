@@ -151,7 +151,7 @@ export default function Home() {
             </div>
 
             {/* HERO TEXT & CONTENT OVERLAY WITH BLACK FONT */}
-            <div className="relative z-20 h-full max-w-2xl mx-12 px-6 sm:px-0 lg:px-16 flex flex-col justify-center pt-16 pb-24 md:py-0">
+            <div className="relative z-20 h-full max-w-2xl mx-12 px-0 lg:px-16 flex flex-col justify-center pt-16 pb-24 md:py-0">
               <div className="max-w-2xl text-left">
                 {/* BADGE TAG */}
                 <motion.div

@@ -132,6 +132,7 @@ export default function RootLayout({
                 "https://www.instagram.com/helanza_sports",
                 "https://www.facebook.com/profile.php?id=61582720753301",
                 "https://x.com/HelanzaInd",
+                "https://web.facebook.com/it5hassan",
               ],
               knowsAbout: [
                 "Custom Apparel Manufacturing",

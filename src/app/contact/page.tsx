@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     siteName: "Helanza Ind.",
     images: [
       {
-        url: "/images/social-preview.png",
-        width: 1200,
-        height: 630,
+        url: "/icon.png",
+        width: 512,
+        height: 512,
         alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
       },
     ],
@@ -32,11 +32,11 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Contact Helanza Ind. | Request a Custom Manufacturing Quote",
     description:
       "Reach our Sialkot, Pakistan factory directly by email, WhatsApp, or our contact form.",
-    images: ["/images/social-preview.png"],
+    images: ["/icon.png"],
   },
 };
 

@@ -18,9 +18,9 @@ export const metadata: Metadata = {
     siteName: "Helanza Ind.",
     images: [
       {
-        url: "/images/social-preview.png",
-        width: 1200,
-        height: 630,
+        url: "/icon.png",
+        width: 512,
+        height: 512,
         alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
       },
     ],
@@ -28,11 +28,11 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Blog | Helanza Ind. Manufacturing Guides",
     description:
       "Guides on sourcing custom apparel manufacturing: choosing a factory in Pakistan, understanding MOQs, OEM vs ODM, and more.",
-    images: ["/images/social-preview.png"],
+    images: ["/icon.png"],
   },
 };
 

@@ -54,50 +54,46 @@ export default function Navbar() {
                   : pathname?.startsWith(item.href);
 
               return (
-                <Link key={item.name} href={item.href}>
-                  <motion.div
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.97 }}
-                    className={`font-semibold text-sm px-4 py-2 rounded-xl transition-all duration-200 ${
-                      isActive
-                        ? "bg-brand-navy text-white shadow-xs font-bold"
-                        : "text-brand-dark hover:text-brand-navy hover:bg-gray-100/70"
-                    }`}
-                  >
-                    {item.name}
-                  </motion.div>
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`font-semibold text-sm px-4 py-2 rounded-xl transition-all duration-200 ${
+                    isActive
+                      ? "bg-brand-navy text-white shadow-xs font-bold"
+                      : "text-brand-dark hover:text-brand-navy hover:bg-gray-100/70"
+                  }`}
+                >
+                  {item.name}
                 </Link>
               );
             })}
 
             {/* Request Quote Desktop CTA Button */}
-            <Link href="/contact" className="ml-2">
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="bg-brand-navy hover:bg-brand-dark text-white font-extrabold text-xs lg:text-sm px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-1.5"
+            <Link
+              href="/contact"
+              className="ml-2 bg-brand-navy hover:bg-brand-dark text-white font-extrabold text-xs lg:text-sm px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-1.5 active:scale-95"
+            >
+              <span>Request Quote</span>
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
               >
-                <span>Request Quote</span>
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2.5"
-                    d="M14 5l7 7m0 0l-7 7m7-7H3"
-                  />
-                </svg>
-              </motion.button>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2.5"
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                />
+              </svg>
             </Link>
           </div>
 
           {/* Mobile Menu Toggle Button */}
           <div className="md:hidden flex items-center">
             <button
+              type="button"
               onClick={toggleMenu}
               className="text-brand-dark hover:text-brand-navy focus:outline-none p-2 rounded-xl hover:bg-gray-100/60 transition-colors"
               aria-label="Toggle Navigation Menu"
@@ -151,41 +147,38 @@ export default function Navbar() {
                     key={item.name}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className="block"
+                    className={`block font-semibold text-base px-4 py-3 rounded-xl transition-all ${
+                      isActive
+                        ? "bg-brand-navy text-white shadow-xs font-bold"
+                        : "text-brand-dark hover:bg-gray-100/70"
+                    }`}
                   >
-                    <motion.div
-                      whileTap={{ scale: 0.98 }}
-                      className={`font-semibold text-base px-4 py-3 rounded-xl transition-all ${
-                        isActive
-                          ? "bg-brand-navy text-white shadow-xs font-bold"
-                          : "text-brand-dark hover:bg-gray-100/70"
-                      }`}
-                    >
-                      {item.name}
-                    </motion.div>
+                    {item.name}
                   </Link>
                 );
               })}
 
               {/* Request Quote Mobile CTA Button */}
               <div className="pt-2">
-                <Link href="/contact" onClick={() => setIsOpen(false)}>
-                  <button className="w-full bg-brand-navy hover:bg-brand-dark text-white font-extrabold text-base py-3 px-4 rounded-xl shadow-md transition-all active:scale-95 text-center flex items-center justify-center gap-2">
-                    <span>Request Quote</span>
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2.5"
-                        d="M14 5l7 7m0 0l-7 7m7-7H3"
-                      />
-                    </svg>
-                  </button>
+                <Link
+                  href="/contact"
+                  onClick={() => setIsOpen(false)}
+                  className="w-full bg-brand-navy hover:bg-brand-dark text-white font-extrabold text-base py-3 px-4 rounded-xl shadow-md transition-all active:scale-95 text-center flex items-center justify-center gap-2"
+                >
+                  <span>Request Quote</span>
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2.5"
+                      d="M14 5l7 7m0 0l-7 7m7-7H3"
+                    />
+                  </svg>
                 </Link>
               </div>
             </div>

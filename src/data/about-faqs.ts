@@ -5,19 +5,35 @@ export interface AboutFaq {
 
 export const aboutFaqs: AboutFaq[] = [
   {
-    q: "What is your Minimum Order Quantity (MOQ)?",
-    a: "Our MOQs vary depending on the product type and customization required. Generally, for new private label collections, our MOQs start at 50-100 pieces per style/color. We aim to be flexible for growing brands.",
+    q: "What is your Minimum Order Quantity (MOQ) for custom apparel orders?",
+    a: "Our standard MOQ starts at 30-50 pieces per style/color for new private label brands. We offer flexible low MOQs to help emerging sportswear and activewear brands launch their collections smoothly.",
   },
   {
-    q: "Do you offer complete Private Label services?",
-    a: "Yes. We are a comprehensive OEM/ODM manufacturer. We handle everything from fabric sourcing, custom pattern making, and tech packs to manufacturing, woven labels, heat press logos, neck tags, and customized packaging.",
+    q: "Do you provide complete Private Label OEM/ODM manufacturing?",
+    a: "Yes, we are a full-service OEM/ODM factory in Sialkot, Pakistan. We handle pattern making, fabric sourcing, cut-and-sew, woven labels, heat-press logos, embroidery, custom neck tags, and branded polybag packaging.",
   },
   {
-    q: "How do you handle sampling before bulk production?",
-    a: "We provide initial prototypes based on your tech packs or reference samples. Sampling allows us to refine fit and details. Sampling fees are applicable but are usually half refundable upon placing a bulk production order that meets our specific volume criteria.",
+    q: "How long does sample development take before bulk production?",
+    a: "Custom sample creation typically takes 7 to 10 working days after tech pack and artwork confirmation. Once approved, samples are dispatched via express air courier (DHL/FedEx) for your final review.",
   },
   {
-    q: "What are your shipping and export logistics options from Sialkot?",
-    a: "Being located in Sialkot, a major export hub, we have efficient logistics partners. We offer both competitive Air Freight (fast, via partners like DHL/FedEx) and Sea Freight (cost-effective for bulk) options depending on your urgency and volume.",
+    q: "Can you manufacture custom sizes based on US, European, or UK size charts?",
+    a: "Absolutely. We craft garments according to your exact tech pack measurements or custom size specifications (US, EU, UK, or Asian sizing), including oversized, athletic, slim, or unisex fits.",
+  },
+  {
+    q: "What fabric compositions and GSM weights do you work with?",
+    a: "We work with a wide range of export-grade fabrics: 100% cotton fleece, French terry, cotton-polyester blends, moisture-wicking polyester spandex, nylon spandex, and sublimated performance knits with custom GSM weights.",
+  },
+  {
+    q: "What are your payment terms for international buyers?",
+    a: "For sample orders, we accept Western Union, MoneyGram, or direct bank transfer. For bulk orders, standard terms are a 50% deposit to initiate production and the remaining 50% balance upon completion prior to export dispatch.",
+  },
+  {
+    q: "How are international shipping and customs logistics handled from Sialkot?",
+    a: "Sialkot is Pakistan's premier export hub. We partner with global couriers (DHL, FedEx, UPS) for fast express air shipping (3-5 days) and offer FOB/CIF Sea Freight for bulk container shipments worldwide.",
+  },
+  {
+    q: "Can I send reference samples or tech packs for exact replication?",
+    a: "Yes! You can send us physical garment samples, PDF tech packs, or high-res mockups. Our pattern masters and tailors will replicate fit, stitching details, and fabric feel to your exact specifications.",
   },
 ];

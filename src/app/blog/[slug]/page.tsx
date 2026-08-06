@@ -34,9 +34,9 @@ export async function generateMetadata({
       siteName: "Helanza Ind.",
       images: [
         {
-          url: "/images/social-preview.png",
-          width: 1200,
-          height: 630,
+          url: "/icon.png",
+          width: 512,
+          height: 512,
           alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
         },
       ],
@@ -45,10 +45,10 @@ export async function generateMetadata({
       publishedTime: post.publishedAt,
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title: seoTitle,
       description: post.metaDescription,
-      images: ["/images/social-preview.png"],
+      images: ["/icon.png"],
     },
   };
 }

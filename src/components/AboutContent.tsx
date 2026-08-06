@@ -433,65 +433,69 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
       {/* 5. FAQ SECTION */}
       <section id="faq" className="py-20 bg-gray-50 border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12">
-            <div className="lg:col-span-1">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#1F2937] mb-4 border-l-4 border-[#1E3A8A] pl-4">
-                Manufacturing FAQ
-              </h2>
-            </div>
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-dark mb-4">
+              International Buyers FAQ
+            </h2>
+            <p className="text-brand-slate text-base sm:text-lg">
+              Frequently asked questions by global sportswear brands, teams, and wholesalers sourcing from Sialkot, Pakistan.
+            </p>
+          </div>
 
-            <div className="lg:col-span-2 space-y-4">
-              {aboutFaqs.map((faq, index) => (
-                <div
-                  key={index}
-                  className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+          {/* 2-COLUMN GRID ON DESKTOP (4 items per col), 1-COLUMN ON MOBILE (4 items visible) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            {aboutFaqs.map((faq, index) => (
+              <div
+                key={index}
+                className={`bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden transition-all ${
+                  index >= 4 ? "hidden md:block" : "block"
+                }`}
+              >
+                <button
+                  onClick={() =>
+                    setActiveFaq(activeFaq === index ? null : index)
+                  }
+                  className="w-full flex justify-between items-center p-5 sm:p-6 text-left font-bold text-base sm:text-lg text-brand-dark hover:text-brand-navy transition-colors gap-4"
                 >
-                  <button
-                    onClick={() =>
-                      setActiveFaq(activeFaq === index ? null : index)
-                    }
-                    className="w-full flex justify-between items-center p-6 text-left"
+                  <span className="leading-snug">{faq.q}</span>
+                  <span
+                    className={`text-brand-navy font-bold text-2xl transition-transform duration-200 flex-shrink-0 ${
+                      activeFaq === index ? "rotate-180" : ""
+                    }`}
                   >
-                    <span className="font-bold text-lg text-[#1F2937] pr-4">
-                      {faq.q}
-                    </span>
-                    <span
-                      className={`text-[#1E3A8A] font-bold text-3xl transition-transform ${activeFaq === index ? "rotate-180" : ""}`}
+                    <svg
+                      width="16"
+                      height="10"
+                      viewBox="0 0 18 11"
+                      fill="none"
                     >
-                      <svg
-                        width="18"
-                        height="11"
-                        viewBox="0 0 18 11"
-                        fill="none"
-                      >
-                        <path
-                          d="M1 1L9 9L17 1"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </span>
-                  </button>
+                      <path
+                        d="M1 1L9 9L17 1"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
 
-                  <AnimatePresence>
-                    {activeFaq === index && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-6 pb-6 pt-0 border-t border-gray-50 text-[#475569] leading-relaxed">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              ))}
-            </div>
+                <AnimatePresence>
+                  {activeFaq === index && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 pb-6 pt-0 sm:px-6 text-brand-slate text-sm sm:text-base leading-relaxed border-t border-gray-100 pt-3">
+                        {faq.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ))}
           </div>
         </div>
       </section>

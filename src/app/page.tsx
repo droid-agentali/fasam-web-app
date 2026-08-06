@@ -6,6 +6,10 @@ import ContactSection from "@/components/ContactSection";
 import featuredProducts from "@/data/featured-products.json";
 import Image from "next/image";
 
+// Module-level cache: keeps featured products identical while navigating tabs during a session,
+// but generates a fresh random set when the web app is refreshed (page reload).
+let sessionFeaturedProducts: typeof featuredProducts | null = null;
+
 export default function Home() {
   // --- HERO SLIDER STATE ---
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -60,17 +64,19 @@ export default function Home() {
   const prevSlide = () =>
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
 
-  // --- RANDOMIZED FEATURED PRODUCTS (HYDRATION SAFE) ---
+  // --- FEATURED PRODUCTS (STAYS SAME ON TAB NAV, CHANGES ON PAGE REFRESH) ---
   const [randomFeatured, setRandomFeatured] = useState(() =>
-    featuredProducts.slice(0, 4)
+    sessionFeaturedProducts
+      ? sessionFeaturedProducts
+      : featuredProducts.slice(0, 4)
   );
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    if (!sessionFeaturedProducts) {
       const shuffled = [...featuredProducts].sort(() => 0.5 - Math.random());
-      setRandomFeatured(shuffled.slice(0, 4));
-    }, 0);
-    return () => clearTimeout(timer);
+      sessionFeaturedProducts = shuffled.slice(0, 4);
+    }
+    setRandomFeatured(sessionFeaturedProducts);
   }, []);
 
   // --- CONTENT ARRAYS ---

@@ -116,10 +116,42 @@ export default function ProductsClientWrapper({
       ? []
       : CATEGORY_MAP[activeMainCategory];
 
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY <= 80) {
+        setIsHeaderVisible(true);
+      } else if (
+        currentScrollY > lastScrollY &&
+        currentScrollY - lastScrollY > 5
+      ) {
+        setIsHeaderVisible(false);
+      } else if (
+        currentScrollY < lastScrollY &&
+        lastScrollY - currentScrollY > 5
+      ) {
+        setIsHeaderVisible(true);
+      }
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
   return (
     <div className="w-full">
       {/* --- FIXED SEARCH & HEADER SECTION --- */}
-      <div className="sticky top-[80px] z-30 bg-white border-b border-gray-100 mb-6 pb-4 pt-2 shadow-xs w-full">
+      <div
+        className={`sticky top-[80px] z-30 bg-white border-b border-gray-100 mb-6 pb-4 pt-2 shadow-xs w-full transition-all duration-300 ease-in-out ${
+          isHeaderVisible
+            ? "md:translate-y-0 md:opacity-100"
+            : "md:-translate-y-full md:opacity-0 md:pointer-events-none"
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-dark">
@@ -414,7 +446,11 @@ export default function ProductsClientWrapper({
         <div className="flex flex-col lg:flex-row gap-8">
           {/* --- DESKTOP SIDEBAR --- */}
           <div className="hidden lg:block w-64 flex-shrink-0">
-            <div className="sticky top-48 bg-gray-50 p-5 rounded-2xl border border-gray-200 shadow-xs">
+            <div
+              className={`sticky transition-all duration-300 ease-in-out bg-gray-50 p-5 rounded-2xl border border-gray-200 shadow-xs max-h-[calc(100vh-110px)] overflow-y-auto ${
+                isHeaderVisible ? "top-[190px]" : "top-[96px]"
+              }`}
+            >
               <h2 className="text-sm font-bold tracking-widest text-brand-dark uppercase mb-4 border-b border-gray-200 pb-2">
                 Categories
               </h2>
@@ -500,7 +536,8 @@ export default function ProductsClientWrapper({
                           alt={`Custom ${product.name} - Style ${product["item-code"]}`}
                           fill
                           sizes="(max-width: 768px) 100vw, 300px"
-                          priority={index < 4}
+                          priority={index < 6}
+                          loading={index < 6 ? "eager" : "lazy"}
                           className="object-contain p-6 group-hover:scale-110 transition-transform duration-700"
                         />
                       </div>

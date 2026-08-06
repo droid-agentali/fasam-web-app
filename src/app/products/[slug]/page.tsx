@@ -148,6 +148,7 @@ export default async function ProductDetailPage({
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               priority
+              loading="eager"
               className="object-contain p-10"
             />
           </div>

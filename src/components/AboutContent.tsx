@@ -310,6 +310,38 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
         </div>
       </section>
 
+      {/* 2. WHO IS HELANZA IND. — direct-answer AEO block */}
+      <section className="py-16 bg-white border-b border-gray-200">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1F2937] mb-5">
+            Who Is Helanza Ind.?
+          </h2>
+          <p className="text-lg text-[#475569] leading-relaxed">
+            Helanza Ind. is a direct OEM/ODM apparel manufacturer based in
+            Sialkot, Pakistan, specializing in custom sportswear, team
+            uniforms, gym apparel, and private label clothing. We
+            manufacture in-house — from tech pack development and pattern
+            cutting through cut-and-sew production, 4-stage quality control,
+            and export logistics — for brands, teams, gyms, and wholesalers
+            ordering from as low as 30-50 pieces per style/color. Browse our{" "}
+            <Link
+              href="/products"
+              className="text-brand-navy font-semibold underline hover:no-underline"
+            >
+              product catalog
+            </Link>{" "}
+            or read our guide to{" "}
+            <Link
+              href="/blog/oem-vs-odm-whats-the-difference"
+              className="text-brand-navy font-semibold underline hover:no-underline"
+            >
+              OEM vs ODM manufacturing
+            </Link>{" "}
+            to see which route fits your brand.
+          </p>
+        </div>
+      </section>
+
       {/* 3. PROCESS SECTION (Responsive: 1 col on mobile, 5 on desktop) */}
       <section id="manufacturing-flow" className="py-20 bg-gray-50 border-y border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -335,7 +367,7 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
               >
                 <Image
                   src={step.image}
-                  alt={step.name}
+                  alt={`${step.name} — custom apparel manufacturing step at Helanza Ind., Sialkot`}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -496,6 +528,50 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
                 </AnimatePresence>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. LEARN MORE — internal link-out to supporting blog content */}
+      <section className="py-16 bg-white border-t border-gray-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#1F2937] mb-6 text-center">
+            Learn More About Custom Manufacturing
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Link
+              href="/blog/how-to-choose-a-custom-apparel-manufacturer-in-pakistan"
+              className="block bg-gray-50 hover:bg-blue-50 border border-gray-100 hover:border-blue-200 rounded-xl p-5 transition-colors"
+            >
+              <p className="font-bold text-brand-dark text-sm mb-1">
+                How to Choose a Custom Apparel Manufacturer in Pakistan
+              </p>
+              <p className="text-xs text-brand-slate">
+                A vetting checklist for evaluating factories vs. agents.
+              </p>
+            </Link>
+            <Link
+              href="/blog/understanding-moqs-for-private-label-sportswear"
+              className="block bg-gray-50 hover:bg-blue-50 border border-gray-100 hover:border-blue-200 rounded-xl p-5 transition-colors"
+            >
+              <p className="font-bold text-brand-dark text-sm mb-1">
+                Understanding MOQs for Private Label Sportswear
+              </p>
+              <p className="text-xs text-brand-slate">
+                Why minimum order quantities exist and how to work within them.
+              </p>
+            </Link>
+            <Link
+              href="/blog/oem-vs-odm-whats-the-difference"
+              className="block bg-gray-50 hover:bg-blue-50 border border-gray-100 hover:border-blue-200 rounded-xl p-5 transition-colors"
+            >
+              <p className="font-bold text-brand-dark text-sm mb-1">
+                OEM vs ODM: What&apos;s the Difference?
+              </p>
+              <p className="text-xs text-brand-slate">
+                Which manufacturing model fits your brand.
+              </p>
+            </Link>
           </div>
         </div>
       </section>

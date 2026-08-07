@@ -7,7 +7,7 @@ import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema";
 export const metadata: Metadata = {
   title: "About Us | Direct Apparel Manufacturing Factory",
   description:
-    "Helanza Ind. is a direct OEM/ODM apparel factory in Sialkot, Pakistan. Serving sportswear brands, sports teams, and businesses worldwide with quality apparel production.",
+    "Helanza Ind. is a direct OEM/ODM apparel factory in Sialkot, Pakistan, manufacturing custom sportswear, team uniforms, and private label clothing.",
   alternates: {
     canonical: "https://www.helanza.com/about",
   },
@@ -75,10 +75,15 @@ const lastUpdated = "2026-07-28";
 
 const webPageSchema = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
+  "@type": "AboutPage",
   name: "About Helanza Ind.",
   url: "https://www.helanza.com/about",
   dateModified: lastUpdated,
+  mainEntity: {
+    "@type": ["Organization", "LocalBusiness"],
+    name: "Helanza Ind.",
+    url: "https://www.helanza.com",
+  },
 };
 
 export default function AboutPage() {

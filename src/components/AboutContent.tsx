@@ -143,7 +143,7 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
         <div className="absolute inset-0 opacity-40 pointer-events-none bg-[radial-[#1E3A8A]_1px,transparent_1px] [background-size:24px_24px]"></div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start pb-16 border-b border-gray-200">
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -167,7 +167,7 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
               </h1>
 
               <p className="text-base sm:text-lg text-[#475569] leading-relaxed mb-8 max-w-xl">
-                Every order — from first sample to final shipment — is managed in-house, so you get one accountable manufacturing partner instead of a chain of subcontractors and agents.
+                Every order - from first sample to final shipment - is managed in-house, so you get one accountable manufacturing partner instead of a chain of subcontractors and agents.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
@@ -228,8 +228,68 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
             </motion.div>
           </div>
 
+          {/* 2. WHO IS HELANZA IND. — direct-answer AEO block */}
+          <section className="pt-16 border-gray-200">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1F2937] mb-5">
+                Who Is Helanza Ind.?
+              </h2>
+              <p className="text-lg text-[#475569] leading-relaxed">
+                Helanza Ind. is a direct OEM/ODM apparel manufacturer based in
+                Sialkot, Pakistan - the country&apos;s dedicated hub for
+                sportswear and sporting goods production. We specialize in
+                custom sportswear, team uniforms, gym apparel, and private
+                label clothing, handled entirely in-house: tech pack
+                development, pattern cutting, cut-and-sew production, 4-stage
+                quality control, and export logistics, all under one roof. We
+                work with brands, teams, gyms, and wholesalers ordering from as
+                low as 15-30 pieces per design, scaling up as your volume
+                grows. Browse our{" "}
+                <Link
+                  href="/products"
+                  className="text-brand-navy font-semibold underline hover:no-underline"
+                >
+                  product catalog
+                </Link>{" "}
+                or read our guide to{" "}
+                <Link
+                  href="/blog/oem-vs-odm-whats-the-difference"
+                  className="text-brand-navy font-semibold underline hover:no-underline"
+                >
+                  OEM vs ODM manufacturing
+                </Link>{" "}
+                to see which route fits your brand.
+              </p>
+            </div>
+          </section>
+
+          {/* Sleek Capabilities Banner Bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="mt-8 bg-gradient-to-r from-slate-900 via-[#1E3A8A] to-slate-900 rounded-2xl p-5 shadow-xl text-white flex flex-col sm:flex-row items-center justify-between gap-4 border border-white/10"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shrink-0"></div>
+              <p className="text-xs sm:text-sm font-bold tracking-wide uppercase text-white/90">
+                OEM/ODM Production Lines Active For:
+              </p>
+            </div>
+            <div className="flex flex-wrap justify-center items-center gap-2">
+              {trustCategories.map((cat) => (
+                <span
+                  key={cat}
+                  className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold backdrop-blur-xs transition-colors cursor-default"
+                >
+                  {cat}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
           {/* 6 Interactive Sequential Manufacturing Cards */}
-          <div className="mt-14 pt-10 border-t border-gray-200/80">
+          <div className="mt-16 pt-16 border-t border-gray-200/80">
             <div className="flex items-center justify-between mb-6">
               <span className="text-xs font-extrabold uppercase tracking-widest text-[#1E3A8A] flex items-center gap-2">
                 <span className="h-1.5 w-6 bg-[#1E3A8A] rounded-full"></span>
@@ -282,66 +342,6 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
               ))}
             </div>
           </div>
-
-          {/* Sleek Capabilities Banner Bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="mt-8 bg-gradient-to-r from-slate-900 via-[#1E3A8A] to-slate-900 rounded-2xl p-5 shadow-xl text-white flex flex-col sm:flex-row items-center justify-between gap-4 border border-white/10"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shrink-0"></div>
-              <p className="text-xs sm:text-sm font-bold tracking-wide uppercase text-white/90">
-                OEM/ODM Production Lines Active For:
-              </p>
-            </div>
-            <div className="flex flex-wrap justify-center items-center gap-2">
-              {trustCategories.map((cat) => (
-                <span
-                  key={cat}
-                  className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold backdrop-blur-xs transition-colors cursor-default"
-                >
-                  {cat}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* 2. WHO IS HELANZA IND. — direct-answer AEO block */}
-      <section className="py-16 bg-white border-b border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1F2937] mb-5">
-            Who Is Helanza Ind.?
-          </h2>
-          <p className="text-lg text-[#475569] leading-relaxed">
-            Helanza Ind. is a direct OEM/ODM apparel manufacturer based in
-            Sialkot, Pakistan — the country&apos;s dedicated hub for
-            sportswear and sporting goods production. We specialize in
-            custom sportswear, team uniforms, gym apparel, and private
-            label clothing, handled entirely in-house: tech pack
-            development, pattern cutting, cut-and-sew production, 4-stage
-            quality control, and export logistics, all under one roof. We
-            work with brands, teams, gyms, and wholesalers ordering from as
-            low as 15-30 pieces per design, scaling up as your volume
-            grows. Browse our{" "}
-            <Link
-              href="/products"
-              className="text-brand-navy font-semibold underline hover:no-underline"
-            >
-              product catalog
-            </Link>{" "}
-            or read our guide to{" "}
-            <Link
-              href="/blog/oem-vs-odm-whats-the-difference"
-              className="text-brand-navy font-semibold underline hover:no-underline"
-            >
-              OEM vs ODM manufacturing
-            </Link>{" "}
-            to see which route fits your brand.
-          </p>
         </div>
       </section>
 
@@ -482,9 +482,8 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
             {aboutFaqs.map((faq, index) => (
               <div
                 key={index}
-                className={`bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden transition-all ${
-                  index >= 4 ? "hidden md:block" : "block"
-                }`}
+                className={`bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden transition-all ${index >= 4 ? "hidden md:block" : "block"
+                  }`}
               >
                 <button
                   onClick={() =>
@@ -494,9 +493,8 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
                 >
                   <span className="leading-snug">{faq.q}</span>
                   <span
-                    className={`text-brand-navy font-bold text-2xl transition-transform duration-200 flex-shrink-0 ${
-                      activeFaq === index ? "rotate-180" : ""
-                    }`}
+                    className={`text-brand-navy font-bold text-2xl transition-transform duration-200 flex-shrink-0 ${activeFaq === index ? "rotate-180" : ""
+                      }`}
                   >
                     <svg
                       width="16"

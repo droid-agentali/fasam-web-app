@@ -6,7 +6,7 @@ export interface AboutFaq {
 export const aboutFaqs: AboutFaq[] = [
   {
     q: "What is your Minimum Order Quantity (MOQ) for custom apparel orders?",
-    a: "Our standard MOQ starts at 30-50 pieces per style/color for new private label brands. We offer flexible low MOQs to help emerging sportswear and activewear brands launch their collections smoothly.",
+    a: "Our standard MOQ starts at 15-30 pieces per design for new private label brands. We offer flexible low MOQs to help emerging sportswear and activewear brands launch their collections smoothly.",
   },
   {
     q: "Do you provide complete Private Label OEM/ODM manufacturing?",

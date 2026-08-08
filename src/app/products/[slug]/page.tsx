@@ -82,19 +82,21 @@ export default async function ProductDetailPage({
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 4);
 
+  // Typed as a Service, not a Product: these are made-to-order manufacturing
+  // runs with no fixed retail price, not stocked items with a checkout price
+  // — so schema.org's Product type (and Google's offers/review/aggregateRating
+  // requirement for it) doesn't accurately describe what's being offered.
   const productSchema = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "Service",
+    serviceType: `Custom ${product.name} Manufacturing`,
     name: `${product.name} - ${product["item-code"]}`,
-    sku: product["item-code"],
+    description: `Custom ${product.name} manufacturing from Helanza Ind., style ${product["item-code"]}. Made to order with your choice of fabric, colors, and branding.`,
     category: product.category,
     image: `https://www.helanza.com${product.image}`,
     url,
-    brand: {
-      "@type": "Brand",
-      name: "Helanza Ind.",
-    },
-    manufacturer: {
+    areaServed: "Worldwide",
+    provider: {
       "@type": "Organization",
       name: "Helanza Ind.",
       url: "https://www.helanza.com",
@@ -164,19 +166,19 @@ export default async function ProductDetailPage({
               Style: {product["item-code"]}
             </span>
 
-            {categoryDescription && (
-              <p className="text-brand-slate text-lg leading-relaxed mb-6">
-                {categoryDescription}
-              </p>
-            )}
-
-            <p className="text-brand-slate leading-relaxed mb-8">
+            <p className="text-brand-slate leading-relaxed mb-6">
               This item is manufactured to order at our direct OEM/ODM factory
               in Sialkot, Pakistan - your choice of fabric, colors, sizing, and
               branding (woven labels, heat-press logos, custom packaging).
               MOQs for new private label collections typically start at
-              30-50 pieces per style/color.
+              15-30 pieces per design.
             </p>
+
+            {categoryDescription && (
+              <p className="text-brand-slate text-lg leading-relaxed mb-8">
+                {categoryDescription}
+              </p>
+            )}
 
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
               <Link

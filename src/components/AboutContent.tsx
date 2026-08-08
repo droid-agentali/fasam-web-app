@@ -72,7 +72,7 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
     {
       step: "Step 03",
       title: "Low MOQ Support",
-      badge: "30 Pcs Start",
+      badge: "15 Pcs Start",
       desc: "Accessible minimum order quantities built for growing apparel brands.",
       accent: "from-amber-500/10 via-orange-500/5 to-transparent",
       badgeColor: "bg-amber-100 text-amber-800 border-amber-200",
@@ -167,7 +167,7 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
               </h1>
 
               <p className="text-base sm:text-lg text-[#475569] leading-relaxed mb-8 max-w-xl">
-                Helanza Ind. is an apparel manufacturer in Sialkot, Pakistan, specializing in custom sportswear, team uniforms, gym apparel, and private label clothing. Every order is managed in-house from sampling and production to quality inspection and worldwide delivery - ensuring consistent quality, competitive pricing, and reliable lead times.
+                Every order — from first sample to final shipment — is managed in-house, so you get one accountable manufacturing partner instead of a chain of subcontractors and agents.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
@@ -318,12 +318,15 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
           </h2>
           <p className="text-lg text-[#475569] leading-relaxed">
             Helanza Ind. is a direct OEM/ODM apparel manufacturer based in
-            Sialkot, Pakistan, specializing in custom sportswear, team
-            uniforms, gym apparel, and private label clothing. We
-            manufacture in-house — from tech pack development and pattern
-            cutting through cut-and-sew production, 4-stage quality control,
-            and export logistics — for brands, teams, gyms, and wholesalers
-            ordering from as low as 30-50 pieces per style/color. Browse our{" "}
+            Sialkot, Pakistan — the country&apos;s dedicated hub for
+            sportswear and sporting goods production. We specialize in
+            custom sportswear, team uniforms, gym apparel, and private
+            label clothing, handled entirely in-house: tech pack
+            development, pattern cutting, cut-and-sew production, 4-stage
+            quality control, and export logistics, all under one roof. We
+            work with brands, teams, gyms, and wholesalers ordering from as
+            low as 15-30 pieces per design, scaling up as your volume
+            grows. Browse our{" "}
             <Link
               href="/products"
               className="text-brand-navy font-semibold underline hover:no-underline"

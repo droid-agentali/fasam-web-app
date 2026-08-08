@@ -43,6 +43,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Items are typed as Service, not Product — see products/[slug]/page.tsx for why:
+// these are made-to-order manufacturing runs with no fixed price, so the
+// Product type's offers/review/aggregateRating requirement doesn't apply.
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
@@ -50,9 +53,9 @@ const itemListSchema = {
     "@type": "ListItem",
     position: index + 1,
     item: {
-      "@type": "Product",
+      "@type": "Service",
+      serviceType: `Custom ${product.name} Manufacturing`,
       name: `${product.name} - Style ${product["item-code"]}`,
-      sku: product["item-code"],
       category: product.category,
       image: `https://www.helanza.com${product.image}`,
       url: `https://www.helanza.com/products/${slugifyProduct(product)}`,

@@ -76,7 +76,7 @@ export const blogPosts: BlogPost[] = [
       { type: "heading", text: "What This Looks Like at Helanza Ind." },
       {
         type: "paragraph",
-        text: "We're a direct OEM/ODM factory based in Sialkot — not a trading agent — and every order runs through one point of contact: our founder, Ali Hassan, who personally oversees tech pack development, sampling, cut-and-sew production, quality control, and export logistics. Every partnership starts with a signed NDA, MOQs for private label collections typically start at 30–50 pieces per style/color, and sampling fees are usually half-refundable once a qualifying bulk order is placed. If you're evaluating manufacturers using the checklist above, we're happy to answer every one of those questions directly — see our [FAQ](/about#faq) for more detail.",
+        text: "We're a direct OEM/ODM factory based in Sialkot — not a trading agent — and every order runs through one point of contact: our founder, Ali Hassan, who personally oversees tech pack development, sampling, cut-and-sew production, quality control, and export logistics. Every partnership starts with a signed NDA, MOQs for private label collections typically start at 15–30 pieces per design, and sampling fees are usually half-refundable once a qualifying bulk order is placed. If you're evaluating manufacturers using the checklist above, we're happy to answer every one of those questions directly — see our [FAQ](/about#faq) for more detail.",
       },
       { type: "heading", text: "Ready to Compare Manufacturers?" },
       {
@@ -113,7 +113,7 @@ export const blogPosts: BlogPost[] = [
         type: "table",
         headers: ["Product Type", "Typical MOQ per Style/Color", "Why"],
         rows: [
-          ["Basic T-shirts / Polos", "30–50 pieces", "Simple cut-and-sew, minimal setup"],
+          ["Basic T-shirts / Polos", "15–30 pieces", "Simple cut-and-sew, minimal setup"],
           ["Tracksuits / Sweatsuits", "50–150 pieces", "Multi-panel cutting, more fabric/trim variety"],
           ["Sublimated Team Uniforms", "100–300 pieces", "Custom dye-sublimation print setup per design"],
           ["Jackets (Bomber, Varsity, etc.)", "100–200 pieces", "More components: linings, zippers, embroidery"],
@@ -144,7 +144,7 @@ export const blogPosts: BlogPost[] = [
         type: "faq",
         items: [
           {
-            q: "What if I only need 20–30 pieces?",
+            q: "What if I only need 5–10 pieces?",
             a: "Most factories running custom cut-and-sew production can't profitably produce below their MOQ threshold, since setup costs don't scale down. If your volume is genuinely that low, look for manufacturers offering sample-run or small-batch programs, though pricing per piece will be significantly higher than at full MOQ.",
           },
           {
@@ -160,7 +160,7 @@ export const blogPosts: BlogPost[] = [
       { type: "heading", text: "Our Approach at Helanza Ind." },
       {
         type: "paragraph",
-        text: "For new private label collections, our MOQs typically start at 30–50 pieces per style/color, and we work with early-stage brands specifically because we understand that a smaller first order is often how a new relationship gets tested. [Get in touch](/contact) with your target style and volume, and we'll tell you plainly whether it's workable — no vague quotes.",
+        text: "For new private label collections, our MOQs typically start at 15–30 pieces per design, and we work with early-stage brands specifically because we understand that a smaller first order is often how a new relationship gets tested. [Get in touch](/contact) with your target style and volume, and we'll tell you plainly whether it's workable — no vague quotes.",
       },
     ],
   },

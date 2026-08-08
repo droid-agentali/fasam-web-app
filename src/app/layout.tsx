@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      { url: "/icon.png", type: "image/png" },
+      { url: "/images/helanza-favicon.png", type: "image/png" },
     ],
-    shortcut: "/icon.png",
-    apple: "/icon.png",
+    shortcut: "/images/helanza-favicon.png",
+    apple: "/images/helanza-favicon.png",
   },
 
   // ── TITLE & DESCRIPTION ──────────────────────────────────────────────────

@@ -66,12 +66,12 @@ export default function ProductsClientWrapper({
     let filtered = initialProducts;
     if (activeMainCategory !== "All Products") {
       filtered = filtered.filter((p) =>
-        matchesMainCategory(p.category, activeMainCategory)
+        matchesMainCategory(p.category, activeMainCategory, p["item-code"])
       );
     }
     if (activeSubCategory !== "All") {
       filtered = filtered.filter((p) =>
-        matchesSubCategory(p.category, activeSubCategory, activeMainCategory)
+        matchesSubCategory(p.category, activeSubCategory, activeMainCategory, p["item-code"])
       );
     }
     if (searchQuery.trim() !== "") {

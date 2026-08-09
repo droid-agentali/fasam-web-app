@@ -75,7 +75,7 @@ export default async function ProductDetailPage({
   }
 
   const url = `https://www.helanza.com/products/${slug}`;
-  const mainCategory = getMainCategoryForProduct(product.category);
+  const mainCategory = getMainCategoryForProduct(product.category, product["item-code"]);
   const categoryDescription = CATEGORY_DESCRIPTIONS[mainCategory];
 
   const relatedProducts = allProducts
@@ -124,7 +124,7 @@ export default async function ProductDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="text-sm text-brand-slate mb-8 flex flex-wrap items-center gap-1.5">
           <Link href="/" className="hover:text-brand-navy transition-colors">
             Home

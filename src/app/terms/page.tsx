@@ -56,7 +56,7 @@ export default function TermsAndConditions() {
         </p>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 mt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
         <section className="mb-10">
           <h2 className="text-2xl font-bold text-brand-dark mb-4">
             1. Manufacturing & Orders

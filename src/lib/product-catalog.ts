@@ -72,7 +72,35 @@ export function matchesSubCategory(
   productCat: string,
   subCat: string,
   mainCat: string,
+  itemCode?: string,
 ): boolean {
+  if (itemCode) {
+    const codeUpper = itemCode.toUpperCase();
+    if (
+      mainCat === "Fitness Wear (Men)" &&
+      (codeUpper.startsWith("HL-WS") ||
+        codeUpper.startsWith("HL-WT") ||
+        codeUpper.startsWith("HL-CT") ||
+        codeUpper.startsWith("HL-GB") ||
+        codeUpper.startsWith("HL-CL") ||
+        codeUpper.startsWith("HL-LL") ||
+        codeUpper.startsWith("HL-YW"))
+    ) {
+      return false;
+    }
+    if (
+      mainCat === "Women Wear" &&
+      (codeUpper.startsWith("HL-GS") ||
+        codeUpper.startsWith("HL-MT") ||
+        codeUpper.startsWith("HL-RT") ||
+        codeUpper.startsWith("HL-SM") ||
+        codeUpper.startsWith("HL-SR") ||
+        codeUpper.startsWith("HL-TR"))
+    ) {
+      return false;
+    }
+  }
+
   if (subCat === "All") return true;
   const p = (productCat || "").toLowerCase().trim();
   const s = (subCat || "").toLowerCase().trim();
@@ -100,18 +128,25 @@ export function matchesSubCategory(
   return false;
 }
 
-export function matchesMainCategory(productCat: string, mainCat: string): boolean {
+export function matchesMainCategory(
+  productCat: string,
+  mainCat: string,
+  itemCode?: string,
+): boolean {
   if (mainCat === "All Products") return true;
   const allowedSubCats = CATEGORY_MAP[mainCat] || [];
   return allowedSubCats.some((subCat) =>
-    matchesSubCategory(productCat, subCat, mainCat),
+    matchesSubCategory(productCat, subCat, mainCat, itemCode),
   );
 }
 
 /** Finds which top-level catalog category (Uniforms, Jackets, etc.) a product's raw category belongs to. */
-export function getMainCategoryForProduct(productCat: string): string {
+export function getMainCategoryForProduct(
+  productCat: string,
+  itemCode?: string,
+): string {
   const mainCat = Object.keys(CATEGORY_MAP).find(
-    (key) => key !== "All Products" && matchesMainCategory(productCat, key),
+    (key) => key !== "All Products" && matchesMainCategory(productCat, key, itemCode),
   );
   return mainCat ?? "All Products";
 }

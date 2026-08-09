@@ -40,16 +40,15 @@ export default function BlogPostBody({
   content: BlogContentBlock[];
 }) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {content.map((block, index) => {
         switch (block.type) {
           case "paragraph":
             return (
               <p
                 key={index}
-                className={`text-[#475569] text-lg leading-relaxed${
-                  index === 0 ? " speakable-summary" : ""
-                }`}
+                className={`text-[#475569] text-lg leading-relaxed${index === 0 ? " speakable-summary" : ""
+                  }`}
               >
                 {renderInlineText(block.text)}
               </p>
@@ -58,19 +57,24 @@ export default function BlogPostBody({
             return (
               <h2
                 key={index}
-                className="text-2xl md:text-3xl font-bold text-[#1F2937] pt-6"
+                className="text-2xl md:text-3xl font-extrabold text-brand-dark pt-8 border-t border-gray-100"
               >
                 {block.text}
               </h2>
             );
           case "list":
             return (
-              <ul
-                key={index}
-                className="list-disc list-outside pl-6 space-y-2 text-[#475569] text-lg leading-relaxed"
-              >
+              <ul key={index} className="space-y-3.5 my-6">
                 {block.items.map((item, itemIndex) => (
-                  <li key={itemIndex}>{renderInlineText(item)}</li>
+                  <li
+                    key={itemIndex}
+                    className="flex items-start gap-3.5 text-[#475569] text-base sm:text-lg leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100/80 shadow-xs"
+                  >
+                    <span className="w-6 h-6 rounded-full bg-[#0F172A] text-white flex items-center justify-center shrink-0 font-extrabold text-xs mt-0.5 shadow-sm">
+                      ✓
+                    </span>
+                    <span className="flex-1 font-medium">{renderInlineText(item)}</span>
+                  </li>
                 ))}
               </ul>
             );
@@ -78,33 +82,33 @@ export default function BlogPostBody({
             return (
               <div
                 key={index}
-                className="overflow-x-auto rounded-xl border border-gray-200"
+                className="overflow-hidden rounded-2xl border border-gray-200 shadow-md my-8"
               >
                 <table className="w-full text-left border-collapse text-sm sm:text-base">
                   <thead>
-                    <tr className="bg-gray-50">
+                    <tr className="bg-[#0F172A] text-white">
                       {block.headers.map((header, headerIndex) => (
                         <th
                           key={headerIndex}
-                          className="px-4 py-3 font-bold text-[#1F2937] border-b border-gray-200"
+                          className="px-5 py-4 font-bold tracking-wide"
                         >
                           {header}
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className="divide-y divide-gray-100">
                     {block.rows.map((row, rowIndex) => (
                       <tr
                         key={rowIndex}
                         className={
-                          rowIndex % 2 === 0 ? "bg-white" : "bg-gray-50/50"
+                          rowIndex % 2 === 0 ? "bg-white" : "bg-slate-50/70"
                         }
                       >
                         {row.map((cell, cellIndex) => (
                           <td
                             key={cellIndex}
-                            className="px-4 py-3 text-[#475569] border-b border-gray-100"
+                            className="px-5 py-4 text-[#475569] font-medium"
                           >
                             {cell}
                           </td>
@@ -117,19 +121,40 @@ export default function BlogPostBody({
             );
           case "faq":
             return (
-              <div key={index} className="space-y-4">
+              <div key={index} className="space-y-4 my-8">
                 {block.items.map((faq, faqIndex) => (
                   <div
                     key={faqIndex}
-                    className="bg-gray-50 rounded-xl border border-gray-100 p-6"
+                    className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-all"
                   >
-                    <p className="font-bold text-lg text-[#1F2937] mb-2">
-                      {faq.q}
+                    <p className="font-bold text-lg text-brand-dark mb-2 flex items-center gap-2">
+                      <span className="text-brand-navy">Q:</span> {faq.q}
                     </p>
-                    <p className="text-[#475569] leading-relaxed">{faq.a}</p>
+                    <p className="text-[#475569] leading-relaxed text-base sm:text-lg pl-6 border-l-2 border-brand-navy/30">
+                      {faq.a}
+                    </p>
                   </div>
                 ))}
               </div>
+            );
+          case "image":
+            return (
+              <figure key={index} className="my-10">
+                <div className="relative w-full h-[300px] sm:h-[420px] rounded-3xl bg-slate-200/90 flex items-center justify-center border border-slate-300/60 shadow-sm">
+                  <svg
+                    className="w-20 h-20 text-slate-400/80"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-1.96-2.36L6.5 17h11l-3.54-4.71zM8.5 11c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11z" />
+                  </svg>
+                </div>
+                {block.caption && (
+                  <figcaption className="mt-3 text-center text-sm font-semibold text-brand-slate italic">
+                    {block.caption}
+                  </figcaption>
+                )}
+              </figure>
             );
           default:
             return null;

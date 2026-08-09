@@ -234,22 +234,22 @@
     "id": "34",
     "name": "Gym Short",
     "category": "Gym Short",
-    "image": "/images/web-imgs/HL-GS-201.png",
-    "item-code": "HL-GS-201"
+    "image": "/images/web-imgs/HL-WS-101.png",
+    "item-code": "HL-WS-101"
   },
   {
     "id": "35",
     "name": "Gym Short",
     "category": "Gym Short",
-    "image": "/images/web-imgs/HL-GS-202.png",
-    "item-code": "HL-GS-202"
+    "image": "/images/web-imgs/HL-WS-102.png",
+    "item-code": "HL-WS-102"
   },
   {
     "id": "36",
     "name": "Gym Short",
     "category": "Gym Short",
-    "image": "/images/web-imgs/HL-GS-203.png",
-    "item-code": "HL-GS-203"
+    "image": "/images/web-imgs/HL-WS-103.png",
+    "item-code": "HL-WS-103"
   },
   {
     "id": "37",
@@ -675,43 +675,43 @@
     "id": "97",
     "name": "Gym Tank Top",
     "category": "Gym Tank Top",
-    "image": "/images/web-imgs/HL-TT-101.png",
-    "item-code": "HL-TT-101"
+    "image": "/images/web-imgs/HL-MT-101.png",
+    "item-code": "HL-MT-101"
   },
   {
     "id": "98",
     "name": "Gym Tank Top",
     "category": "Gym Tank Top",
-    "image": "/images/web-imgs/HL-TT-102.png",
-    "item-code": "HL-TT-102"
+    "image": "/images/web-imgs/HL-MT-102.png",
+    "item-code": "HL-MT-102"
   },
   {
     "id": "99",
     "name": "Gym Tank Top",
     "category": "Gym Tank Top",
-    "image": "/images/web-imgs/HL-TT-103.png",
-    "item-code": "HL-TT-103"
+    "image": "/images/web-imgs/HL-MT-103.png",
+    "item-code": "HL-MT-103"
   },
   {
     "id": "100",
     "name": "Gym Tank Top",
     "category": "Gym Tank Top",
-    "image": "/images/web-imgs/HL-TT-201.png",
-    "item-code": "HL-TT-201"
+    "image": "/images/web-imgs/HL-WT-101.png",
+    "item-code": "HL-WT-101"
   },
   {
     "id": "101",
     "name": "Gym Tank Top",
     "category": "Gym Tank Top",
-    "image": "/images/web-imgs/HL-TT-202.png",
-    "item-code": "HL-TT-202"
+    "image": "/images/web-imgs/HL-WT-102.png",
+    "item-code": "HL-WT-102"
   },
   {
     "id": "102",
     "name": "Gym Tank Top",
     "category": "Gym Tank Top",
-    "image": "/images/web-imgs/HL-TT-203.png",
-    "item-code": "HL-TT-203"
+    "image": "/images/web-imgs/HL-WT-103.png",
+    "item-code": "HL-WT-103"
   },
   {
     "id": "103",

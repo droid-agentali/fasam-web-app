@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
 import type { BlogContentBlock } from "@/data/blog-posts";
 
@@ -140,14 +141,13 @@ export default function BlogPostBody({
           case "image":
             return (
               <figure key={index} className="my-10">
-                <div className="relative w-full h-[300px] sm:h-[420px] rounded-3xl bg-slate-200/90 flex items-center justify-center border border-slate-300/60 shadow-sm">
-                  <svg
-                    className="w-20 h-20 text-slate-400/80"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-1.96-2.36L6.5 17h11l-3.54-4.71zM8.5 11c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11z" />
-                  </svg>
+                <div className="relative w-full h-[300px] sm:h-[450px] rounded-3xl overflow-hidden border border-slate-200 shadow-md">
+                  <Image
+                    src={block.src}
+                    alt={block.alt}
+                    fill
+                    className="object-cover"
+                  />
                 </div>
                 {block.caption && (
                   <figcaption className="mt-3 text-center text-sm font-semibold text-brand-slate italic">

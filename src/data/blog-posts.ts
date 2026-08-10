@@ -36,7 +36,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "6 min read",
     author: "Ali Hassan",
     authorTitle: "Founder, Helanza Ind.",
-    image: "/images/factory-floor.png",
+    image: "/images/sialkot-factory-blog-post.png",
     content: [
       {
         type: "paragraph",
@@ -49,9 +49,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "image",
-        src: "/images/stitching.png",
-        alt: "Sialkot apparel sewing machine line producing custom sportswear",
-        caption: "Custom apparel sewing line operating inside our Sialkot factory floor.",
+        src: "/images/sialkot-factory-blog-post.png",
+        alt: "Sialkot custom apparel manufacturing factory floor",
+        caption: "Custom apparel manufacturing line operating inside our Sialkot factory floor.",
       },
       { type: "heading", text: "Factory vs. Agent: How to Tell the Difference" },
       {
@@ -82,16 +82,10 @@ export const blogPosts: BlogPost[] = [
           "Vague answers about who owns the manufacturing equipment",
         ],
       },
-      {
-        type: "image",
-        src: "/images/quality.png",
-        alt: "Quality control inspection process for custom apparel export orders",
-        caption: "In-line and pre-shipment quality control inspection at Helanza Ind.",
-      },
       { type: "heading", text: "What This Looks Like at Helanza Ind." },
       {
         type: "paragraph",
-        text: "We're a direct OEM/ODM factory based in Sialkot - not a trading agent - and every order runs through one point of contact: our founder, Ali Hassan, who personally oversees tech pack development, sampling, cut-and-sew production, quality control, and export logistics. Every partnership starts with a signed NDA, MOQs for private label collections typically start at 15–30 pieces per design, and sampling fees are usually half-refundable once a qualifying bulk order is placed. If you're evaluating manufacturers using the checklist above, we're happy to answer every one of those questions directly - see our [FAQ](/about#faq) for more detail.",
+        text: "We're a direct OEM/ODM factory based in Sialkot - not a trading agent - and every order is managed by an experienced production team that oversees tech pack development, sampling, cut-and-sew production, quality control, and export logistics. Every partnership starts with a signed NDA, MOQs for private label collections typically start at 15–30 pieces per design, and sampling fees are usually half-refundable once a qualifying bulk order is placed. If you're evaluating manufacturers using the checklist above, we're happy to answer every one of those questions directly - see our [FAQ](/about#faq) for more detail.",
       },
       { type: "heading", text: "Ready to Compare Manufacturers?" },
       {
@@ -113,11 +107,11 @@ export const blogPosts: BlogPost[] = [
     readingTime: "7 min read",
     author: "Ali Hassan",
     authorTitle: "Founder, Helanza Ind.",
-    image: "/images/shortsets.png",
+    image: "/images/moq-blog-post.png",
     content: [
       {
         type: "paragraph",
-        text: "A Minimum Order Quantity (MOQ) is the smallest number of units a manufacturer will produce in a single production run - and for private label sportswear, MOQs typically start between 50 and 300 pieces per style/color, depending on the product type and how much customization (sublimation, embroidery, custom trims) is involved. MOQs exist because manufacturers set up cutting patterns, thread colors, and print screens per style - below a certain quantity, the setup cost per piece becomes too high to run profitably.",
+        text: "A Minimum Order Quantity (MOQ) is the smallest number of units a manufacturer will produce in a single production run - and for private label sportswear, MOQs typically start between 20 and 50 pieces per style/color, depending on the product type and how much customization (sublimation, embroidery, custom trims) is involved. MOQs exist because manufacturers set up cutting patterns, thread colors, and print screens per style - below a certain quantity, the setup cost per piece becomes too high to run profitably.",
       },
       { type: "heading", text: "Why MOQs Exist" },
       {
@@ -126,9 +120,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "image",
-        src: "/images/cutting.png",
-        alt: "Fabric cutting machine for custom apparel sampling and bulk production",
-        caption: "Pattern grading and fabric cutting setup required for every new activewear style.",
+        src: "/images/moq-blog-post.png",
+        alt: "Minimum Order Quantities (MOQ) guide for custom sportswear manufacturing",
+        caption: "Pattern grading, cutting layouts, and minimum order setup required for activewear runs.",
       },
       { type: "heading", text: "Typical MOQ Ranges by Product Type" },
       {
@@ -139,7 +133,7 @@ export const blogPosts: BlogPost[] = [
           ["Tracksuits / Sweatsuits", "50–150 pieces", "Multi-panel cutting, more fabric/trim variety"],
           ["Sublimated Team Uniforms", "100–300 pieces", "Custom dye-sublimation print setup per design"],
           ["Jackets (Bomber, Varsity, etc.)", "100–200 pieces", "More components: linings, zippers, embroidery"],
-          ["Fitness / Gym Wear", "50–150 pieces", "Often simpler construction, lower setup cost"],
+          ["Fitness / Gym Wear", "50–150 pieces", "Often simpler manufacturing, lower setup cost"],
         ],
       },
       {
@@ -160,12 +154,6 @@ export const blogPosts: BlogPost[] = [
           "Ask whether sampling fees are refundable against your bulk order - it lowers the real cost of testing a manufacturer before committing to MOQ.",
           "Be upfront about your target order size early - a manufacturer who knows you're testing the water with 60 pieces can tell you immediately whether that's workable, instead of surprising you after tech packs are done.",
         ],
-      },
-      {
-        type: "image",
-        src: "/images/packing.png",
-        alt: "Individual folding, poly-bagging, and packaging for private label apparel",
-        caption: "Small-batch private label orders individually folded, tagged, and poly-bagged.",
       },
       { type: "heading", text: "Frequently Asked Questions" },
       {
@@ -204,7 +192,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "6 min read",
     author: "Ali Hassan",
     authorTitle: "Founder, Helanza Ind.",
-    image: "/images/tracksuits.png",
+    image: "/images/oem-odm-blog-post.png",
     content: [
       {
         type: "paragraph",
@@ -213,12 +201,12 @@ export const blogPosts: BlogPost[] = [
       { type: "heading", text: "OEM Manufacturing Explained" },
       {
         type: "paragraph",
-        text: "In an OEM relationship, you bring a tech pack - detailed specs covering fabric, measurements, construction, trims, and stitching - and the factory manufactures it exactly as specified. You own the design; the factory is executing your intellectual property, which is why NDAs matter in OEM work. This route gives you full control over fit, fabric, and construction, but it requires you to already have (or be able to develop) a real tech pack, and typically involves a sampling round to confirm the factory has interpreted your spec correctly before bulk production.",
+        text: "In an OEM relationship, you bring a tech pack - detailed specs covering fabric, measurements, manufacturing details, trims, and stitching - and the factory manufactures it exactly as specified. You own the design; the factory is executing your intellectual property, which is why NDAs matter in OEM work. This route gives you full control over fit, fabric, and manufacturing quality, but it requires you to already have (or be able to develop) a real tech pack, and typically involves a sampling round to confirm the factory has interpreted your spec correctly before bulk production.",
       },
       {
         type: "image",
-        src: "/images/factory-hero.jpg",
-        alt: "Helanza Ind. manufacturing facility producing custom OEM and ODM sportswear",
+        src: "/images/oem-odm-blog-post.png",
+        alt: "OEM vs ODM custom sportswear manufacturing comparison",
         caption: "Direct OEM/ODM garment factory floor equipped for custom athletic apparel runs.",
       },
       { type: "heading", text: "ODM Manufacturing Explained" },
@@ -233,7 +221,7 @@ export const blogPosts: BlogPost[] = [
         rows: [
           ["Who designs the product", "You (via tech pack)", "The factory (existing patterns)"],
           ["Speed to first sample", "Slower - pattern development required", "Faster - pattern already exists"],
-          ["Design control", "Full control over fit and construction", "Limited to factory's existing base patterns"],
+          ["Design control", "Full control over fit and manufacturing details", "Limited to factory's existing base patterns"],
           ["Best for", "Brands with a specific, differentiated design", "New brands wanting a fast, low-risk launch"],
           ["IP considerations", "You own the design - NDA is essential", "Factory owns the base pattern; your branding is yours"],
           ["Typical MOQ", "Can be higher - new setup per design", "Often lower - pattern setup already exists"],
@@ -242,13 +230,7 @@ export const blogPosts: BlogPost[] = [
       { type: "heading", text: "Which One Is Right for Your Brand?" },
       {
         type: "paragraph",
-        text: "If you already have a specific silhouette, fit, or construction detail that's core to your brand identity, OEM is the right route - it's the only way to guarantee the product matches your exact spec. If you're launching a new private label line and want to get a real product to market quickly to test demand before investing in custom pattern development, ODM is usually the faster, lower-risk starting point. Many brands actually use both: ODM for a fast initial launch, then move specific hero styles to OEM once the design is proven and worth the investment in a custom pattern.",
-      },
-      {
-        type: "image",
-        src: "/images/jackets.png",
-        alt: "Custom manufactured varsity and bomber jackets for private label clients",
-        caption: "Custom OEM/ODM varsity and outerwear styles manufactured to client specs.",
+        text: "If you already have a specific silhouette, fit, or manufacturing detail that's core to your brand identity, OEM is the right route - it's the only way to guarantee the product matches your exact spec. If you're launching a new private label line and want to get a real product to market quickly to test demand before investing in custom pattern development, ODM is usually the faster, lower-risk starting point. Many brands actually use both: ODM for a fast initial launch, then move specific hero styles to OEM once the design is proven and worth the investment in a custom pattern.",
       },
       { type: "heading", text: "Frequently Asked Questions" },
       {
@@ -264,7 +246,7 @@ export const blogPosts: BlogPost[] = [
           },
           {
             q: "Do I need a full tech pack to start an OEM order?",
-            a: "You need enough detail for the factory to build an accurate first sample - measurements, fabric specs, and construction notes at minimum. A factory experienced in OEM work can often help refine an incomplete tech pack during the sampling round.",
+            a: "You need enough detail for the factory to build an accurate first sample - measurements, fabric specs, and manufacturing notes at minimum. A factory experienced in OEM work can often help refine an incomplete tech pack during the sampling round.",
           },
         ],
       },
@@ -288,7 +270,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "7 min read",
     author: "Ali Hassan",
     authorTitle: "Founder, Helanza Ind.",
-    image: "/images/fitness.png",
+    image: "/images/gsm-selection-blog-post.png",
     content: [
       {
         type: "paragraph",
@@ -306,9 +288,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "image",
-        src: "/images/women-wear.png",
-        alt: "Premium heavy cotton fleece and technical activewear fabrics",
-        caption: "High-density cotton fleece and technical knits engineered for sports and casual wear.",
+        src: "/images/gsm-selection-blog-post.png",
+        alt: "Fabric and GSM selection guide for custom sportswear",
+        caption: "High-density cotton fleece, French terry, and technical knits engineered for sports and casual wear.",
       },
       { type: "heading", text: "Moisture-Wicking Polyester-Spandex for Performance Wear" },
       {
@@ -324,12 +306,6 @@ export const blogPosts: BlogPost[] = [
       {
         type: "paragraph",
         text: "If your product needs a full-color, edge-to-edge printed design - team uniforms, sponsor logos, gradient patterns - you need a polyester knit engineered for dye-sublimation printing, not a cotton blend. Sublimation dye bonds to polyester fibers under heat, producing vivid, permanent, wash-resistant color that a cotton fabric simply can't hold the same way. This is the fabric family behind soccer kits, basketball jerseys, and any uniform with a genuinely custom, full-coverage print rather than a single embroidered or heat-pressed logo.",
-      },
-      {
-        type: "image",
-        src: "/images/uniforms.png",
-        alt: "Sublimated performance sportswear and team uniforms",
-        caption: "Dye-sublimated performance fabric kits with permanent high-vibrancy custom prints.",
       },
       { type: "heading", text: "Fabric-to-Use-Case Quick Reference" },
       {
@@ -381,11 +357,11 @@ export const blogPosts: BlogPost[] = [
     readingTime: "6 min read",
     author: "Ali Hassan",
     authorTitle: "Founder, Helanza Ind.",
-    image: "/images/cutting.png",
+    image: "/images/tech-pack-blog-post.png",
     content: [
       {
         type: "paragraph",
-        text: "A tech pack is the technical specification document that tells a manufacturer exactly what to build - measurements, fabric, construction details, and trims - so the first sample matches your design instead of a factory's best guess at it. You don't need a professionally designed tech pack to start a conversation with a manufacturer, but the more complete it is, the faster and more accurate your sampling round will be.",
+        text: "A tech pack is the technical specification document that tells a manufacturer exactly what to build - measurements, fabric, manufacturing details, and trims - so the first sample matches your design instead of a factory's best guess at it. You don't need a professionally designed tech pack to start a conversation with a manufacturer, but the more complete it is, the faster and more accurate your sampling round will be.",
       },
       { type: "heading", text: "What a Tech Pack Actually Needs to Include" },
       {
@@ -394,16 +370,16 @@ export const blogPosts: BlogPost[] = [
           "A flat sketch or reference image of the garment, front and back",
           "A size chart with measurements for every size you plan to order (chest, length, sleeve, waist, etc.)",
           "Fabric type and, ideally, a target GSM (see our fabric and GSM guide if you're unsure)",
-          "Construction notes: seam types, stitch details, closures (zippers, buttons, drawstrings)",
+          "Manufacturing notes: seam types, stitch details, closures (zippers, buttons, drawstrings)",
           "Trim and label placement: where woven labels, heat-press logos, or embroidery should sit",
           "Colorways - every color/style combination you want produced",
         ],
       },
       {
         type: "image",
-        src: "/images/stitching.png",
-        alt: "Precision stitching and garment assembly according to tech pack specifications",
-        caption: "Executing complex tech pack seam constructions, thread specs, and trim placements.",
+        src: "/images/tech-pack-blog-post.png",
+        alt: "Garment tech pack specification guide for custom manufacturing",
+        caption: "Executing complex tech pack seam details, thread specs, and trim placements.",
       },
       { type: "heading", text: "What If You Don't Have a Formal Tech Pack?" },
       {
@@ -413,13 +389,7 @@ export const blogPosts: BlogPost[] = [
       { type: "heading", text: "What Happens After You Submit a Tech Pack" },
       {
         type: "paragraph",
-        text: "Once your tech pack and artwork are confirmed, sample development typically takes 7 to 10 working days. The factory cuts and sews a single unit (or small run) to your spec, then dispatches it - usually via express air courier like DHL or FedEx - for your review. You check fit, fabric feel, and construction against your original spec, request any revisions, and once you approve the sample, that approved version becomes the exact benchmark for your bulk production run.",
-      },
-      {
-        type: "image",
-        src: "/images/quality.png",
-        alt: "Quality assurance checking garment measurements against tech pack spec sheet",
-        caption: "Comparing first-article sample dimensions directly against the tech pack specification sheet.",
+        text: "Once your tech pack and artwork are confirmed, sample development typically takes 7 to 10 working days. The factory cuts and sews a single unit (or small run) to your spec, then dispatches it - usually via express air courier like DHL or FedEx - for your review. You check fit, fabric feel, and manufacturing finish against your original spec, request any revisions, and once you approve the sample, that approved version becomes the exact benchmark for your bulk production run.",
       },
       { type: "heading", text: "Sample Fees and Refunds" },
       {
@@ -440,7 +410,7 @@ export const blogPosts: BlogPost[] = [
           },
           {
             q: "What if my first sample isn't quite right?",
-            a: "Sampling exists specifically to catch this before bulk production. Flag exactly what needs to change - fit, fabric, construction - and a second sampling round is standard practice, not a failure of the process.",
+            a: "Sampling exists specifically to catch this before bulk production. Flag exactly what needs to change - fit, fabric, manufacturing details - and a second sampling round is standard practice, not a failure of the process.",
           },
         ],
       },
@@ -464,7 +434,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "6 min read",
     author: "Ali Hassan",
     authorTitle: "Founder, Helanza Ind.",
-    image: "/images/shipping.png",
+    image: "/images/air-sea-freight-blog-post.png",
     content: [
       {
         type: "paragraph",
@@ -493,8 +463,8 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "image",
-        src: "/images/packing.png",
-        alt: "Export master carton packing and sealing for international air and ocean freight",
+        src: "/images/air-sea-freight-blog-post.png",
+        alt: "Air vs sea freight shipping logistics for custom apparel imports",
         caption: "Sealed export master cartons ready for DHL/FedEx air courier and containerized sea freight.",
       },
       { type: "heading", text: "Typical Payment Structure for a First Order" },
@@ -506,12 +476,6 @@ export const blogPosts: BlogPost[] = [
       {
         type: "paragraph",
         text: "Sialkot is one of Pakistan's primary export hubs, with established logistics relationships for both express air couriers and container sea freight already built around the sportswear and sporting goods industry specifically. That matters practically: it means shorter lead times to get your order actually moving once production finishes, rather than routing through a city with no established freight infrastructure for this category.",
-      },
-      {
-        type: "image",
-        src: "/images/factory-floor.png",
-        alt: "Sialkot export manufacturing facility preparing bulk apparel shipments",
-        caption: "Consolidated export shipments leaving Sialkot's dedicated logistics hub.",
       },
       { type: "heading", text: "Frequently Asked Questions" },
       {

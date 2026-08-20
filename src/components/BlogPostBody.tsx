@@ -146,6 +146,7 @@ export default function BlogPostBody({
                     src={block.src}
                     alt={block.alt}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 800px, 896px"
                     className="object-cover"
                   />
                 </div>

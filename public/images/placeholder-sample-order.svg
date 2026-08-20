@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#0F172A"/>
+  <rect x="40" y="40" width="1120" height="720" rx="24" stroke="#334155" stroke-width="4" stroke-dasharray="16 16"/>
+  
+  <!-- Central Icon Graphic -->
+  <g transform="translate(600, 340)">
+    <circle r="70" fill="#1E293B" stroke="#10B981" stroke-width="4"/>
+    <!-- Box / Sample Icon -->
+    <path d="M-25 -15 L0 -28 L25 -15 L25 15 L0 28 L-25 15 Z" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-25 -15 L0 0 L25 -15" fill="none" stroke="#94A3B8" stroke-width="4"/>
+    <path d="M0 0 L0 28" fill="none" stroke="#94A3B8" stroke-width="4"/>
+  </g>
+  
+  <!-- Text Label -->
+  <text x="600" y="480" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" letter-spacing="1">
+    IMAGE PLACEHOLDER
+  </text>
+  <text x="600" y="520" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="500">
+    How to Order a Clothing Sample Before Bulk Production
+  </text>
+  <text x="600" y="560" text-anchor="middle" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="400">
+    Dimensions: 1200 x 800px • Replace with your clothing sample inspection photo
+  </text>
+</svg>

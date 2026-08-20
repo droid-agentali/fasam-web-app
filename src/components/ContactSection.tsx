@@ -13,6 +13,7 @@ function ContactFormFields({
     name: "",
     email: "",
     company: "",
+    _gotcha: "",
     details: initialItemCode
       ? `Hi Ali, I am interested in getting a custom manufacturing quote for item: ${initialItemCode}.\n\nPlease let me know the MOQ and pricing details.`
       : "",
@@ -27,7 +28,14 @@ function ContactFormFields({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const formId = process.env.NEXT_PUBLIC_FORMSPREE_KEY;
+    if (formData._gotcha) {
+      // Silent discard for spam bots
+      setFormData({ name: "", email: "", company: "", _gotcha: "", details: "" });
+      alert("Success! Your inquiry has been sent to Helanza Ind.");
+      return;
+    }
+
+    const formId = process.env.NEXT_PUBLIC_FORMSPREE_KEY || "mdardybv";
     const formEndpoint = `https://formspree.io/f/${formId}`;
 
     try {
@@ -42,7 +50,7 @@ function ContactFormFields({
 
       if (response.ok) {
         alert("Success! Your inquiry has been sent to Helanza Ind.");
-        setFormData({ name: "", email: "", company: "", details: "" });
+        setFormData({ name: "", email: "", company: "", _gotcha: "", details: "" });
       } else {
         alert(
           "Oops! There was a problem submitting your form. Please try again.",
@@ -120,6 +128,16 @@ function ContactFormFields({
               Quick Inquiry
             </h3>
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Honeypot field for bot anti-spam protection */}
+              <input
+                type="text"
+                name="_gotcha"
+                value={formData._gotcha}
+                onChange={handleChange}
+                style={{ display: "none" }}
+                tabIndex={-1}
+                autoComplete="off"
+              />
               <div>
                 <label
                   htmlFor="name"

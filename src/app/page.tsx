@@ -16,40 +16,40 @@ export default function Home() {
 
   const slides = [
     {
-      badge: "✨ Genuine Factory Direct • Sialkot, Pakistan",
-      title: "Your Premier Partner in Custom Apparel",
+      badge: "❄️ Premium Outerwear • Cut & Sew Specialists",
+      title: "Custom Winter Wear & Jacket Manufacturer",
       subtitle:
-        "High-grade OEM & ODM manufacturing exporter. Custom sportswear, teamwear, and private label clothing crafted for global brands.",
-      button: "Start Custom Order",
-      link: "#contact",
-      secondaryButton: "Explore Catalog",
-      secondaryLink: "/products",
+        "Custom puffer jackets, varsity jackets, bomber jackets, and winter outerwear engineered with high-density warmth, custom embroidery, and premium trims.",
+      button: "View Jacket Options",
+      link: "/products",
+      secondaryButton: "Request Quote",
+      secondaryLink: "#contact",
       image: "/images/hero-1.png",
       mobileImage: "/images/mobile-hero-1.png",
     },
     {
-      badge: "🔥 Premium Apparel • Cut & Sew Experts",
-      title: "Custom Tracksuits & Sweatsuits",
+      badge: "⚽ High Performance • Pro Sublimation & Teamwear",
+      title: "Custom Sportswear & Team Uniform Manufacturer",
       subtitle:
-        "Full OEM/ODM service for heavy-fleece, poly-spandex, and bespoke streetwear designs tailored to your brand.",
-      button: "View Tracksuit Options",
-      link: "/products",
-      secondaryButton: "Request Quote",
-      secondaryLink: "#contact",
-      image: "/images/hero-2.png",
-      mobileImage: "/images/mobile-hero-2.png",
-    },
-    {
-      badge: "⚽ High Performance • Vibrant Sublimation",
-      title: "Sublimated Team Uniforms",
-      subtitle:
-        "Pro-level custom kits for soccer, basketball, baseball, ice hockey, and rugby. Global export with fast turnaround.",
+        "Pro-grade OEM sportswear factory manufacturing sublimated jerseys, team kits, and athletic wear for soccer, basketball, baseball, and fitness brands.",
       button: "Inquire Team Kits",
       link: "/products",
-      secondaryButton: "Contact Direct",
+      secondaryButton: "Get Fast Quote",
       secondaryLink: "#contact",
       image: "/images/hero-3.png",
       mobileImage: "/images/mobile-hero-3.png",
+    },
+    {
+      badge: "✨ Genuine Factory Direct • Sialkot, Pakistan",
+      title: "Custom Apparel & Tracksuit Manufacturer",
+      subtitle:
+        "Leading OEM & ODM cut & sew factory in Pakistan. Custom tracksuits, fleece hoodies, sweatsuits, and private label apparel crafted for global brands.",
+      button: "Start Custom Order",
+      link: "#contact",
+      secondaryButton: "Explore Tracksuits",
+      secondaryLink: "/products",
+      image: "/images/hero-2.png",
+      mobileImage: "/images/mobile-hero-2.png",
     },
   ];
 
@@ -83,18 +83,23 @@ export default function Home() {
   const advantages = [
     {
       icon: "🏭",
-      title: "Genuine Sialkot Factory",
-      desc: "We are a real OEM/ODM factory, not a middleman.",
+      title: "Direct OEM/ODM Factory",
+      desc: "Genuine Sialkot apparel factory with complete cut & sew, sublimation, and tech-pack execution — no middlemen markup.",
+    },
+    {
+      icon: "📦",
+      title: "Low MOQ & Fast Samples",
+      desc: "Low minimum order quantities starting from small batches to scale with emerging brands, teams, and private labels.",
     },
     {
       icon: "✅",
       title: "Export-Grade Quality",
-      desc: "Our multi-stage quality control process ensures every garment meets standards.",
+      desc: "Strict multi-stage quality control checking fabric GSM, stitching strength, color accuracy, and fit before dispatch.",
     },
     {
       icon: "🌎",
-      title: "Global Export Expertise",
-      desc: "We handle all logistics and export documentation to get your order to your place.",
+      title: "Worldwide Fast Shipping",
+      desc: "Fast production turnaround with reliable door-to-door global shipping, customs support, and export documentation.",
     },
   ];
 
@@ -326,7 +331,7 @@ export default function Home() {
             Your trusted partner for high-quality, custom apparel.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {advantages.map((adv, idx) => (
               <motion.div
                 key={idx}

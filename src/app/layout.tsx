@@ -19,11 +19,11 @@ export const metadata: Metadata = {
 
   // ── TITLE & DESCRIPTION ──────────────────────────────────────────────────
   title: {
-    default: "Custom Apparel Manufacturer Pakistan | Helanza Ind.",
+    default: "Custom Apparel & Sportswear Manufacturer in Pakistan | Helanza",
     template: "%s | Helanza Ind.",
   },
   description:
-    "Helanza Ind. is a direct OEM/ODM apparel factory in Sialkot, Pakistan, manufacturing custom tracksuits, jackets, uniforms & sportswear. Low MOQ. Free quote.",
+    "Custom apparel, sportswear, teamwear & private label manufacturer in Pakistan. Built for brands and teams with low MOQ and global delivery.",
 
   // ── KEYWORDS ─────────────────────────────────────────────────────────────
   keywords: [
@@ -52,9 +52,9 @@ export const metadata: Metadata = {
 
   openGraph: {
     title:
-      "Custom Apparel Manufacturer Pakistan | OEM Sportswear Factory | Helanza Ind.",
+      "Custom Apparel & Sportswear Manufacturer in Pakistan | Helanza",
     description:
-      "Direct OEM/ODM apparel factory in Sialkot, Pakistan. Custom tracksuits, jackets, uniforms & activewear for global brands. Low MOQ. Get a free quote.",
+      "Custom apparel, sportswear, teamwear & private label manufacturer in Pakistan. Built for brands and teams with low MOQ and global delivery.",
     url: "https://www.helanza.com",
     siteName: "Helanza Ind.",
     images: [
@@ -71,9 +71,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary",
-    title: "Custom Apparel Manufacturer Pakistan | Helanza Ind.",
+    title: "Custom Apparel & Sportswear Manufacturer in Pakistan | Helanza",
     description:
-      "Direct OEM/ODM factory in Sialkot, Pakistan. Custom tracksuits, jackets, uniforms & activewear. Low MOQ. Free quote.",
+      "Custom apparel, sportswear, teamwear & private label manufacturer in Pakistan. Built for brands and teams with low MOQ and global delivery.",
     images: ["/icon.png"],
   },
   alternates: {

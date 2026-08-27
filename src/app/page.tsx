@@ -373,14 +373,16 @@ export default function Home() {
                 transition={{ delay: idx * 0.1 }}
                 className="group cursor-pointer bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 overflow-hidden flex flex-col"
               >
-                <div className="relative aspect-[4/5] bg-gray-50 flex items-center justify-center p-4 overflow-hidden">
+                <div className="relative aspect-[4/5] bg-gray-50 flex items-center justify-center p-4 overflow-hidden" data-protected-image="true">
                   <Image
                     src={product.image}
                     alt={product.name}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+                    draggable={false}
+                    className="object-contain p-4 group-hover:scale-105 transition-transform duration-500 select-none pointer-events-none"
                   />
+                  <div className="absolute inset-0 z-10 bg-transparent select-none pointer-events-auto" />
                 </div>
                 <div className="p-4 text-center border-t border-gray-100 mt-auto">
                   <h3 className="text-lg font-bold text-[#1F2937] group-hover:text-[#1E3A8A] transition-colors">
@@ -413,13 +415,16 @@ export default function Home() {
                   transition={{ delay: idx * 0.05 }}
                   className="relative h-64 md:h-80 rounded-xl overflow-hidden group shadow-lg cursor-pointer bg-gray-200"
                 >
-                  <Image
-                    src={cat.image}
-                    alt={cat.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100"
-                  />
+                  <div data-protected-image="true" className="relative w-full h-full">
+                    <Image
+                      src={cat.image}
+                      alt={cat.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      draggable={false}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100 select-none pointer-events-none"
+                    />
+                  </div>
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center p-6 z-10">
                     <h3 className="text-xl md:text-2xl font-bold text-white group-hover:-translate-y-2 transition-transform duration-300 drop-shadow-md text-center">

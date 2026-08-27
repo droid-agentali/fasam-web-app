@@ -530,7 +530,7 @@ export default function ProductsClientWrapper({
                     className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col group border-b-4 border-b-transparent hover:border-b-brand-navy"
                   >
                     <Link href={`/products/${slugifyProduct(product)}`}>
-                      <div className="relative aspect-[4/5] w-full bg-[#f8fafc] overflow-hidden flex-shrink-0">
+                      <div className="relative aspect-[4/5] w-full bg-[#f8fafc] overflow-hidden flex-shrink-0" data-protected-image="true">
                         <Image
                           src={product.image}
                           alt={`Custom ${product.name} - Style ${product["item-code"]}`}
@@ -538,8 +538,15 @@ export default function ProductsClientWrapper({
                           sizes="(max-width: 768px) 100vw, 300px"
                           priority={index < 6}
                           loading={index < 6 ? "eager" : "lazy"}
-                          className="object-contain p-6 group-hover:scale-110 transition-transform duration-700"
+                          draggable={false}
+                          className="object-contain p-6 group-hover:scale-110 transition-transform duration-700 select-none pointer-events-none"
                         />
+                        <div className="absolute inset-0 z-10 bg-transparent select-none pointer-events-auto" />
+                        <div className="absolute inset-0 z-15 pointer-events-none select-none flex items-center justify-center overflow-hidden opacity-20">
+                          <span className="text-[10px] font-black tracking-[0.3em] text-slate-500 rotate-[-30deg] uppercase whitespace-nowrap">
+                            Helanza Ind. • Protected
+                          </span>
+                        </div>
                       </div>
                     </Link>
                     <div className="p-5 flex flex-col flex-grow">

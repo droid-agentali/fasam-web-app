@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ImageProtection from "@/components/ImageProtection";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -156,6 +157,7 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className} suppressHydrationWarning={true}>
+        <ImageProtection />
         <Navbar />
         {children}
         <Footer />

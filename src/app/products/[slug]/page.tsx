@@ -143,7 +143,7 @@ export default async function ProductDetailPage({
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="relative aspect-[4/5] w-full bg-[#f8fafc] rounded-2xl overflow-hidden border border-gray-100">
+          <div className="relative aspect-[4/5] w-full bg-[#f8fafc] rounded-2xl overflow-hidden border border-gray-100" data-protected-image="true">
             <Image
               src={product.image}
               alt={`Custom ${product.name} - Style ${product["item-code"]}`}
@@ -151,8 +151,15 @@ export default async function ProductDetailPage({
               sizes="(max-width: 1024px) 100vw, 50vw"
               priority
               loading="eager"
-              className="object-contain p-10"
+              draggable={false}
+              className="object-contain p-10 select-none pointer-events-none"
             />
+            <div className="absolute inset-0 z-10 bg-transparent select-none pointer-events-auto" />
+            <div className="absolute inset-0 z-15 pointer-events-none select-none flex items-center justify-center overflow-hidden opacity-25">
+              <span className="text-xs font-black tracking-[0.35em] text-slate-500 rotate-[-25deg] uppercase whitespace-nowrap">
+                Helanza Ind. • OEM Factory Direct
+              </span>
+            </div>
           </div>
 
           <div className="flex flex-col">
@@ -209,14 +216,16 @@ export default async function ProductDetailPage({
                   href={`/products/${slugifyProduct(related)}`}
                   className="group bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all"
                 >
-                  <div className="relative aspect-[4/5] w-full bg-[#f8fafc]">
+                  <div className="relative aspect-[4/5] w-full bg-[#f8fafc]" data-protected-image="true">
                     <Image
                       src={related.image}
                       alt={`Custom ${related.name} - Style ${related["item-code"]}`}
                       fill
                       sizes="(max-width: 768px) 50vw, 25vw"
-                      className="object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+                      draggable={false}
+                      className="object-contain p-4 group-hover:scale-105 transition-transform duration-500 select-none pointer-events-none"
                     />
+                    <div className="absolute inset-0 z-10 bg-transparent select-none pointer-events-auto" />
                   </div>
                   <div className="p-3">
                     <p className="text-sm font-bold text-brand-dark line-clamp-1 group-hover:text-brand-navy transition-colors">

@@ -11,3 +11,88 @@ body {
   background-color: #ffffff;
   color: var(--color-brand-dark);
 }
+
+/* ── Image Protection Rules ────────────────────────────────────────────── */
+img,
+picture,
+canvas,
+[data-protected-image],
+.protected-image {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* Enable normal selection for form controls */
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: auto !important;
+  -moz-user-select: auto !important;
+  -ms-user-select: auto !important;
+  user-select: auto !important;
+  pointer-events: auto !important;
+}
+
+/* Print Protection: Hide or blur high-res images when printing / PDF export */
+@media print {
+  img,
+  picture,
+  canvas,
+  [data-protected-image] {
+    filter: blur(25px) grayscale(100%) !important;
+    opacity: 0.01 !important;
+  }
+
+  body::before {
+    content: "Helanza Ind. - Confidential Product Catalog (Protected Image Content)";
+    display: block;
+    text-align: center;
+    font-size: 14pt;
+    font-weight: bold;
+    color: #dc2626;
+    padding: 12px;
+    border-bottom: 2px solid #dc2626;
+    margin-bottom: 16px;
+  }
+}
+
+/* ── Window Unfocused / Snipping Tool Instant Blur Protection ────────────────────────────── */
+body.window-unfocused img,
+body.window-unfocused picture,
+body.window-unfocused canvas,
+body.window-unfocused [data-protected-image] img {
+  filter: blur(60px) brightness(0.05) grayscale(100%) !important;
+  opacity: 0.01 !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+body.window-unfocused [data-protected-image] {
+  position: relative !important;
+}
+
+body.window-unfocused [data-protected-image]::after {
+  content: "HELANZA IND. © PROTECTED ASSET";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 13px;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.98);
+  z-index: 9999;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 16px;
+  text-align: center;
+  border-radius: inherit;
+  transition: none !important;
+}

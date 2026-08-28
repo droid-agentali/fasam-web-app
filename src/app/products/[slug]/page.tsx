@@ -155,11 +155,6 @@ export default async function ProductDetailPage({
               className="object-contain p-10 select-none pointer-events-none"
             />
             <div className="absolute inset-0 z-10 bg-transparent select-none pointer-events-auto" />
-            <div className="absolute inset-0 z-15 pointer-events-none select-none flex items-center justify-center overflow-hidden opacity-25">
-              <span className="text-xs font-black tracking-[0.35em] text-slate-500 rotate-[-25deg] uppercase whitespace-nowrap">
-                Helanza Ind. • OEM Factory Direct
-              </span>
-            </div>
           </div>
 
           <div className="flex flex-col">

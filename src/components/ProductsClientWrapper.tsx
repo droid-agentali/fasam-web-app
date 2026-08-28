@@ -542,11 +542,6 @@ export default function ProductsClientWrapper({
                           className="object-contain p-6 group-hover:scale-110 transition-transform duration-700 select-none pointer-events-none"
                         />
                         <div className="absolute inset-0 z-10 bg-transparent select-none pointer-events-auto" />
-                        <div className="absolute inset-0 z-15 pointer-events-none select-none flex items-center justify-center overflow-hidden opacity-20">
-                          <span className="text-[10px] font-black tracking-[0.3em] text-slate-500 rotate-[-30deg] uppercase whitespace-nowrap">
-                            Helanza Ind. • Protected
-                          </span>
-                        </div>
                       </div>
                     </Link>
                     <div className="p-5 flex flex-col flex-grow">

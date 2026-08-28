@@ -22,9 +22,35 @@ canvas,
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  -webkit-touch-callout: none;
+  -webkit-touch-callout: none !important;
   -webkit-user-drag: none;
   user-drag: none;
+}
+
+/* Protected Image Watermark Overlay for Mobile & Desktop Screenshots */
+[data-protected-image] {
+  position: relative;
+  -webkit-touch-callout: none !important;
+}
+
+[data-protected-image]::before {
+  content: "HELANZA IND. © OFFICIAL CATALOG";
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  background: rgba(15, 23, 42, 0.75);
+  color: rgba(248, 250, 252, 0.9);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 20;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-transform: uppercase;
 }
 
 /* Enable normal selection for form controls */

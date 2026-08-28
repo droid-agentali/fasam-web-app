@@ -148,6 +148,40 @@ export default function ImageProtection() {
       }
     };
 
+    // 6. Mobile Touch & Multi-finger Gesture Protection (e.g. 3-finger swipe screenshot on Android)
+    const handleTouchStart = (e: TouchEvent) => {
+      // If multi-touch detected (2 or 3+ fingers used in gesture shortcuts)
+      if (e.touches.length >= 2) {
+        document.body.classList.add("window-unfocused");
+        showProtectionNotice("Multi-touch screenshot gesture detected. Content blurred.");
+      }
+
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+
+      const isImage =
+        target.tagName === "IMG" ||
+        target.tagName === "PICTURE" ||
+        target.closest("img") !== null ||
+        target.closest("[data-protected-image]") !== null ||
+        target.closest(".protected-image") !== null;
+
+      if (isImage && e.touches.length > 1) {
+        e.preventDefault();
+      }
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length === 0) {
+        // Keep blur briefly active so screenshot gesture frame doesn't capture unblurred state
+        setTimeout(() => {
+          if (document.hasFocus() && !document.hidden) {
+            document.body.classList.remove("window-unfocused");
+          }
+        }, 400);
+      }
+    };
+
     document.addEventListener("contextmenu", handleContextMenu, true);
     document.addEventListener("dragstart", handleDragStart, true);
     document.addEventListener("keydown", handleKeyDown, true);
@@ -156,6 +190,10 @@ export default function ImageProtection() {
     window.addEventListener("focus", handleUserActive);
     window.addEventListener("mousemove", handleUserActive);
     window.addEventListener("click", handleUserActive);
+    window.addEventListener("touchstart", handleTouchStart, { passive: false });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
+    window.addEventListener("pagehide", handleWindowBlur);
+    window.addEventListener("orientationchange", handleWindowBlur);
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
@@ -167,6 +205,10 @@ export default function ImageProtection() {
       window.removeEventListener("focus", handleUserActive);
       window.removeEventListener("mousemove", handleUserActive);
       window.removeEventListener("click", handleUserActive);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchend", handleTouchEnd);
+      window.removeEventListener("pagehide", handleWindowBlur);
+      window.removeEventListener("orientationchange", handleWindowBlur);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);

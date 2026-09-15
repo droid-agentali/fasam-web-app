@@ -13,6 +13,91 @@ import {
   type Product,
 } from "@/lib/product-catalog";
 
+function resolveCategoryFromUrl(
+  catParam?: string | null,
+  subParam?: string | null,
+): { mainCategory: string; subCategory: string; search: string } {
+  if (!catParam) {
+    return { mainCategory: "All Products", subCategory: subParam || "All", search: "" };
+  }
+
+  const clean = catParam.trim();
+  const lower = clean.toLowerCase();
+
+  // 1. Direct or case-insensitive match on CATEGORY_MAP main category
+  const matchedMain = Object.keys(CATEGORY_MAP).find(
+    (key) => key.toLowerCase() === lower,
+  );
+  if (matchedMain) {
+    const subCats = CATEGORY_MAP[matchedMain] || [];
+    const matchedSub = subCats.find(
+      (s) => s.toLowerCase() === (subParam || "").toLowerCase().trim(),
+    );
+    return {
+      mainCategory: matchedMain,
+      subCategory: matchedSub || "All",
+      search: "",
+    };
+  }
+
+  // 2. Specific aliases
+  if (lower === "tracksuits" || lower === "tracksuit") {
+    return {
+      mainCategory: "Training Sets",
+      subCategory: "Tracksuit",
+      search: "",
+    };
+  }
+
+  if (lower === "shortsets" || lower === "shortset" || lower === "shorts") {
+    return {
+      mainCategory: "All Products",
+      subCategory: "All",
+      search: "short",
+    };
+  }
+
+  if (lower === "fitness") {
+    return {
+      mainCategory: "Fitness Wear (Men)",
+      subCategory: "All",
+      search: "",
+    };
+  }
+
+  if (
+    lower === "women wear" ||
+    lower === "women" ||
+    lower === "womens" ||
+    lower === "women's"
+  ) {
+    return {
+      mainCategory: "Women Wear",
+      subCategory: "All",
+      search: "",
+    };
+  }
+
+  // 3. Subcategory lookup (e.g. category=Baseball or category=Soccer)
+  for (const [mainCat, subCats] of Object.entries(CATEGORY_MAP)) {
+    const foundSub = subCats.find((s) => s.toLowerCase() === lower);
+    if (foundSub) {
+      return {
+        mainCategory: mainCat,
+        subCategory: foundSub,
+        search: "",
+      };
+    }
+  }
+
+  // 4. Fallback: treat unknown category as free-text search
+  return {
+    mainCategory: "All Products",
+    subCategory: "All",
+    search: clean,
+  };
+}
+
 export default function ProductsClientWrapper({
   initialProducts,
   lastUpdated,
@@ -22,28 +107,64 @@ export default function ProductsClientWrapper({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [activeMainCategory, setActiveMainCategory] = useState("All Products");
-  const [activeSubCategory, setActiveSubCategory] = useState("All");
 
-  const initialSearch = useMemo(
-    () => searchParams.get("item") || searchParams.get("category") || "",
-    [searchParams],
-  );
-  const [searchQuery, setSearchQuery] = useState(initialSearch);
+  const initialResolved = useMemo(() => {
+    const catParam = searchParams.get("category");
+    const subParam = searchParams.get("sub");
+    const itemParam = searchParams.get("item");
+    const searchParam = searchParams.get("search") || searchParams.get("q");
+    const resolved = resolveCategoryFromUrl(catParam, subParam);
+    return {
+      mainCategory: resolved.mainCategory,
+      subCategory: resolved.subCategory,
+      search: itemParam || searchParam || resolved.search,
+    };
+  }, [searchParams]);
+
+  const [activeMainCategory, setActiveMainCategory] = useState(initialResolved.mainCategory);
+  const [activeSubCategory, setActiveSubCategory] = useState(initialResolved.subCategory);
+  const [searchQuery, setSearchQuery] = useState(initialResolved.search);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   const itemsPerPage = 12;
 
-  // The page number lives in the URL (?page=N) so each page of the catalog
-  // is a real, crawlable address instead of hidden client state — otherwise
-  // search engines only ever see page 1.
+  // Sync state if URL searchParams change
+  useEffect(() => {
+    const catParam = searchParams.get("category");
+    const subParam = searchParams.get("sub");
+    const itemParam = searchParams.get("item");
+    const searchParam = searchParams.get("search") || searchParams.get("q");
+
+    if (catParam || subParam || itemParam || searchParam) {
+      const resolved = resolveCategoryFromUrl(catParam, subParam);
+      setActiveMainCategory(resolved.mainCategory);
+      setActiveSubCategory(resolved.subCategory);
+      setSearchQuery(itemParam || searchParam || resolved.search);
+    } else if (searchParams.toString() === "") {
+      setActiveMainCategory("All Products");
+      setActiveSubCategory("All");
+      setSearchQuery("");
+    }
+  }, [searchParams]);
+
   const isFirstRender = useRef(true);
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
-    router.replace("/products", { scroll: false });
+    const params = new URLSearchParams();
+    if (activeMainCategory !== "All Products") {
+      params.set("category", activeMainCategory);
+    }
+    if (activeSubCategory !== "All") {
+      params.set("sub", activeSubCategory);
+    }
+    if (searchQuery.trim()) {
+      params.set("search", searchQuery.trim());
+    }
+    const qs = params.toString();
+    router.replace(qs ? `/products?${qs}` : "/products", { scroll: false });
   }, [activeMainCategory, activeSubCategory, searchQuery, router]);
 
   const handleMainCategoryClick = (mainCat: string) => {

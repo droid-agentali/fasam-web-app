@@ -56,13 +56,4 @@ select,
   }
 }
 
-/* ── Window Unfocused / Snipping Tool Instant Blur Protection ────────────────────────────── */
-body.window-unfocused img,
-body.window-unfocused picture,
-body.window-unfocused canvas,
-body.window-unfocused [data-protected-image] img {
-  filter: blur(60px) brightness(0.05) grayscale(100%) !important;
-  opacity: 0.01 !important;
-  transition: none !important;
-  animation: none !important;
-}
+

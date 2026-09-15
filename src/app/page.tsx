@@ -3,12 +3,13 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import ContactSection from "@/components/ContactSection";
-import featuredProducts from "@/data/featured-products.json";
+import productsData from "@/data/products.json";
+import { slugifyProduct, type Product } from "@/lib/product-catalog";
 import Image from "next/image";
 
-// Module-level cache: keeps featured products identical while navigating tabs during a session,
-// but generates a fresh random set when the web app is refreshed (page reload).
-let sessionFeaturedProducts: typeof featuredProducts | null = null;
+// Module-level cache: keeps featured products identical while navigating between pages during a session,
+// but generates a fresh random set whenever the user refreshes/reloads the page.
+let sessionFeaturedProducts: Product[] | null = null;
 
 export default function Home() {
   // --- HERO SLIDER STATE ---
@@ -16,24 +17,12 @@ export default function Home() {
 
   const slides = [
     {
-      badge: "❄️ Premium Outerwear • Cut & Sew Specialists",
-      title: "Custom Winter Wear & Jacket Manufacturer",
-      subtitle:
-        "Custom puffer jackets, varsity jackets, bomber jackets, and winter outerwear engineered with high-density warmth, custom embroidery, and premium trims.",
-      button: "View Jacket Options",
-      link: "/products",
-      secondaryButton: "Request Quote",
-      secondaryLink: "#contact",
-      image: "/images/hero-1.png",
-      mobileImage: "/images/mobile-hero-1.png",
-    },
-    {
       badge: "⚽ High Performance • Pro Sublimation & Teamwear",
       title: "Custom Sportswear & Team Uniform Manufacturer",
       subtitle:
         "Pro-grade OEM sportswear factory manufacturing sublimated jerseys, team kits, and athletic wear for soccer, basketball, baseball, and fitness brands.",
       button: "Inquire Team Kits",
-      link: "/products",
+      link: "/products?category=Uniforms",
       secondaryButton: "Get Fast Quote",
       secondaryLink: "#contact",
       image: "/images/hero-3.png",
@@ -47,9 +36,21 @@ export default function Home() {
       button: "Start Custom Order",
       link: "#contact",
       secondaryButton: "Explore Tracksuits",
-      secondaryLink: "/products",
+      secondaryLink: "/products?category=Tracksuits",
       image: "/images/hero-2.png",
       mobileImage: "/images/mobile-hero-2.png",
+    },
+    {
+      badge: "❄️ Premium Outerwear • Cut & Sew Specialists",
+      title: "Custom Winter Wear & Jacket Manufacturer",
+      subtitle:
+        "Custom puffer jackets, varsity jackets, bomber jackets, and winter outerwear engineered with high-density warmth, custom embroidery, and premium trims.",
+      button: "View Jacket Options",
+      link: "/products?category=Jackets",
+      secondaryButton: "Request Quote",
+      secondaryLink: "#contact",
+      image: "/images/hero-1.png",
+      mobileImage: "/images/mobile-hero-1.png",
     },
   ];
 
@@ -64,19 +65,77 @@ export default function Home() {
   const prevSlide = () =>
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
 
-  // --- FEATURED PRODUCTS (STAYS SAME ON TAB NAV, CHANGES ON PAGE REFRESH) ---
-  const [randomFeatured, setRandomFeatured] = useState(() =>
-    sessionFeaturedProducts
-      ? sessionFeaturedProducts
-      : featuredProducts.slice(0, 4)
+  const renderHeroCta = (
+    text: string,
+    href: string,
+    variant: "primary" | "secondary"
+  ) => {
+    const isAnchor = href.startsWith("#");
+
+    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (isAnchor) {
+        e.preventDefault();
+        const targetId = href.replace("#", "");
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    };
+
+    const baseClass =
+      variant === "primary"
+        ? "bg-brand-navy hover:bg-brand-dark text-white font-extrabold text-sm sm:text-base px-6 py-3 rounded-xl shadow-lg transition-all duration-300 inline-flex items-center gap-2.5 group active:scale-95 cursor-pointer select-none"
+        : "bg-white border-2 border-brand-dark hover:bg-brand-dark hover:text-white text-brand-dark font-bold text-sm sm:text-base px-6 py-3 rounded-xl shadow-md transition-all duration-300 inline-flex items-center active:scale-95 cursor-pointer select-none";
+
+    const content = (
+      <>
+        <span>{text}</span>
+        {variant === "primary" && (
+          <svg
+            className="w-5 h-5 group-hover:translate-x-1 transition-transform"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2.5"
+              d="M14 5l7 7m0 0l-7 7m7-7H3"
+            />
+          </svg>
+        )}
+      </>
+    );
+
+    if (isAnchor) {
+      return (
+        <a href={href} onClick={handleClick} className={baseClass}>
+          {content}
+        </a>
+      );
+    }
+
+    return (
+      <Link href={href} className={baseClass}>
+        {content}
+      </Link>
+    );
+  };
+
+  // --- FEATURED PRODUCTS (STAYS SAME ON PAGE NAVIGATION, REFRESHES ON PAGE RELOAD) ---
+  const [featuredProductsList, setFeaturedProductsList] = useState<Product[]>(() =>
+    sessionFeaturedProducts ?? (productsData as Product[]).slice(0, 4)
   );
 
   useEffect(() => {
     if (!sessionFeaturedProducts) {
-      const shuffled = [...featuredProducts].sort(() => 0.5 - Math.random());
+      const allProducts = productsData as Product[];
+      const shuffled = [...allProducts].sort(() => 0.5 - Math.random());
       sessionFeaturedProducts = shuffled.slice(0, 4);
     }
-    setRandomFeatured(sessionFeaturedProducts);
+    setFeaturedProductsList(sessionFeaturedProducts);
   }, []);
 
   // --- CONTENT ARRAYS ---
@@ -104,18 +163,18 @@ export default function Home() {
   ];
 
   const manufacturingRange = [
-    { name: "Jackets", image: "/images/jackets.png" },
-    { name: "Tracksuits", image: "/images/tracksuits.png" },
-    { name: "Uniforms", image: "/images/uniforms.png" },
-    { name: "Shortsets", image: "/images/shortsets.png" },
-    { name: "Fitness", image: "/images/fitness.png" },
-    { name: "Women wear", image: "/images/women-wear.png" },
+    { name: "Jackets", image: "/images/jackets.png", href: "/products?category=Jackets" },
+    { name: "Tracksuits", image: "/images/tracksuits.png", href: "/products?category=Tracksuits" },
+    { name: "Uniforms", image: "/images/uniforms.png", href: "/products?category=Uniforms" },
+    { name: "Shortsets", image: "/images/shortsets.png", href: "/products?category=Shortsets" },
+    { name: "Fitness", image: "/images/fitness.png", href: "/products?category=Fitness" },
+    { name: "Women wear", image: "/images/women-wear.png", href: "/products?category=Women+wear" },
   ];
 
   return (
     <div className="w-full bg-white text-brand-dark">
       {/* 1. HERO SLIDER */}
-      <section className="relative w-full min-h-[85vh] lg:h-[90vh] overflow-hidden bg-white flex flex-col justify-between">
+      <section className="relative w-full min-h-[85vh] lg:h-[90vh] overflow-hidden bg-white">
         {/* SLIDE BACKGROUND & CONTENT */}
         <AnimatePresence mode="wait">
           <motion.div
@@ -140,6 +199,8 @@ export default function Home() {
                   alt={slides[currentSlide].title}
                   fill
                   priority
+                  loading="eager"
+                  quality={95}
                   sizes="(min-width: 640px) 100vw, 1px"
                   className="hidden sm:block object-cover object-right md:object-right"
                 />
@@ -152,6 +213,8 @@ export default function Home() {
                   alt={slides[currentSlide].title}
                   fill
                   priority
+                  loading="eager"
+                  quality={90}
                   sizes="(max-width: 639px) 100vw, 1px"
                   className="block sm:hidden object-cover object-center"
                 />
@@ -162,7 +225,7 @@ export default function Home() {
             </div>
 
             {/* HERO TEXT & CONTENT OVERLAY WITH BLACK FONT */}
-            <div className="relative z-20 h-full max-w-2xl mx-12 px-0 lg:px-16 flex flex-col justify-center pt-16 pb-24 md:py-0">
+            <div className="relative z-20 h-full max-w-2xl mx-6 sm:mx-12 px-0 lg:px-16 flex flex-col justify-center pt-16 pb-28 md:pb-24">
               <div className="max-w-2xl text-left">
                 {/* BADGE TAG */}
                 <motion.div
@@ -179,7 +242,7 @@ export default function Home() {
                   initial={{ opacity: 0, y: 25 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.25, duration: 0.5 }}
-                  className="text-3xl sm:text-5xl lg:text-5xl font-black text-brand-dark tracking-tight leading-[1.1] mb-6 drop-shadow-sm"
+                  className="text-3xl lg:text-4xl font-black text-brand-dark tracking-tight leading-[1.1] mb-6 drop-shadow-sm"
                 >
                   {slides[currentSlide].title}
                 </motion.h1>
@@ -189,7 +252,7 @@ export default function Home() {
                   initial={{ opacity: 0, y: 25 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.35, duration: 0.5 }}
-                  className="text-base sm:text-lg lg:text-xl text-gray-900 mb-8 leading-relaxed drop-shadow-xs"
+                  className="text-sm sm:text-base lg:text-lg lg:mr-12 text-gray-900 mb-8 leading-relaxed drop-shadow-xs"
                 >
                   {slides[currentSlide].subtitle}
                 </motion.p>
@@ -201,30 +264,16 @@ export default function Home() {
                   transition={{ delay: 0.45, duration: 0.5 }}
                   className="flex flex-wrap items-center gap-4"
                 >
-                  <Link href={slides[currentSlide].link}>
-                    <button className="bg-brand-navy hover:bg-brand-dark text-white font-extrabold text-sm sm:text-base px-8 py-4 rounded-xl shadow-lg transition-all duration-300 flex items-center gap-2.5 group active:scale-95">
-                      <span>{slides[currentSlide].button}</span>
-                      <svg
-                        className="w-5 h-5 group-hover:translate-x-1 transition-transform"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2.5"
-                          d="M14 5l7 7m0 0l-7 7m7-7H3"
-                        />
-                      </svg>
-                    </button>
-                  </Link>
-
-                  <Link href={slides[currentSlide].secondaryLink}>
-                    <button className="bg-white border-2 border-brand-dark hover:bg-brand-dark hover:text-white text-brand-dark font-bold text-sm sm:text-base px-7 py-4 rounded-xl shadow-md transition-all duration-300 active:scale-95">
-                      {slides[currentSlide].secondaryButton}
-                    </button>
-                  </Link>
+                  {renderHeroCta(
+                    slides[currentSlide].button,
+                    slides[currentSlide].link,
+                    "primary"
+                  )}
+                  {renderHeroCta(
+                    slides[currentSlide].secondaryButton,
+                    slides[currentSlide].secondaryLink,
+                    "secondary"
+                  )}
                 </motion.div>
               </div>
             </div>
@@ -234,7 +283,7 @@ export default function Home() {
         {/* MANUAL NAVIGATION CONTROLS (DESKTOP PREV / NEXT ARROWS) */}
         <button
           onClick={prevSlide}
-          className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white hover:bg-gray-100 border border-gray-300 text-brand-dark items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-lg"
+          className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white hover:bg-gray-100 border border-gray-300 text-brand-dark items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-lg cursor-pointer"
           aria-label="Previous slide"
         >
           <svg
@@ -254,7 +303,7 @@ export default function Home() {
 
         <button
           onClick={nextSlide}
-          className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white hover:bg-gray-100 border border-gray-300 text-brand-dark items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-lg"
+          className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white hover:bg-gray-100 border border-gray-300 text-brand-dark items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-lg cursor-pointer"
           aria-label="Next slide"
         >
           <svg
@@ -273,25 +322,16 @@ export default function Home() {
         </button>
 
         {/* BOTTOM FLOATING BAR: STATS + PAGINATION + SCROLL INDICATOR */}
-        <div className="hidden relative z-30 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pb-8 pt-4 lg:flex flex-col md:flex-row justify-between items-center gap-6">
-          {/* STATS HIGHLIGHT CHIPS */}
-          <div className="hidden lg:flex items-center gap-6 text-xs text-brand-dark font-extrabold">
-            <div className="flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-lg border border-gray-300 shadow-sm">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>100% Genuine Factory Direct</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-lg border border-gray-300 shadow-sm">
-              <span>🌎 Global Shipping to 50+ Countries</span>
-            </div>
-          </div>
+        <div className="hidden lg:flex absolute bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-7xl px-6 sm:px-10 lg:px-16 pb-8 pt-4 flex-row justify-center items-center gap-6 pointer-events-none">
+
 
           {/* SLIDE INDICATORS */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 pointer-events-auto">
             {slides.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setCurrentSlide(idx)}
-                className={`h-2.5 transition-all duration-500 rounded-full ${currentSlide === idx
+                className={`h-2.5 transition-all duration-500 rounded-full cursor-pointer ${currentSlide === idx
                   ? "w-10 bg-brand-navy shadow-md"
                   : "w-2.5 bg-gray-300 hover:bg-gray-400"
                   }`}
@@ -300,24 +340,21 @@ export default function Home() {
             ))}
           </div>
 
-          {/* SCROLL DOWN INVITATION */}
-          <button
-            onClick={() =>
-              window.scrollTo({
-                top: window.innerHeight * 0.75,
-                behavior: "smooth",
-              })
-            }
-            className="hidden lg:flex items-center gap-2 text-xs font-black text-brand-dark bg-white px-3 py-2 rounded-lg uppercase tracking-widest transition-colors cursor-pointer hover:text-brand-navy"
-          >
-            <span>Scroll To Discover</span>
-            <motion.span
-              animate={{ y: [0, 4, 0] }}
-              transition={{ repeat: Infinity, duration: 1.5 }}
-            >
-              ↓
-            </motion.span>
-          </button>
+        </div>
+
+        {/* MOBILE SLIDE INDICATORS */}
+        <div className="flex lg:hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-30 items-center gap-2">
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrentSlide(idx)}
+              className={`h-2 transition-all duration-300 rounded-full cursor-pointer ${currentSlide === idx
+                ? "w-8 bg-brand-navy shadow-sm"
+                : "w-2 bg-gray-400/60"
+                }`}
+              aria-label={`Go to slide ${idx + 1}`}
+            />
+          ))}
         </div>
       </section>
 
@@ -364,8 +401,8 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {randomFeatured.map((product, idx) => (
-            <Link href="/products" key={product.id + idx}>
+          {featuredProductsList.map((product, idx) => (
+            <Link href={`/products/${slugifyProduct(product)}`} key={`${product.id}-${idx}`}>
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -388,6 +425,9 @@ export default function Home() {
                   <h3 className="text-lg font-bold text-[#1F2937] group-hover:text-[#1E3A8A] transition-colors">
                     {product.name}
                   </h3>
+                  <p className="text-xs font-mono text-brand-slate mt-1">
+                    {product["item-code"]}
+                  </p>
                 </div>
               </motion.div>
             </Link>
@@ -407,7 +447,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
             {manufacturingRange.map((cat, idx) => (
-              <Link href="/products" key={idx}>
+              <Link href={cat.href} key={idx}>
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}

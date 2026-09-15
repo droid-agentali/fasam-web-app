@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { blogPosts } from "@/data/blog-posts";
 import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema";
 
@@ -79,6 +80,18 @@ export default function BlogIndexPage() {
               href={`/blog/${post.slug}`}
               className="group flex flex-col bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
             >
+              {post.image && (
+                <div className="relative aspect-[16/9] w-full bg-slate-100 overflow-hidden border-b border-gray-100">
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    priority={index < 3}
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+              )}
               <div className="p-6 sm:p-8 flex flex-col flex-grow">
                 <span className="text-xs font-black tracking-[0.2em] text-brand-navy uppercase mb-3">
                   {post.category}

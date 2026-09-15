@@ -37,7 +37,11 @@ const nextConfig: NextConfig = {
   // ── IMAGE OPTIMIZATION ────────────────────────────────────────────────
   // Ensures images from your own domain and reliable sources are allowed
   images: {
-    formats: ["image/avif", "image/webp"], // Optimizes for modern browsers
+    formats: ["image/webp"], // High compression with ultra-fast encoding
+    minimumCacheTTL: 2592000, // 30 days cache: avoids CPU re-compression on subsequent visits
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    qualities: [75, 85, 90, 95],
     remotePatterns: [
       {
         protocol: "https",

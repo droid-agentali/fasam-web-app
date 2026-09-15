@@ -202,7 +202,7 @@ export default function Footer() {
         {/* Copyright Divider */}
         <div className="border-t border-gray-200 pt-8 text-center">
           <p className="text-brand-slate text-sm font-medium">
-            © 2025 Helanza Ind. All Rights Reserved.
+            © {new Date().getFullYear()} Helanza Ind. All Rights Reserved.
           </p>
         </div>
       </div>

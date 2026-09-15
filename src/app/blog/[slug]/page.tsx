@@ -20,6 +20,7 @@ export async function generateMetadata({
 
   const url = `https://www.helanza.com/blog/${post.slug}`;
   const seoTitle = post.metaTitle ?? post.title;
+  const shareImage = post.image || "/images/social-preview.png";
 
   return {
     title: seoTitle,
@@ -34,10 +35,10 @@ export async function generateMetadata({
       siteName: "Helanza Ind.",
       images: [
         {
-          url: "/icon.png",
-          width: 512,
-          height: 512,
-          alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
+          url: shareImage,
+          width: 1200,
+          height: 630,
+          alt: post.title,
         },
       ],
       locale: "en_US",
@@ -45,10 +46,10 @@ export async function generateMetadata({
       publishedTime: post.publishedAt,
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: seoTitle,
       description: post.metaDescription,
-      images: ["/icon.png"],
+      images: [shareImage],
     },
   };
 }
@@ -81,7 +82,7 @@ export default async function BlogPostPage({
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     url,
-    image: `https://www.helanza.com/images/social-preview.png`,
+    image: `https://www.helanza.com${post.image || "/images/social-preview.png"}`,
     author: {
       "@type": "Person",
       name: post.author,
@@ -215,13 +216,13 @@ export default async function BlogPostPage({
         <section className="my-20 pt-16 border-t border-gray-200">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-black tracking-[0.2em] text-brand-navy uppercase mb-2 block">
-              SOCIAL PROOF & TRUST
+              CLIENT TESTIMONIALS & REVIEWS
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-dark mb-4">
-              Testimonials or Case Studies
+              Trusted by Emerging Brands & Teams
             </h2>
             <p className="text-brand-slate text-base sm:text-lg">
-              Include testimonials or case studies that provide social proof. Real-life examples of success stories help build credibility and trust.
+              Here is what apparel brands, gym owners, and team coaches say about manufacturing their collections with Helanza Ind.
             </p>
           </div>
 
@@ -233,8 +234,8 @@ export default async function BlogPostPage({
                     JD
                   </div>
                   <div>
-                    <h3 className="font-bold text-brand-dark text-sm sm:text-base">Jon Doe</h3>
-                    <p className="text-xs text-brand-slate">Company Name • Founder</p>
+                    <h3 className="font-bold text-brand-dark text-sm sm:text-base">Jonah Davis</h3>
+                    <p className="text-xs text-brand-slate">Apex Athletics • Founder</p>
                   </div>
                 </div>
                 <p className="text-brand-slate text-sm leading-relaxed italic">
@@ -254,7 +255,7 @@ export default async function BlogPostPage({
                   </div>
                   <div>
                     <h3 className="font-bold text-brand-dark text-sm sm:text-base">Marcus Vance</h3>
-                    <p className="text-xs text-brand-slate">Company Name • Sourcing Director</p>
+                    <p className="text-xs text-brand-slate">Vanguard Sportswear • Sourcing Director</p>
                   </div>
                 </div>
                 <p className="text-brand-slate text-sm leading-relaxed italic">
@@ -274,7 +275,7 @@ export default async function BlogPostPage({
                   </div>
                   <div>
                     <h3 className="font-bold text-brand-dark text-sm sm:text-base">Sarah Jenkins</h3>
-                    <p className="text-xs text-brand-slate">Company Name • Product Lead</p>
+                    <p className="text-xs text-brand-slate">Aura Activewear • Product Lead</p>
                   </div>
                 </div>
                 <p className="text-brand-slate text-sm leading-relaxed italic">

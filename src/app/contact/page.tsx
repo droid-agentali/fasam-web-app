@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   description:
     "Get a custom manufacturing quote from Fasam International. Reach our Sialkot, Pakistan factory directly by email, WhatsApp, or our contact form.",
   alternates: {
-    canonical: "https://www.helanza.com/contact",
+    canonical: "https://fasam-international.vercel.app/contact",
   },
   openGraph: {
     title: "Contact Fasam International | Request a Custom Manufacturing Quote",
     description:
       "Reach our Sialkot, Pakistan factory directly by email, WhatsApp, or our contact form.",
-    url: "https://www.helanza.com/contact",
+    url: "https://fasam-international.vercel.app/contact",
     siteName: "Fasam International",
     images: [
       {
@@ -41,8 +41,8 @@ export const metadata: Metadata = {
 };
 
 const breadcrumbSchema = buildBreadcrumbSchema([
-  { name: "Home", url: "https://www.helanza.com" },
-  { name: "Contact Us", url: "https://www.helanza.com/contact" },
+  { name: "Home", url: "https://fasam-international.vercel.app" },
+  { name: "Contact Us", url: "https://fasam-international.vercel.app/contact" },
 ]);
 
 export default function ContactPage() {

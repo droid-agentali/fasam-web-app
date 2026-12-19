@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "www.helanza.com",
+        hostname: "fasam-international.vercel.app",
       },
     ],
   },

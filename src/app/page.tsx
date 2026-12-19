@@ -365,6 +365,28 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Alibaba account verification */}
+      <section className="border-b border-white/10 bg-black">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-center gap-3 rounded-2xl border border-[#f90]/30 bg-[#f90]/10 px-4 py-4 text-center sm:justify-start">
+            <span
+              aria-hidden="true"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f90] text-lg font-black text-black"
+            >
+              A
+            </span>
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-[#ffb84d]">
+                Alibaba Membership
+              </p>
+              <p className="mt-1 text-sm font-bold text-white sm:text-base">
+                Fasam International has an Alibaba Basic Plus account
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 2. ADVANTAGES BENTO */}
       <section className="py-20 bg-[#111111] border-y border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

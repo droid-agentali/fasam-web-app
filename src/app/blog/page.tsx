@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   description:
     "Guides on sourcing custom apparel manufacturing: choosing a factory in Pakistan, understanding MOQs, OEM vs ODM, and more from Fasam International",
   alternates: {
-    canonical: "https://www.helanza.com/blog",
+    canonical: "https://fasam-international.vercel.app/blog",
   },
   openGraph: {
     title: "Blog | Fasam International Manufacturing Guides",
     description:
       "Guides on sourcing custom apparel manufacturing: choosing a factory in Pakistan, understanding MOQs, OEM vs ODM, and more.",
-    url: "https://www.helanza.com/blog",
+    url: "https://fasam-international.vercel.app/blog",
     siteName: "Fasam International",
     images: [
       {
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
 };
 
 const breadcrumbSchema = buildBreadcrumbSchema([
-  { name: "Home", url: "https://www.helanza.com" },
-  { name: "Blog", url: "https://www.helanza.com/blog" },
+  { name: "Home", url: "https://fasam-international.vercel.app" },
+  { name: "Blog", url: "https://fasam-international.vercel.app/blog" },
 ]);
 
 function formatDate(isoDate: string) {

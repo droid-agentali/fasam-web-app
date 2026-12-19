@@ -18,9 +18,9 @@ export async function generateMetadata({
   const post = getBlogPost(slug);
   if (!post) return {};
 
-  const url = `https://www.helanza.com/blog/${post.slug}`;
+  const url = `https://fasam-international.vercel.app/blog/${post.slug}`;
   const seoTitle = post.metaTitle ?? post.title;
-  const shareImage = post.image || "/images/social-preview.png";
+  const shareImage = post.image || "/icon.png";
 
   return {
     title: seoTitle,
@@ -72,7 +72,7 @@ export default async function BlogPostPage({
     notFound();
   }
 
-  const url = `https://www.helanza.com/blog/${post.slug}`;
+  const url = `https://fasam-international.vercel.app/blog/${post.slug}`;
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -82,19 +82,19 @@ export default async function BlogPostPage({
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     url,
-    image: `https://www.helanza.com${post.image || "/images/social-preview.png"}`,
+    image: `https://fasam-international.vercel.app${post.image || "/icon.png"}`,
     author: {
       "@type": "Person",
       name: post.author,
       jobTitle: post.authorTitle,
-      url: "https://www.helanza.com/about",
+      url: "https://fasam-international.vercel.app/about",
     },
     publisher: {
       "@type": "Organization",
       name: "Fasam International",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.helanza.com/icon.png",
+        url: "https://fasam-international.vercel.app/icon.png",
       },
     },
     mainEntityOfPage: {
@@ -125,8 +125,8 @@ export default async function BlogPostPage({
       : null;
 
   const breadcrumbSchema = buildBreadcrumbSchema([
-    { name: "Home", url: "https://www.helanza.com" },
-    { name: "Blog", url: "https://www.helanza.com/blog" },
+    { name: "Home", url: "https://fasam-international.vercel.app" },
+    { name: "Blog", url: "https://fasam-international.vercel.app/blog" },
     { name: post.title, url },
   ]);
 

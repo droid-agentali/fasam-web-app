@@ -27,7 +27,7 @@ export async function generateMetadata({
   const product = findProductBySlug(allProducts, slug);
   if (!product) return {};
 
-  const url = `https://www.helanza.com/products/${slug}`;
+  const url = `https://fasam-international.vercel.app/products/${slug}`;
   const title = `${product.name} - ${product["item-code"]}`;
   const description = `Custom ${product.name} manufacturing from Fasam International - direct OEM/ODM factory in Sialkot, Pakistan. Your fabric, colors, and branding. Style ${product["item-code"]}.`;
 
@@ -74,7 +74,7 @@ export default async function ProductDetailPage({
     notFound();
   }
 
-  const url = `https://www.helanza.com/products/${slug}`;
+  const url = `https://fasam-international.vercel.app/products/${slug}`;
   const mainCategory = getMainCategoryForProduct(product.category, product["item-code"]);
   const categoryDescription = CATEGORY_DESCRIPTIONS[mainCategory];
 
@@ -93,22 +93,22 @@ export default async function ProductDetailPage({
     name: `${product.name} - ${product["item-code"]}`,
     description: `Custom ${product.name} manufacturing from Fasam International, style ${product["item-code"]}. Made to order with your choice of fabric, colors, and branding.`,
     category: product.category,
-    image: `https://www.helanza.com${product.image}`,
+    image: `https://fasam-international.vercel.app${product.image}`,
     url,
     areaServed: "Worldwide",
     provider: {
       "@type": "Organization",
       name: "Fasam International",
-      url: "https://www.helanza.com",
+      url: "https://fasam-international.vercel.app",
     },
   };
 
   const breadcrumbSchema = buildBreadcrumbSchema([
-    { name: "Home", url: "https://www.helanza.com" },
-    { name: "Product Catalog", url: "https://www.helanza.com/products" },
+    { name: "Home", url: "https://fasam-international.vercel.app" },
+    { name: "Product Catalog", url: "https://fasam-international.vercel.app/products" },
     {
       name: mainCategory,
-      url: `https://www.helanza.com/products?category=${encodeURIComponent(mainCategory)}`,
+      url: `https://fasam-international.vercel.app/products?category=${encodeURIComponent(mainCategory)}`,
     },
     { name: `${product.name} - ${product["item-code"]}`, url },
   ]);

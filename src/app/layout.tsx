@@ -8,14 +8,14 @@ import ImageProtection from "@/components/ImageProtection";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.helanza.com"),
+  metadataBase: new URL("https://fasam-international.vercel.app"),
 
   icons: {
     icon: [
-      { url: "/images/helanza-favicon.png", type: "image/png" },
+      { url: "/icon.png", type: "image/png" },
     ],
-    shortcut: "/images/helanza-favicon.png",
-    apple: "/images/helanza-favicon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
 
   // ── TITLE & DESCRIPTION ──────────────────────────────────────────────────
@@ -28,6 +28,7 @@ export const metadata: Metadata = {
 
   // ── KEYWORDS ─────────────────────────────────────────────────────────────
   keywords: [
+    "Fasam International Alibaba Basic Plus account",
     "custom apparel manufacturer Pakistan",
     "OEM sportswear manufacturer Sialkot",
     "private label activewear manufacturer",
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
       "Custom Apparel & Sportswear Manufacturer in Pakistan | Fasam",
     description:
       "Custom apparel, sportswear, teamwear & private label manufacturer in Pakistan. Built for brands and teams with low MOQ and global delivery.",
-    url: "https://www.helanza.com",
+    url: "https://fasam-international.vercel.app",
     siteName: "Fasam International",
     images: [
       {
@@ -78,7 +79,7 @@ export const metadata: Metadata = {
     images: ["/icon.png"],
   },
   alternates: {
-    canonical: "https://www.helanza.com",
+    canonical: "https://fasam-international.vercel.app",
   },
 
   robots: {
@@ -110,8 +111,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": ["Organization", "LocalBusiness"],
               name: "Fasam International",
-              url: "https://www.helanza.com",
-              logo: "https://www.helanza.com/icon.png",
+              url: "https://fasam-international.vercel.app",
+              logo: "https://fasam-international.vercel.app/icon.png",
               description:
                 "Fasam International is a direct sportswear and OEM/ODM custom apparel manufacturer based in Sialkot, Pakistan. We produce tracksuits, jackets, uniforms, activewear, and women's wear for global brands.",
               address: {

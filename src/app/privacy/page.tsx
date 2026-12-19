@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     "How Fasam International collects, uses, and protects the information you share with us, including data submitted through our contact and quote request forms.",
   alternates: {
-    canonical: "https://www.helanza.com/privacy",
+    canonical: "https://fasam-international.vercel.app/privacy",
   },
   openGraph: {
     title: "Privacy Policy | Fasam International",
     description:
       "How Fasam International collects, uses, and protects the information you share with us.",
-    url: "https://www.helanza.com/privacy",
+    url: "https://fasam-international.vercel.app/privacy",
     siteName: "Fasam International",
     images: [
       {
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
 };
 
 const breadcrumbSchema = buildBreadcrumbSchema([
-  { name: "Home", url: "https://www.helanza.com" },
-  { name: "Privacy Policy", url: "https://www.helanza.com/privacy" },
+  { name: "Home", url: "https://fasam-international.vercel.app" },
+  { name: "Privacy Policy", url: "https://fasam-international.vercel.app/privacy" },
 ]);
 
 export default function PrivacyPolicy() {

@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     "The rules and guidelines for placing custom manufacturing orders with Fasam International, covering MOQs, export/shipping terms, and custom design rights.",
   alternates: {
-    canonical: "https://www.helanza.com/terms",
+    canonical: "https://fasam-international.vercel.app/terms",
   },
   openGraph: {
     title: "Terms & Conditions | Fasam International",
     description:
       "The rules and guidelines for placing custom manufacturing orders with Fasam International",
-    url: "https://www.helanza.com/terms",
+    url: "https://fasam-international.vercel.app/terms",
     siteName: "Fasam International",
     images: [
       {
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
 };
 
 const breadcrumbSchema = buildBreadcrumbSchema([
-  { name: "Home", url: "https://www.helanza.com" },
-  { name: "Terms & Conditions", url: "https://www.helanza.com/terms" },
+  { name: "Home", url: "https://fasam-international.vercel.app" },
+  { name: "Terms & Conditions", url: "https://fasam-international.vercel.app/terms" },
 ]);
 
 export default function TermsAndConditions() {

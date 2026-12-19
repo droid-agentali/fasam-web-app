@@ -31,7 +31,7 @@ export default function Navbar() {
             {/* The Logo Image */}
             <div className="relative w-10 h-10 overflow-hidden rounded-full border border-white/15 flex-shrink-0 bg-white p-1.5">
               <Image
-                src="/images/social-preview.png"
+                src="/icon.png"
                 alt="Fasam International Logo"
                 fill
                 sizes="(max-width: 768px) 40px, 48px"
@@ -40,8 +40,13 @@ export default function Navbar() {
               />
             </div>
             {/* The Brand Text */}
-            <span className="font-extrabold text-base md:text-lg text-white tracking-tight group-hover:text-brand-navy transition-colors">
-              Fasam International
+            <span className="flex flex-col">
+              <span className="font-extrabold text-base md:text-lg text-white tracking-tight group-hover:text-brand-navy transition-colors">
+                Fasam International
+              </span>
+              <span className="mt-0.5 text-[9px] font-black uppercase tracking-[0.12em] text-[#ffb84d] md:text-[10px]">
+                Alibaba Basic Plus Account
+              </span>
             </span>
           </Link>
 

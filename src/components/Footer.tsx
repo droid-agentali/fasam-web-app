@@ -13,7 +13,7 @@ export default function Footer() {
             <h3 className="text-sm font-bold tracking-widest text-white uppercase mb-5 flex justify-start items-center">
               <span>
                 <Image
-                  src="/images/icon.png"
+                  src="/icon.png"
                   alt="Fasam International Logo"
                   width={48}
                   height={48}
@@ -25,6 +25,12 @@ export default function Footer() {
             <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
               Manufacturer from Sialkot, Pakistan. Your trusted partner for
               custom-made apparel and sportswear.
+            </p>
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#f90]/30 bg-[#f90]/10 px-3 py-2 text-xs font-bold text-white">
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-[#f90] text-xs font-black text-black">
+                A
+              </span>
+              Alibaba Basic Plus Account
             </p>
           </div>
 

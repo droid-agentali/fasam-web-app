@@ -99,6 +99,12 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
                   <span className="h-2 w-2 rounded-full bg-brand-navy" />
                   Sialkot, Pakistan
                 </span>
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#f90]/40 bg-[#f90]/10 px-4 py-2 text-[11px] font-black uppercase tracking-[0.14em] text-[#ffb84d]">
+                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[#f90] text-[10px] text-black">
+                    A
+                  </span>
+                  Alibaba Basic Plus Account
+                </span>
                 <span className="text-xs font-bold uppercase tracking-[0.16em] text-gray-400">
                   Factory profile · {updatedLabel}
                 </span>
@@ -149,7 +155,7 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/10" />
 
-                <div className="absolute bottom-5 left-5 right-5 rounded-[24px] border border-white/10 bg-black/75 p-5 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6">
+                <div className="absolute bottom-5 left-5 right-5 hidden rounded-[24px] border border-white/10 bg-black/75 p-5 backdrop-blur-md sm:block sm:bottom-6 sm:left-6 sm:right-6">
                   <div className="flex items-end justify-between gap-5">
                     <div>
                       <p className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-navy">

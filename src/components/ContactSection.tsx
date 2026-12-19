@@ -155,7 +155,7 @@ function ContactFormFields({
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-white text-[#111111]"
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-[#4B5460] text-white placeholder:text-gray-300"
                   placeholder="John Doe"
                 />
               </div>
@@ -173,7 +173,7 @@ function ContactFormFields({
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-white text-[#111111]"
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-[#4B5460] text-white placeholder:text-gray-300"
                   placeholder="you@company.com"
                 />
               </div>
@@ -190,7 +190,7 @@ function ContactFormFields({
                   name="company"
                   value={formData.company}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-white text-[#111111]"
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-[#4B5460] text-white placeholder:text-gray-300"
                   placeholder="ABC Apparel Co."
                 />
               </div>
@@ -208,7 +208,7 @@ function ContactFormFields({
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-white text-[#111111] resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-[#4B5460] text-white placeholder:text-gray-300 resize-none"
                   placeholder="I'm interested in custom tracksuits..."
                 ></textarea>
               </div>

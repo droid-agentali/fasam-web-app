@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   description:
     "Browse Fasam International's custom apparel catalog: tracksuits, jackets, team uniforms, activewear, and more. OEM/ODM manufacturing from our Sialkot, Pakistan factory.",
   alternates: {
-    canonical: "https://www.helanza.com/products",
+    canonical: "https://fasam-international.vercel.app/products",
   },
   openGraph: {
     title: "Product Catalog | Fasam International Custom Apparel Manufacturing",
     description:
       "Browse our custom apparel catalog: tracksuits, jackets, team uniforms, activewear, and more.",
-    url: "https://www.helanza.com/products",
+    url: "https://fasam-international.vercel.app/products",
     siteName: "Fasam International",
     images: [
       {
@@ -57,15 +57,15 @@ const itemListSchema = {
       serviceType: `Custom ${product.name} Manufacturing`,
       name: `${product.name} - Style ${product["item-code"]}`,
       category: product.category,
-      image: `https://www.helanza.com${product.image}`,
-      url: `https://www.helanza.com/products/${slugifyProduct(product)}`,
+      image: `https://fasam-international.vercel.app${product.image}`,
+      url: `https://fasam-international.vercel.app/products/${slugifyProduct(product)}`,
     },
   })),
 };
 
 const breadcrumbSchema = buildBreadcrumbSchema([
-  { name: "Home", url: "https://www.helanza.com" },
-  { name: "Product Catalog", url: "https://www.helanza.com/products" },
+  { name: "Home", url: "https://fasam-international.vercel.app" },
+  { name: "Product Catalog", url: "https://fasam-international.vercel.app/products" },
 ]);
 
 // Bump this when the catalog's content actually changes (new products, copy, etc.).
@@ -75,7 +75,7 @@ const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Product Catalog | Fasam International",
-  url: "https://www.helanza.com/products",
+  url: "https://fasam-international.vercel.app/products",
   dateModified: lastUpdated,
 };
 

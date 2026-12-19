@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   description:
     "Fasam International is a direct OEM/ODM apparel factory in Sialkot, Pakistan, manufacturing custom sportswear, team uniforms, and private label clothing.",
   alternates: {
-    canonical: "https://www.helanza.com/about",
+    canonical: "https://fasam-international.vercel.app/about",
   },
   openGraph: {
     title: "About Fasam International | OEM/ODM Apparel Factory in Sialkot, Pakistan",
     description:
       "Direct apparel manufacturing for brands worldwide. Explore our cut-and-sew production, quality control, and global logistics.",
-    url: "https://www.helanza.com/about",
+    url: "https://fasam-international.vercel.app/about",
     siteName: "Fasam International",
     images: [
       {
@@ -61,13 +61,13 @@ const howToSchema = {
     position: index + 1,
     name: step.name,
     text: step.description,
-    image: `https://www.helanza.com${step.image}`,
+    image: `https://fasam-international.vercel.app${step.image}`,
   })),
 };
 
 const breadcrumbSchema = buildBreadcrumbSchema([
-  { name: "Home", url: "https://www.helanza.com" },
-  { name: "About Us", url: "https://www.helanza.com/about" },
+  { name: "Home", url: "https://fasam-international.vercel.app" },
+  { name: "About Us", url: "https://fasam-international.vercel.app/about" },
 ]);
 
 // Bump this when the About page's content actually changes.
@@ -77,12 +77,12 @@ const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
   name: "About Fasam International",
-  url: "https://www.helanza.com/about",
+  url: "https://fasam-international.vercel.app/about",
   dateModified: lastUpdated,
   mainEntity: {
     "@type": ["Organization", "LocalBusiness"],
     name: "Fasam International",
-    url: "https://www.helanza.com",
+    url: "https://fasam-international.vercel.app",
   },
 };
 

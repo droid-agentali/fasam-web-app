@@ -48,7 +48,7 @@ export default function BlogPostBody({
             return (
               <p
                 key={index}
-                className={`text-[#475569] text-lg leading-relaxed${index === 0 ? " speakable-summary" : ""
+                className={`text-gray-300 text-lg leading-relaxed${index === 0 ? " speakable-summary" : ""
                   }`}
               >
                 {renderInlineText(block.text)}
@@ -58,7 +58,7 @@ export default function BlogPostBody({
             return (
               <h2
                 key={index}
-                className="text-2xl md:text-3xl font-extrabold text-brand-dark pt-8 border-t border-gray-100"
+                className="text-2xl md:text-3xl font-extrabold text-brand-navy pt-8 border-t border-white/10"
               >
                 {block.text}
               </h2>
@@ -69,9 +69,9 @@ export default function BlogPostBody({
                 {block.items.map((item, itemIndex) => (
                   <li
                     key={itemIndex}
-                    className="flex items-start gap-3.5 text-[#475569] text-base sm:text-lg leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100/80 shadow-xs"
+                    className="flex items-start gap-3.5 text-white text-base sm:text-lg leading-relaxed bg-[#4B5460] p-4 rounded-xl border-2 border-brand-navy shadow-xs"
                   >
-                    <span className="w-6 h-6 rounded-full bg-[#0F172A] text-white flex items-center justify-center shrink-0 font-extrabold text-xs mt-0.5 shadow-sm">
+                    <span className="w-6 h-6 rounded-full bg-brand-navy text-white flex items-center justify-center shrink-0 font-extrabold text-xs mt-0.5 shadow-sm">
                       ✓
                     </span>
                     <span className="flex-1 font-medium">{renderInlineText(item)}</span>
@@ -83,11 +83,11 @@ export default function BlogPostBody({
             return (
               <div
                 key={index}
-                className="overflow-hidden rounded-2xl border border-gray-200 shadow-md my-8"
+                className="overflow-hidden rounded-2xl border border-white/10 shadow-md my-8"
               >
                 <table className="w-full text-left border-collapse text-sm sm:text-base">
                   <thead>
-                    <tr className="bg-[#0F172A] text-white">
+                    <tr className="bg-brand-navy text-white">
                       {block.headers.map((header, headerIndex) => (
                         <th
                           key={headerIndex}
@@ -98,18 +98,18 @@ export default function BlogPostBody({
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-white/10">
                     {block.rows.map((row, rowIndex) => (
                       <tr
                         key={rowIndex}
                         className={
-                          rowIndex % 2 === 0 ? "bg-white" : "bg-slate-50/70"
+                          rowIndex % 2 === 0 ? "bg-[#111111]" : "bg-black"
                         }
                       >
                         {row.map((cell, cellIndex) => (
                           <td
                             key={cellIndex}
-                            className="px-5 py-4 text-[#475569] font-medium"
+                            className="px-5 py-4 text-gray-300 font-medium"
                           >
                             {cell}
                           </td>
@@ -126,12 +126,12 @@ export default function BlogPostBody({
                 {block.items.map((faq, faqIndex) => (
                   <div
                     key={faqIndex}
-                    className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-all"
+                    className="bg-[#4B5460] rounded-2xl border-2 border-brand-navy p-6 shadow-sm hover:shadow-md transition-all"
                   >
-                    <p className="font-bold text-lg text-brand-dark mb-2 flex items-center gap-2">
+                    <p className="font-bold text-lg text-white mb-2 flex items-center gap-2">
                       <span className="text-brand-navy">Q:</span> {faq.q}
                     </p>
-                    <p className="text-[#475569] leading-relaxed text-base sm:text-lg pl-6 border-l-2 border-brand-navy/30">
+                    <p className="text-gray-300 leading-relaxed text-base sm:text-lg pl-6 border-l-2 border-brand-navy/30">
                       {faq.a}
                     </p>
                   </div>
@@ -151,7 +151,7 @@ export default function BlogPostBody({
                   />
                 </div>
                 {block.caption && (
-                  <figcaption className="mt-3 text-center text-sm font-semibold text-brand-slate italic">
+                  <figcaption className="mt-3 text-center text-sm font-semibold text-gray-300 italic">
                     {block.caption}
                   </figcaption>
                 )}

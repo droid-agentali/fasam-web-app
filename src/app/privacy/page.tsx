@@ -4,22 +4,22 @@ import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Helanza Ind. collects, uses, and protects the information you share with us, including data submitted through our contact and quote request forms.",
+    "How Fasam International collects, uses, and protects the information you share with us, including data submitted through our contact and quote request forms.",
   alternates: {
     canonical: "https://www.helanza.com/privacy",
   },
   openGraph: {
-    title: "Privacy Policy | Helanza Ind.",
+    title: "Privacy Policy | Fasam International",
     description:
-      "How Helanza Ind. collects, uses, and protects the information you share with us.",
+      "How Fasam International collects, uses, and protects the information you share with us.",
     url: "https://www.helanza.com/privacy",
-    siteName: "Helanza Ind.",
+    siteName: "Fasam International",
     images: [
       {
         url: "/icon.png",
         width: 512,
         height: 512,
-        alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
+        alt: "Fasam International - Custom Apparel Manufacturer Sialkot Pakistan",
       },
     ],
     locale: "en_US",
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Privacy Policy | Helanza Ind.",
+    title: "Privacy Policy | Fasam International",
     description:
-      "How Helanza Ind. collects, uses, and protects the information you share with us.",
+      "How Fasam International collects, uses, and protects the information you share with us.",
     images: ["/icon.png"],
   },
 };
@@ -41,24 +41,27 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
 export default function PrivacyPolicy() {
   return (
-    <main className="bg-white min-h-screen pb-20">
+    <main className="bg-[#111111] min-h-screen pb-20 text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       {/* Header Section */}
-      <div className="bg-[#0F172A] py-20 text-center px-4">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">
-          Privacy Policy
-        </h1>
-        <p className="text-gray-400 max-w-2xl mx-auto">
-          How Helanza Ind. handles and protects your data.
-        </p>
+      <div className="border-b border-white/10 py-14 md:py-20 px-4">
+        <div className="max-w-7xl mx-auto">
+          <span className="text-xs font-black uppercase tracking-[0.22em] text-brand-navy">Legal information</span>
+          <h1 className="mt-4 text-4xl md:text-6xl font-black text-white">
+            Privacy Policy
+          </h1>
+          <p className="mt-5 text-gray-300 max-w-2xl text-lg">
+            How Fasam International handles and protects your data.
+          </p>
+        </div>
       </div>
 
       {/* Content Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 prose prose-slate">
-        <section className="mb-10">
+        <section className="mb-6 rounded-2xl border border-white/10 bg-[#343c46] p-6 md:p-8">
           <h2 className="text-2xl font-bold text-brand-dark mb-4">
             1. Information Collection
           </h2>
@@ -69,7 +72,7 @@ export default function PrivacyPolicy() {
           </p>
         </section>
 
-        <section className="mb-10">
+        <section className="mb-6 rounded-2xl border border-white/10 bg-[#343c46] p-6 md:p-8">
           <h2 className="text-2xl font-bold text-brand-dark mb-4">
             2. Use of Information
           </h2>
@@ -80,7 +83,7 @@ export default function PrivacyPolicy() {
           </p>
         </section>
 
-        <section className="mb-10">
+        <section className="mb-6 rounded-2xl border border-white/10 bg-[#343c46] p-6 md:p-8">
           <h2 className="text-2xl font-bold text-brand-dark mb-4">
             3. Data Security
           </h2>

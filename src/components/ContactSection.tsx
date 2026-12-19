@@ -31,7 +31,7 @@ function ContactFormFields({
     if (formData._gotcha) {
       // Silent discard for spam bots
       setFormData({ name: "", email: "", company: "", _gotcha: "", details: "" });
-      alert("Success! Your inquiry has been sent to Helanza Ind.");
+      alert("Success! Your inquiry has been sent to Fasam International");
       return;
     }
 
@@ -49,7 +49,7 @@ function ContactFormFields({
       });
 
       if (response.ok) {
-        alert("Success! Your inquiry has been sent to Helanza Ind.");
+        alert("Success! Your inquiry has been sent to Fasam International");
         setFormData({ name: "", email: "", company: "", _gotcha: "", details: "" });
       } else {
         alert(
@@ -64,53 +64,53 @@ function ContactFormFields({
   return (
     <section
       id="contact"
-      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+      <div className="grid grid-cols-1 lg:grid-cols-[.85fr_1.15fr] gap-6 lg:gap-10">
         <div className="flex flex-col justify-center">
           {headingLevel === "h1" ? (
-            <h1 className="text-4xl md:text-5xl font-extrabold text-[#1F2937] mb-4">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-brand-navy mb-4">
               Let&apos;s Build Your Next Collection
             </h1>
           ) : (
-            <h2 className="text-4xl md:text-5xl font-extrabold text-[#1F2937] mb-4">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-brand-navy mb-4">
               Let&apos;s Build Your Next Collection
             </h2>
           )}
-          <p className="text-[#475569] text-lg mb-10">
+          <p className="text-white text-lg mb-10">
             Ready to turn your concepts into high-quality apparel? Fill out the
             form or contact us directly. Our expert team in Sialkot is ready to
             assist you.
           </p>
 
           <div className="space-y-6 mb-10 text-lg">
-            <p className="font-bold text-[#1F2937] flex items-center gap-3">
+            <p className="font-bold text-white flex items-center gap-3">
               Email:{" "}
               <a
-                href="mailto:info@helanza.com"
-                className="font-normal text-[#475569] hover:text-[#1E3A8A] transition-colors"
+                href="mailto:info@fasaminternational.com"
+                className="font-normal text-gray-300 hover:text-brand-navy transition-colors"
               >
-                info@helanza.com
+                info@fasaminternational.com
               </a>
             </p>
-            <p className="font-bold text-[#1F2937] flex items-center gap-3">
+            <p className="font-bold text-white flex items-center gap-3">
               WhatsApp:{" "}
-              <span className="font-normal text-[#475569]">
+              <span className="font-normal text-gray-300">
                 +92-346-6818926
               </span>
             </p>
           </div>
 
           <div>
-            <h3 className="font-bold text-[#1F2937] text-lg mb-2">
+            <h3 className="font-bold text-brand-navy text-lg mb-2">
               Our Location
             </h3>
-            <p className="text-[#475569] mb-4">
+            <p className="text-gray-300 mb-4">
               Abdullah Street, Mohalla Fateh Garh, Sialkot, Pakistan
             </p>
             <div className="w-full h-64 rounded-xl overflow-hidden border border-gray-200 shadow-sm">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3365.800718360069!2d74.51786609999999!3d32.4780216!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391eeba535d58c3f%3A0x782b156c4fc0d663!2sHelanza%20Ind.!5e0!3m2!1sen!2s!4v1775851018305!5m2!1sen!2s"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3365.800718360069!2d74.51786609999999!3d32.4780216!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391eeba535d58c3f%3A0x782b156c4fc0d663!2sFasam%20Ind.!5e0!3m2!1sen!2s!4v1775851018305!5m2!1sen!2s"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -123,10 +123,13 @@ function ContactFormFields({
         </div>
 
         <div>
-          <div className="bg-gray-50 p-8 md:p-10 rounded-2xl border border-gray-100 shadow-sm h-full">
-            <h3 className="text-2xl font-bold text-[#1F2937] mb-8">
-              Quick Inquiry
-            </h3>
+          <div className="bg-[#343C46] p-6 sm:p-8 md:p-10 rounded-[28px] border border-white/10 h-full">
+            <div className="mb-8">
+              <span className="text-xs font-black uppercase tracking-[0.22em] text-brand-navy">Project request</span>
+              <h3 className="mt-2 text-2xl md:text-3xl font-black text-white">
+                Quick inquiry
+              </h3>
+            </div>
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Honeypot field for bot anti-spam protection */}
               <input
@@ -141,7 +144,7 @@ function ContactFormFields({
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-sm font-medium text-[#475569] mb-2"
+                  className="block text-sm font-medium text-gray-300 mb-2"
                 >
                   Your Name
                 </label>
@@ -152,14 +155,14 @@ function ContactFormFields({
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#1E3A8A] outline-none bg-white"
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-white text-[#111111]"
                   placeholder="John Doe"
                 />
               </div>
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-[#475569] mb-2"
+                  className="block text-sm font-medium text-gray-300 mb-2"
                 >
                   Your Email
                 </label>
@@ -170,14 +173,14 @@ function ContactFormFields({
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#1E3A8A] outline-none bg-white"
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-white text-[#111111]"
                   placeholder="you@company.com"
                 />
               </div>
               <div>
                 <label
                   htmlFor="company"
-                  className="block text-sm font-medium text-[#475569] mb-2"
+                  className="block text-sm font-medium text-gray-300 mb-2"
                 >
                   Company Name
                 </label>
@@ -187,14 +190,14 @@ function ContactFormFields({
                   name="company"
                   value={formData.company}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#1E3A8A] outline-none bg-white"
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-white text-[#111111]"
                   placeholder="ABC Apparel Co."
                 />
               </div>
               <div>
                 <label
                   htmlFor="details"
-                  className="block text-sm font-medium text-[#475569] mb-2"
+                  className="block text-sm font-medium text-gray-300 mb-2"
                 >
                   Project Details
                 </label>
@@ -205,14 +208,14 @@ function ContactFormFields({
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#1E3A8A] outline-none bg-white resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none bg-white text-[#111111] resize-none"
                   placeholder="I'm interested in custom tracksuits..."
                 ></textarea>
               </div>
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-4 bg-[#1E3A8A] text-white font-bold text-lg rounded-xl shadow-sm hover:bg-blue-800 transition-all"
+                  className="w-full py-4 rounded-full bg-brand-navy text-white font-black text-base hover:bg-white hover:text-black transition-colors"
                 >
                   Send Inquiry
                 </button>

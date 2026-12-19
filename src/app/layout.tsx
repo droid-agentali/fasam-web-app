@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
   // ── TITLE & DESCRIPTION ──────────────────────────────────────────────────
   title: {
-    default: "Custom Apparel & Sportswear Manufacturer in Pakistan | Helanza",
-    template: "%s | Helanza Ind.",
+    default: "Custom Apparel & Sportswear Manufacturer in Pakistan | Fasam",
+    template: "%s | Fasam International",
   },
   description:
     "Custom apparel, sportswear, teamwear & private label manufacturer in Pakistan. Built for brands and teams with low MOQ and global delivery.",
@@ -37,14 +37,14 @@ export const metadata: Metadata = {
     "OEM ODM apparel factory Sialkot",
     "sportswear manufacturer export Pakistan",
     "custom fitness wear manufacturer",
-    "Helanza Ind.",
-    "Helanza Industry",
-    "Helanza Apparel",
-    "Helanza Sportswear",
-    "Helanza Pakistan",
-    "Helanza Sialkot",
-    "Helanza Custom Apparel",
-    "Helanza sports",
+    "Fasam International",
+    "Fasam International",
+    "Fasam Apparel",
+    "Fasam Sportswear",
+    "Fasam Pakistan",
+    "Fasam Sialkot",
+    "Fasam Custom Apparel",
+    "Fasam sports",
   ],
 
   verification: {
@@ -53,17 +53,17 @@ export const metadata: Metadata = {
 
   openGraph: {
     title:
-      "Custom Apparel & Sportswear Manufacturer in Pakistan | Helanza",
+      "Custom Apparel & Sportswear Manufacturer in Pakistan | Fasam",
     description:
       "Custom apparel, sportswear, teamwear & private label manufacturer in Pakistan. Built for brands and teams with low MOQ and global delivery.",
     url: "https://www.helanza.com",
-    siteName: "Helanza Ind.",
+    siteName: "Fasam International",
     images: [
       {
         url: "/icon.png",
         width: 512,
         height: 512,
-        alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
+        alt: "Fasam International - Custom Apparel Manufacturer Sialkot Pakistan",
       },
     ],
     locale: "en_US",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary",
-    title: "Custom Apparel & Sportswear Manufacturer in Pakistan | Helanza",
+    title: "Custom Apparel & Sportswear Manufacturer in Pakistan | Fasam",
     description:
       "Custom apparel, sportswear, teamwear & private label manufacturer in Pakistan. Built for brands and teams with low MOQ and global delivery.",
     images: ["/icon.png"],
@@ -109,11 +109,11 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": ["Organization", "LocalBusiness"],
-              name: "Helanza Ind.",
+              name: "Fasam International",
               url: "https://www.helanza.com",
               logo: "https://www.helanza.com/icon.png",
               description:
-                "Helanza Ind. is a direct sportswear and OEM/ODM custom apparel manufacturer based in Sialkot, Pakistan. We produce tracksuits, jackets, uniforms, activewear, and women's wear for global brands.",
+                "Fasam International is a direct sportswear and OEM/ODM custom apparel manufacturer based in Sialkot, Pakistan. We produce tracksuits, jackets, uniforms, activewear, and women's wear for global brands.",
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "Abdullah Street, Mohalla Fateh Garh",
@@ -129,7 +129,7 @@ export default function RootLayout({
               },
               contactPoint: {
                 "@type": "ContactPoint",
-                email: "info@helanza.com",
+                email: "info@fasaminternational.com",
                 telephone: "+92 346 6818926",
                 contactType: "sales",
                 availableLanguage: "English",
@@ -139,7 +139,7 @@ export default function RootLayout({
                 "https://www.instagram.com/helanza_ind",
                 "https://www.instagram.com/helanza_sports",
                 "https://www.facebook.com/profile.php?id=61582720753301",
-                "https://x.com/HelanzaInd",
+                "https://x.com/FasamInd",
                 "https://web.facebook.com/it5hassan",
               ],
               knowsAbout: [

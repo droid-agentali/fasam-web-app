@@ -34,8 +34,8 @@ export const blogPosts: BlogPost[] = [
     category: "Sourcing Guide",
     publishedAt: "2026-06-15",
     readingTime: "6 min read",
-    author: "Ali Hassan",
-    authorTitle: "Founder, Helanza Ind.",
+    author: "Sami",
+    authorTitle: "Founder, Fasam International",
     image: "/images/sialkot-factory-blog-post.png",
     content: [
       {
@@ -82,10 +82,10 @@ export const blogPosts: BlogPost[] = [
           "Vague answers about who owns the manufacturing equipment",
         ],
       },
-      { type: "heading", text: "What This Looks Like at Helanza Ind." },
+      { type: "heading", text: "What This Looks Like at Fasam International" },
       {
         type: "paragraph",
-        text: "We're a direct OEM/ODM factory based in Sialkot - not a trading agent - and every order is managed by an experienced production team that oversees tech pack development, sampling, cut-and-sew production, quality control, and export logistics. Every partnership starts with a signed NDA, MOQs for private label collections typically start at 15–30 pieces per design, and sampling fees are usually half-refundable once a qualifying bulk order is placed. If you're evaluating manufacturers using the checklist above, we're happy to answer every one of those questions directly - see our [FAQ](/about#faq) for more detail.",
+        text: "We're a direct OEM/ODM factory based in Sialkot - not a trading agent - and every order is managed by an experienced production team that oversees tech pack development, sampling, cut-and-sew production, quality control, and export logistics. Every partnership starts with a signed NDA, MOQs for private label collections are 30 pieces per design, and sampling fees are usually half-refundable once a qualifying bulk order is placed. If you're evaluating manufacturers using the checklist above, we're happy to answer every one of those questions directly - see our [FAQ](/#faq) for more detail.",
       },
       { type: "heading", text: "Ready to Compare Manufacturers?" },
       {
@@ -101,22 +101,22 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "What a Minimum Order Quantity actually is, why it exists, typical ranges by product type, and how to work within it as a new brand.",
     metaDescription:
-      "A clear breakdown of Minimum Order Quantities (MOQ) for private label sportswear: why they exist, typical ranges, and how new brands can work within them.",
+      "A clear breakdown of Minimum Order Quantities (MOQ) for private label sportswear: why they exist, the 30-piece standard, and how new brands can work within them.",
     category: "Buyer Education",
     publishedAt: "2026-07-01",
     readingTime: "7 min read",
-    author: "Ali Hassan",
-    authorTitle: "Founder, Helanza Ind.",
+    author: "Sami",
+    authorTitle: "Founder, Fasam International",
     image: "/images/moq-blog-post.png",
     content: [
       {
         type: "paragraph",
-        text: "A Minimum Order Quantity (MOQ) is the smallest number of units a manufacturer will produce in a single production run - and for private label sportswear, MOQs typically start between 20 and 50 pieces per style/color, depending on the product type and how much customization (sublimation, embroidery, custom trims) is involved. MOQs exist because manufacturers set up cutting patterns, thread colors, and print screens per style - below a certain quantity, the setup cost per piece becomes too high to run profitably.",
+        text: "A Minimum Order Quantity (MOQ) is the smallest number of units a manufacturer will produce in a single production run - and for private label sportswear at Fasam International, the standard MOQ is 30 pieces per style/color. MOQs exist because manufacturers set up cutting patterns, thread colors, and print screens per style - below the agreed quantity, the setup cost per piece becomes too high to run profitably.",
       },
       { type: "heading", text: "Why MOQs Exist" },
       {
         type: "paragraph",
-        text: "Every new style requires setup: pattern grading, cutting layouts, thread and trim sourcing, and - for printed or sublimated designs - screen or dye-sublimation setup. That setup cost is roughly fixed whether you order 20 pieces or 200. A factory that accepted a 10-piece order at the same price as a 100-piece order would be running the setup cost at a loss, so MOQs are really a factory protecting the economics of small-batch production, not an arbitrary gatekeeping number.",
+        text: "Every new style requires setup: pattern grading, cutting layouts, thread and trim sourcing, and - for printed or sublimated designs - screen or dye-sublimation setup. That setup cost is roughly fixed whether you order 30 pieces or 200. A factory that accepted a 10-piece order at the same price as a 100-piece order would be running the setup cost at a loss, so MOQs are really a factory protecting the economics of small-batch production, not an arbitrary gatekeeping number.",
       },
       {
         type: "image",
@@ -124,16 +124,16 @@ export const blogPosts: BlogPost[] = [
         alt: "Minimum Order Quantities (MOQ) guide for custom sportswear manufacturing",
         caption: "Pattern grading, cutting layouts, and minimum order setup required for activewear runs.",
       },
-      { type: "heading", text: "Typical MOQ Ranges by Product Type" },
+      { type: "heading", text: "MOQ by Product Type" },
       {
         type: "table",
         headers: ["Product Type", "Typical MOQ per Style/Color", "Why"],
         rows: [
-          ["Basic T-shirts / Polos", "15–30 pieces", "Simple cut-and-sew, minimal setup"],
-          ["Tracksuits / Sweatsuits", "50–150 pieces", "Multi-panel cutting, more fabric/trim variety"],
-          ["Sublimated Team Uniforms", "100–300 pieces", "Custom dye-sublimation print setup per design"],
-          ["Jackets (Bomber, Varsity, etc.)", "100–200 pieces", "More components: linings, zippers, embroidery"],
-          ["Fitness / Gym Wear", "50–150 pieces", "Often simpler manufacturing, lower setup cost"],
+          ["Basic T-shirts / Polos", "30 pieces", "Simple cut-and-sew, minimal setup"],
+          ["Tracksuits / Sweatsuits", "30 pieces", "Multi-panel cutting, more fabric/trim variety"],
+          ["Sublimated Team Uniforms", "30 pieces", "Custom dye-sublimation print setup per design"],
+          ["Jackets (Bomber, Varsity, etc.)", "30 pieces", "More components: linings, zippers, embroidery"],
+          ["Fitness / Gym Wear", "30 pieces", "Often simpler manufacturing, lower setup cost"],
         ],
       },
       {
@@ -173,10 +173,10 @@ export const blogPosts: BlogPost[] = [
           },
         ],
       },
-      { type: "heading", text: "Our Approach at Helanza Ind." },
+      { type: "heading", text: "Our Approach at Fasam International" },
       {
         type: "paragraph",
-        text: "For new private label collections, our MOQs typically start at 15–30 pieces per design, and we work with early-stage brands specifically because we understand that a smaller first order is often how a new relationship gets tested. [Get in touch](/contact) with your target style and volume, and we'll tell you plainly whether it's workable - no vague quotes.",
+        text: "For new private label collections, our MOQs typically start at 30 pieces per design, and we work with early-stage brands specifically because we understand that a smaller first order is often how a new relationship gets tested. [Get in touch](/contact) with your target style and volume, and we'll tell you plainly whether it's workable - no vague quotes.",
       },
     ],
   },
@@ -190,8 +190,8 @@ export const blogPosts: BlogPost[] = [
     category: "Manufacturing Basics",
     publishedAt: "2026-07-20",
     readingTime: "6 min read",
-    author: "Ali Hassan",
-    authorTitle: "Founder, Helanza Ind.",
+    author: "Sami",
+    authorTitle: "Founder, Fasam International",
     image: "/images/oem-odm-blog-post.png",
     content: [
       {
@@ -250,7 +250,7 @@ export const blogPosts: BlogPost[] = [
           },
         ],
       },
-      { type: "heading", text: "How We Handle Both at Helanza Ind." },
+      { type: "heading", text: "How We Handle Both at Fasam International" },
       {
         type: "paragraph",
         text: "We manufacture both ways: full OEM production from your tech pack, and ODM-style private labeling across our existing product range - tracksuits, jackets, uniforms, and activewear. If you're not sure which route fits your brand, [tell us about your product](/contact) and we'll recommend the faster path based on what you're trying to build.",
@@ -268,8 +268,8 @@ export const blogPosts: BlogPost[] = [
     category: "Materials Guide",
     publishedAt: "2026-07-24",
     readingTime: "7 min read",
-    author: "Ali Hassan",
-    authorTitle: "Founder, Helanza Ind.",
+    author: "Sami",
+    authorTitle: "Founder, Fasam International",
     image: "/images/gsm-selection-blog-post.png",
     content: [
       {
@@ -337,7 +337,7 @@ export const blogPosts: BlogPost[] = [
           },
         ],
       },
-      { type: "heading", text: "Our Fabric Range at Helanza Ind." },
+      { type: "heading", text: "Our Fabric Range at Fasam International" },
       {
         type: "paragraph",
         text: "We work across all five fabric families covered here - 100% cotton fleece, French terry, cotton-polyester blends, moisture-wicking polyester-spandex, nylon-spandex, and sublimated performance knits - with custom GSM on request. [Browse our product catalog](/products) to see the categories we manufacture, or [get in touch](/contact) with your fabric and GSM requirement for a quote.",
@@ -355,8 +355,8 @@ export const blogPosts: BlogPost[] = [
     category: "Buyer Education",
     publishedAt: "2026-07-27",
     readingTime: "6 min read",
-    author: "Ali Hassan",
-    authorTitle: "Founder, Helanza Ind.",
+    author: "Sami",
+    authorTitle: "Founder, Fasam International",
     image: "/images/tech-pack-blog-post.png",
     content: [
       {
@@ -432,8 +432,8 @@ export const blogPosts: BlogPost[] = [
     category: "Shipping & Logistics",
     publishedAt: "2026-07-29",
     readingTime: "6 min read",
-    author: "Ali Hassan",
-    authorTitle: "Founder, Helanza Ind.",
+    author: "Sami",
+    authorTitle: "Founder, Fasam International",
     image: "/images/air-sea-freight-blog-post.png",
     content: [
       {
@@ -513,8 +513,8 @@ export const blogPosts: BlogPost[] = [
     category: "Sourcing Guide",
     publishedAt: "2026-08-05",
     readingTime: "8 min read",
-    author: "Ali Hassan",
-    authorTitle: "Founder, Helanza Ind.",
+    author: "Sami",
+    authorTitle: "Founder, Fasam International",
     image: "/images/custom-manufacturing-process.jpg",
     content: [
       {
@@ -584,15 +584,15 @@ export const blogPosts: BlogPost[] = [
             a: "We strongly advise against skipping samples. Sampling validates measurement specs, fabric feel, and stitching details. Proceeding straight to bulk without a physical sample increases the risk of costly production mistakes. See our guide on [manufacturing mistakes to avoid](/blog/custom-clothing-manufacturing-mistakes-new-brands-should-avoid).",
           },
           {
-            q: "What minimum order quantities (MOQs) apply at Helanza Ind.?",
-            a: "Our private label MOQs start as low as 15 to 30 pieces per style/color, making it easy for emerging brands to run small-batch production. Read our detailed guide on [understanding sportswear MOQs](/blog/understanding-moqs-for-private-label-sportswear).",
+            q: "What minimum order quantities (MOQs) apply at Fasam International?",
+            a: "Our private label MOQs start as low as 30 pieces per style/color, making it easy for emerging brands to run small-batch production. Read our detailed guide on [understanding sportswear MOQs](/blog/understanding-moqs-for-private-label-sportswear).",
           },
         ],
       },
-      { type: "heading", text: "Start Your Production Run with Helanza Ind." },
+      { type: "heading", text: "Start Your Production Run with Fasam International" },
       {
         type: "paragraph",
-        text: "As a direct OEM/ODM clothing manufacturer in Sialkot, Pakistan, Helanza Ind. guides you through every single step of this process with transparent milestone updates, strict quality control, and low minimum order quantities. [Contact our team today](/contact) to discuss your product idea or request a free project quote.",
+        text: "As a direct OEM/ODM clothing manufacturer in Sialkot, Pakistan, Fasam International guides you through every single step of this process with transparent milestone updates, strict quality control, and low minimum order quantities. [Contact our team today](/contact) to discuss your product idea or request a free project quote.",
       },
     ],
   },
@@ -607,8 +607,8 @@ export const blogPosts: BlogPost[] = [
     category: "Buyer Education",
     publishedAt: "2026-08-10",
     readingTime: "7 min read",
-    author: "Ali Hassan",
-    authorTitle: "Founder, Helanza Ind.",
+    author: "Sami",
+    authorTitle: "Founder, Fasam International",
     image: "/images/sample-production.jpg",
     content: [
       {
@@ -680,7 +680,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           {
             q: "How much does a clothing sample cost?",
-            a: "Sample fees typically range from $50 to $150 per style depending on garment complexity, decoration method (embroidery, sublimation), and shipping destination. At Helanza Ind., sample fees are refundable against your qualifying bulk order.",
+            a: "Sample fees typically range from $50 to $150 per style depending on garment complexity, decoration method (embroidery, sublimation), and shipping destination. At Fasam International, sample fees are refundable against your qualifying bulk order.",
           },
           {
             q: "How long does it take to receive a sample?",
@@ -692,10 +692,10 @@ export const blogPosts: BlogPost[] = [
           },
         ],
       },
-      { type: "heading", text: "Order Your Custom Sample with Helanza Ind." },
+      { type: "heading", text: "Order Your Custom Sample with Fasam International" },
       {
         type: "paragraph",
-        text: "At Helanza Ind., we make pre-production sampling straightforward and transparent for apparel brands worldwide. We offer fast 7-day turnaround, video inspections before shipping, and refundable sample fees on bulk orders. [Get in touch today](/contact) to start your sample order.",
+        text: "At Fasam International, we make pre-production sampling straightforward and transparent for apparel brands worldwide. We offer fast 7-day turnaround, video inspections before shipping, and refundable sample fees on bulk orders. [Get in touch today](/contact) to start your sample order.",
       },
     ],
   },
@@ -710,8 +710,8 @@ export const blogPosts: BlogPost[] = [
     category: "Sourcing Guide",
     publishedAt: "2026-08-15",
     readingTime: "7 min read",
-    author: "Ali Hassan",
-    authorTitle: "Founder, Helanza Ind.",
+    author: "Sami",
+    authorTitle: "Founder, Fasam International",
     image: "/images/new-brand-manufacturing.webp",
     content: [
       {
@@ -788,7 +788,7 @@ export const blogPosts: BlogPost[] = [
       { type: "heading", text: "Partner with a Reliable OEM/ODM Factory" },
       {
         type: "paragraph",
-        text: "Avoid manufacturing headaches by partnering directly with Helanza Ind. Based in Sialkot, Pakistan, we offer low MOQs (15-30 pcs/style), dedicated sample development, signed NDAs, and direct factory communication. [Contact us today](/contact) for expert manufacturing support for your brand.",
+        text: "Avoid manufacturing headaches by partnering directly with Fasam International. Based in Sialkot, Pakistan, we offer low MOQs (30 pcs/style), dedicated sample development, signed NDAs, and direct factory communication. [Contact us today](/contact) for expert manufacturing support for your brand.",
       },
     ],
   },

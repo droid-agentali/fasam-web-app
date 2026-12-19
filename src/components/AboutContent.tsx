@@ -1,494 +1,438 @@
 "use client";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { manufacturingSteps } from "@/data/manufacturing-steps";
-import { aboutFaqs } from "@/data/about-faqs";
-
 export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
-  // 4 Testimonials Carousel Data
   const testimonials = [
     {
-      text: "Helanza Ind.'s direct manufacturing approach changed everything for us. Quality is consistent, and our apparel production runs smoothly from prototype to global delivery.",
+      quote:
+        "Fasam International's direct manufacturing approach changed everything for us. Quality is consistent, and our apparel production runs smoothly from prototype to global delivery.",
       name: "Mark S.",
+      role: "Private Label Brand",
     },
     {
-      text: "Finding a real apparel manufacturing factory in Sialkot was critical for our brand. Helanza's attention to detail in OEM cut-and-sew and private labeling is superb.",
+      quote:
+        "Finding a real apparel manufacturing factory in Sialkot was critical for our brand. Fasam's attention to detail in OEM cut-and-sew and private labeling is superb.",
       name: "Linnea J.",
+      role: "International Buyer",
     },
     {
-      text: "Logistics from Pakistan are seamless. We received our Baseball kits faster than expected, and the sublimation quality is top-tier.",
+      quote:
+        "Logistics from Pakistan are seamless. We received our baseball kits faster than expected, and the sublimation quality is top-tier.",
       name: "Coach D.",
+      role: "Team Program Director",
     },
     {
-      text: "Their flexible MOQs allowed our brand to launch effortlessly. In-house sampling and precision stitching made our gym hoodies amazing.",
+      quote:
+        "Their flexible MOQs allowed our brand to launch effortlessly. In-house sampling and precision stitching made our gym hoodies stand out.",
       name: "Briony F.",
+      role: "Fitness Brand Founder",
+    },
+  ];
+
+  const capabilities = [
+    {
+      number: "01",
+      title: "Direct factory access",
+      description:
+        "Speak directly with the production team responsible for your fit, fabric, packaging, and delivery milestones.",
+      icon: "M3 21V7l9-4 9 4v14M7 21v-8h10v8M7 9h.01M12 9h.01M17 9h.01",
+    },
+    {
+      number: "02",
+      title: "Flexible low MOQs",
+      description:
+        "Launch selective drops and new private-label collections with practical starting quantities of 30 pieces.",
+      icon: "M13 2L3 14h8l-1 8 11-12h-8l0-8z",
+    },
+    {
+      number: "03",
+      title: "Complete in-house execution",
+      description:
+        "Pattern work, cutting, sewing, embroidery, sublimation, finishing, and packing are managed under one roof.",
+      icon: "M12 20l9-5-9-5-9 5 9 5zM3 15v4l9 5 9-5v-4M12 10V2m0 0l4 4m-4-4L8 6",
+    },
+    {
+      number: "04",
+      title: "Quality and design protection",
+      description:
+        "Multi-stage inspections and NDA-led communication help protect fit consistency, construction quality, and proprietary artwork.",
+      icon: "M12 22l7-3V5l-7-3-7 3v14l7 3zm-3-10l2 2 4-5",
     },
   ];
 
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
-
-  // Auto-rotate by 1 every 6 seconds
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
-    return () => clearInterval(timer);
+    const timer = window.setInterval(() => {
+      setCurrentTestimonial((current) => (current + 1) % testimonials.length);
+    }, 7000);
+
+    return () => window.clearInterval(timer);
   }, [testimonials.length]);
 
-  const [activeFaq, setActiveFaq] = useState<number | null>(0);
-
-  // 4 Core Manufacturing Pillars
-  const factoryPillars = [
-    {
-      title: "Direct Factory Access",
-      tag: "Zero Middlemen",
-      desc: "Communicate directly with our Sialkot production team and master tailors. No broker markups, no communication gaps, and complete production oversight.",
-      icon: (
-        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0V11m0 0h4m-4 0H7" />
-        </svg>
-      ),
-    },
-    {
-      title: "Flexible Low MOQs",
-      tag: "15-30 Pcs Start",
-      desc: "Test new drops and scale collections with ease. Low minimum order quantities built specifically for emerging brands, athletic clubs, and boutique gyms.",
-      icon: (
-        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      ),
-    },
-    {
-      title: "Full In-House Execution",
-      tag: "Under One Roof",
-      desc: "Tech pack development, digital pattern grading, precision cut-and-sew, embroidery, and sublimation all handled in our dedicated facility.",
-      icon: (
-        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-        </svg>
-      ),
-    },
-    {
-      title: "IP & Quality Protection",
-      tag: "4-Stage QC + NDA",
-      desc: "Comprehensive multi-stage inspection from raw fabric intake to final packing, backed by binding NDAs to safeguard your proprietary designs.",
-      icon: (
-        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-      ),
-    },
-  ];
-
-  const trustCategories = [
-    "Custom Sportswear",
-    "Team Uniforms",
-    "Gym & Fitness",
-    "Streetwear",
-    "Private Label Apparel",
-  ];
+  const updatedLabel = new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+  }).format(new Date(`${lastUpdated}T12:00:00`));
 
   return (
-    <div className="w-full bg-white">
-      {/* 1. FACTORY HERO SECTION */}
-      <section className="relative bg-white pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            {/* Left Content Column */}
+    <main className="overflow-hidden bg-black text-white">
+      {/* Hero */}
+      <section className="relative border-b border-white/10 bg-[#111111]">
+        <div className="absolute inset-0 opacity-30" aria-hidden="true">
+          <div className="absolute right-[-12rem] top-[-18rem] h-[34rem] w-[34rem] rounded-full border-[80px] border-white/[0.025]" />
+          <div className="absolute bottom-[-16rem] left-[-10rem] h-[28rem] w-[28rem] rounded-full border-[56px] border-brand-navy/[0.08]" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-12 lg:min-h-[90vh] lg:flex lg:items-center lg:px-8 lg:py-14">
+          <div className="grid w-full items-center gap-8 lg:grid-cols-[1.16fr_.84fr] lg:gap-10">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-6 flex flex-col items-start text-left"
+              transition={{ duration: 0.65 }}
             >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1E3A8A] text-xs sm:text-sm font-semibold tracking-wide uppercase mb-6 shadow-xs">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1E3A8A]"></span>
+              <div className="mb-7 flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-navy/50 px-4 py-2 text-[11px] font-black uppercase tracking-[0.18em] text-brand-navy">
+                  <span className="h-2 w-2 rounded-full bg-brand-navy" />
+                  Sialkot, Pakistan
                 </span>
-                Direct OEM & ODM Factory • Sialkot, Pakistan
+                <span className="text-xs font-bold uppercase tracking-[0.16em] text-gray-400">
+                  Factory profile · {updatedLabel}
+                </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1F2937] tracking-tight leading-[1.18] mb-6">
-                Custom Sportswear Manufacturing,{" "}
-                <span className="text-[#1E3A8A] block sm:inline">
-                  Built for Growing Brands.
-                </span>
+              <h1 className="max-w-3xl text-[clamp(2.55rem,5.4vw,4.85rem)] font-black leading-[0.9] tracking-[-0.055em] text-white">
+                Apparel
+                <span className="block text-brand-navy">made with intent.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed mb-8 max-w-xl">
-                Helanza Ind. is an apparel manufacturing facility in Sialkot, Pakistan. We partner directly with sportswear labels, gym brands, athletic teams, and private labels worldwide—delivering full cut-and-sew customization from tech pack to doorstep delivery without broker markups.
+              <p className="mt-6 max-w-xl text-sm leading-6 text-gray-300 sm:text-base sm:leading-7">
+                Fasam International is an OEM/ODM apparel factory partnering with
+                sportswear labels, teams, gyms, and private brands around the world.
+                Your design remains the focus—from first pattern to final export.
               </p>
 
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto mb-10">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 text-base font-bold text-white bg-[#1E3A8A] hover:bg-blue-900 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 group"
+                  className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-brand-navy px-7 text-sm font-black text-white transition-colors hover:bg-white hover:text-black"
                 >
-                  <span>Request Factory Quote</span>
-                  <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
+                  Request a factory quote
+                  <span aria-hidden="true">→</span>
                 </Link>
-
                 <a
                   href="#manufacturing-flow"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 text-base font-bold text-[#1E3A8A] bg-white border-2 border-blue-200 hover:border-[#1E3A8A] hover:bg-blue-50/50 rounded-xl transition-all duration-200 shadow-xs transform hover:-translate-y-0.5"
+                  className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/20 px-7 text-sm font-black text-white transition-colors hover:border-brand-navy hover:text-brand-navy"
                 >
-                  Explore Our Process
+                  Explore our process
                 </a>
               </div>
-
-              {/* Fast Stats Row */}
-              <div className="grid grid-cols-2 gap-6 sm:gap-8 pt-6 border-t border-gray-100 w-full">
-                <div>
-                  <div className="text-xl sm:text-2xl font-black text-[#1E3A8A]">15–30 Pcs</div>
-                  <div className="text-xs sm:text-sm font-medium text-[#475569]">Low MOQ Starter Runs</div>
-                </div>
-                <div>
-                  <div className="text-xl sm:text-2xl font-black text-[#1E3A8A]">Worldwide</div>
-                  <div className="text-xs sm:text-sm font-medium text-[#475569]">Express Door-to-Door Delivery</div>
-                </div>
-              </div>
             </motion.div>
 
-            {/* Right Media Column */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="lg:col-span-6 relative w-full"
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.12 }}
+              className="relative"
             >
-              <div className="relative aspect-[16/11] sm:aspect-[16/10] lg:aspect-[16/11] w-full rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-slate-900 group">
+              <div className="relative mx-auto aspect-[4/3] w-full max-w-[620px] overflow-hidden rounded-[32px] border border-white/10 bg-[#343C46] sm:aspect-[5/4] lg:aspect-[5/4]">
                 <Image
                   src="/images/factory-hero.jpg"
-                  alt="Helanza Ind. Custom Sportswear Sewing Line & Factory Floor Sialkot"
+                  alt="Fasam International sewing line in Sialkot"
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                   priority
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="object-cover"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/10" />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10 pointer-events-none"></div>
-
-                <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-xl shadow-md border border-white/40 flex items-center space-x-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span className="text-xs font-bold text-[#1F2937]">Direct Sialkot Facility</span>
-                </div>
-
-                <div className="absolute bottom-4 left-4 right-4 bg-[#1F2937]/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white/20 text-white flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <div className="p-2 bg-[#1E3A8A] rounded-lg">
-                      <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
+                <div className="absolute bottom-5 left-5 right-5 rounded-[24px] border border-white/10 bg-black/75 p-5 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6">
+                  <div className="flex items-end justify-between gap-5">
                     <div>
-                      <p className="text-xs sm:text-sm font-bold text-white">Full-Spectrum OEM / ODM</p>
-                      <p className="text-[11px] text-gray-300">Cut & Sew, Sublimation, Embroidery, Private Label</p>
+                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-navy">
+                        Production model
+                      </p>
+                      <p className="mt-2 text-xl font-black text-white">
+                        Direct OEM / ODM
+                      </p>
                     </div>
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-xl text-black">
+                      ↗
+                    </span>
                   </div>
-                  <Link
-                    href="/products"
-                    className="hidden sm:inline-flex text-xs font-semibold text-blue-300 hover:text-white transition-colors"
-                  >
-                    View Catalog &rarr;
-                  </Link>
                 </div>
+              </div>
+
+              <div className="absolute -left-3 -top-3 hidden rounded-[20px] border border-white/10 bg-[#343C46] px-5 py-4 shadow-2xl sm:block lg:-left-8">
+                <p className="text-2xl font-black text-white">30</p>
+                <p className="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-gray-300">
+                  starter MOQ
+                </p>
               </div>
             </motion.div>
-          </div>
-
-          {/* 2. CORE FACTORY ADVANTAGES (Clean 4-Pillar Grid) */}
-          <div className="mt-20 pt-16 border-t border-gray-200">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1F2937] tracking-tight">
-                Why Partner With Helanza?
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {factoryPillars.map((pillar, idx) => (
-                <motion.div
-                  key={pillar.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.08 * idx }}
-                  className="relative bg-gray-50/70 hover:bg-white rounded-2xl p-6 border border-gray-200 shadow-xs hover:shadow-md hover:border-blue-300 hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="p-3 rounded-xl bg-blue-50 text-[#1E3A8A] group-hover:bg-[#1E3A8A] group-hover:text-white transition-colors duration-300 shadow-xs">
-                        {pillar.icon}
-                      </div>
-                      <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-slate-700 border border-slate-200 shadow-xs">
-                        {pillar.tag}
-                      </span>
-                    </div>
-
-                    <h3 className="font-bold text-base text-[#1F2937] mb-2 group-hover:text-[#1E3A8A] transition-colors">
-                      {pillar.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                      {pillar.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Specialized Categories Strip */}
-            <div className="mt-8 bg-slate-900 rounded-2xl px-6 py-4 text-white flex flex-col md:flex-row items-center justify-between gap-4 border border-slate-800 shadow-sm">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                  Dedicated Production Lines:
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                {trustCategories.map((cat) => (
-                  <span
-                    key={cat}
-                    className="px-3 py-1 rounded-lg bg-white/10 text-xs font-medium text-slate-200 border border-white/10"
-                  >
-                    {cat}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. PROCESS SECTION (Responsive: 1 col on mobile, 5 on desktop) */}
-      <section id="manufacturing-flow" className="py-20 bg-gray-50 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#1F2937]">
-              Our Manufacturing Flow
-            </h2>
-            <p className="text-[#475569] text-lg max-w-2xl mx-auto">
-              Handled with precision at every step within our transparent
-              facility.
+      {/* Positioning statement */}
+      <section className="border-b border-white/10 bg-black">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-[.34fr_1.66fr] md:py-18 lg:px-8">
+          <div className="flex flex-col justify-between border-l border-brand-navy/50 pl-5">
+            <p className="text-xs font-black uppercase tracking-[0.22em] text-brand-navy">
+              Built in Sialkot
+            </p>
+            <p className="mt-5 hidden max-w-[190px] text-sm leading-6 text-gray-400 md:block">
+              Complete development and export support for custom apparel brands.
+            </p>
+          </div>
+          <p className="max-w-4xl text-2xl font-bold leading-snug text-white sm:text-3xl md:text-3xl">
+            From a physical reference or a complete production pack, we build
+            accurate samples, maintain clear approvals, and move qualified orders
+            into repeatable bulk production.
+          </p>
+        </div>
+      </section>
+
+      {/* Metrics strip */}
+      <section className="border-b border-white/10 bg-[#111111]">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+          {[
+            ["30", "pieces per style"],
+            ["7–10", "sample days"],
+            ["3–5", "air shipping days"],
+            ["100%", "made to spec"],
+          ].map(([value, label], index) => (
+            <div
+              key={label}
+              className={`py-7 sm:py-9 ${
+                index % 2 === 0 ? "border-r border-white/10" : ""
+              } ${index < 2 ? "border-b border-white/10 lg:border-b-0" : ""} ${
+                index > 0 ? "lg:border-l lg:border-white/10" : ""
+              } ${index % 2 === 1 ? "pl-5 sm:pl-8" : "pr-5 sm:pr-8"}`}
+            >
+              <p className="text-3xl font-black text-white sm:text-4xl">{value}</p>
+              <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-gray-400">
+                {label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Capabilities */}
+      <section className="bg-black py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-9 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-brand-navy">
+                How we work
+              </p>
+              <h2 className="mt-3 max-w-2xl text-3xl font-black leading-none tracking-tight text-white sm:text-4xl">
+                Built to keep your project moving.
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-6 text-gray-300 sm:text-base">
+              Clear responsibilities, direct conversations, and one connected
+              production team from development to dispatch.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+            {[
+              capabilities[0],
+              capabilities[1],
+              capabilities[2],
+              capabilities[3],
+            ].map((item, index) => (
+              <motion.article
+                key={item.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05 }}
+                className={`min-h-[260px] rounded-[28px] border border-white/10 bg-[#343C46] p-6 sm:p-8 ${
+                  index === 0 || index === 3
+                    ? "lg:col-span-7"
+                    : "lg:col-span-5"
+                }`}
+              >
+                <div className="flex h-full flex-col justify-between">
+                  <div className="flex items-start justify-between">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-black/20">
+                      <svg
+                        className="h-6 w-6 text-white"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d={item.icon} />
+                      </svg>
+                    </span>
+                    <span className="text-xs font-black text-gray-400">{item.number}</span>
+                  </div>
+                  <div className="mt-14">
+                    <h3 className="text-2xl font-black text-white">{item.title}</h3>
+                    <p className="mt-3 max-w-xl text-sm leading-6 text-gray-300">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Manufacturing process */}
+      <section
+        id="manufacturing-flow"
+        className="border-y border-white/10 bg-[#111111] py-16 md:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-9 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-brand-navy">
+                Production flow
+              </p>
+              <h2 className="mt-3 text-3xl font-black leading-none text-white sm:text-4xl">
+                Five steps. One standard.
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-6 text-gray-300">
+              Every stage is connected through practical approvals and documented
+              quality checks.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {manufacturingSteps.map((step, index) => (
-              <motion.div
+              <motion.article
                 key={step.name}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-transparent rounded-xl overflow-hidden flex flex-col group relative h-64 border border-gray-200 shadow-xs"
+                transition={{ delay: index * 0.05 }}
+                className="group overflow-hidden rounded-[24px] border border-white/10 bg-[#343C46]"
               >
-                <Image
-                  src={step.image}
-                  alt={`${step.name} — custom apparel manufacturing step at Helanza Ind., Sialkot`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-
-                {/* Overlay Content */}
-                <div className="absolute inset-0 bg-black/70 p-6 flex flex-col justify-end text-center transition-all duration-300 transform lg:opacity-0 lg:translate-y-4 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 opacity-100 translate-y-0 z-10">
-                  <h3 className="text-lg font-bold text-white mb-2">
-                    {step.name}
-                  </h3>
-                  <p className="text-xs text-gray-100 leading-relaxed">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={step.image}
+                    alt={`${step.name} process`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent" />
+                  <span className="absolute bottom-4 left-4 text-xs font-black text-brand-navy">
+                    0{index + 1}
+                  </span>
+                </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-black text-white">{step.name}</h3>
+                  <p className="mt-2 text-sm leading-5 text-gray-300">
                     {step.description}
                   </p>
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. TESTIMONIALS CAROUSEL SECTION */}
-      <section className="py-24 w-full bg-[#1E3A8A] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white">
-              Client Feedback
-            </h2>
-          </div>
-
-          <div className="w-full px-2 md:px-8 flex justify-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentTestimonial}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.5 }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full"
-              >
-                {[0, 1].map((offset) => {
-                  const itemIndex =
-                    (currentTestimonial + offset) % testimonials.length;
-                  const t = testimonials[itemIndex];
-
-                  return (
-                    <div
-                      key={itemIndex}
-                      className={`bg-white/10 p-8 rounded-2xl border border-white/20 shadow-md backdrop-blur-xs flex-col items-center text-center ${offset === 1 ? "hidden md:flex" : "flex"}`}
-                    >
-                      <div className="relative w-16 h-16 rounded-full overflow-hidden mb-6 border-2 border-white/30 bg-white/10 flex items-center justify-center">
-                        <span className="text-2xl font-bold text-white">
-                          {t.name.charAt(0)}
-                        </span>
-                      </div>
-                      <p className="text-lg text-white italic leading-relaxed flex-grow">
-                        "{t.text}"
-                      </p>
-                      <div className="mt-8 pt-4 border-t border-white/20 w-full">
-                        <p className="font-extrabold text-white text-lg">
-                          {t.name}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Slide Indicators */}
-          <div className="flex justify-center space-x-3 mt-12 w-full z-10">
-            {testimonials.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentTestimonial(idx)}
-                aria-label={`Go to testimonial slide ${idx + 1}`}
-                className={`h-3 w-10 rounded-full transition-colors ${currentTestimonial === idx
-                  ? "bg-white"
-                  : "bg-white/30 hover:bg-white/60"
-                  }`}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. FAQ SECTION */}
-      <section id="faq" className="py-20 bg-gray-50 border-t border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-dark mb-4">
-              International Buyers FAQ
-            </h2>
-            <p className="text-brand-slate text-base sm:text-lg">
-              Frequently asked questions by global sportswear brands, teams, and wholesalers sourcing from Sialkot, Pakistan.
-            </p>
-          </div>
-
-          {/* 2-COLUMN GRID ON DESKTOP (4 items per col), 1-COLUMN ON MOBILE (4 items visible) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            {aboutFaqs.map((faq, index) => (
-              <div
-                key={index}
-                className={`bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden transition-all ${index >= 4 ? "hidden md:block" : "block"
-                  }`}
-              >
+      {/* Proof */}
+      <section className="bg-black py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-9 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-brand-navy">
+                Client perspective
+              </p>
+              <h2 className="mt-3 text-3xl font-black text-white sm:text-4xl">
+                Partnership, from the first sample.
+              </h2>
+            </div>
+            <div className="flex gap-2">
+              {testimonials.map((_, index) => (
                 <button
-                  onClick={() =>
-                    setActiveFaq(activeFaq === index ? null : index)
-                  }
-                  className="w-full flex justify-between items-center p-5 sm:p-6 text-left font-bold text-base sm:text-lg text-brand-dark hover:text-brand-navy transition-colors gap-4"
-                >
-                  <span className="leading-snug">{faq.q}</span>
-                  <span
-                    className={`text-brand-navy font-bold text-2xl transition-transform duration-200 flex-shrink-0 ${activeFaq === index ? "rotate-180" : ""
-                      }`}
-                  >
-                    <svg
-                      width="16"
-                      height="10"
-                      viewBox="0 0 18 11"
-                      fill="none"
-                    >
-                      <path
-                        d="M1 1L9 9L17 1"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                </button>
+                  key={index}
+                  type="button"
+                  aria-label={`Show testimonial ${index + 1}`}
+                  onClick={() => setCurrentTestimonial(index)}
+                  className={`h-2.5 rounded-full transition-all ${
+                    currentTestimonial === index
+                      ? "w-10 bg-brand-navy"
+                      : "w-2.5 bg-white/20 hover:bg-white/40"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
 
-                <AnimatePresence>
-                  {activeFaq === index && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-5 pb-6 pt-0 sm:px-6 text-brand-slate text-sm sm:text-base leading-relaxed border-t border-gray-100 pt-3">
-                        {faq.a}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+          <AnimatePresence mode="wait">
+            <motion.article
+              key={currentTestimonial}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.35 }}
+              className="grid min-h-[300px] overflow-hidden rounded-[32px] border border-white/10 bg-[#343C46] md:grid-cols-[.72fr_1.28fr]"
+            >
+              <div className="flex flex-col justify-between border-b border-white/10 p-7 md:border-b-0 md:border-r md:p-9">
+                <span className="text-6xl font-black leading-none text-brand-navy">“</span>
+                <div>
+                  <p className="text-xl font-black text-white">
+                    {testimonials[currentTestimonial].name}
+                  </p>
+                  <p className="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-gray-400">
+                    {testimonials[currentTestimonial].role}
+                  </p>
+                </div>
               </div>
-            ))}
-          </div>
+              <div className="flex items-center p-7 md:p-10">
+                <blockquote className="text-2xl font-bold leading-[1.35] text-white sm:text-3xl">
+                  {testimonials[currentTestimonial].quote}
+                </blockquote>
+              </div>
+            </motion.article>
+          </AnimatePresence>
         </div>
       </section>
 
-      {/* 6. LEARN MORE — internal link-out to supporting blog content */}
-      <section className="py-16 bg-white border-t border-gray-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#1F2937] mb-6 text-center">
-            Learn More About Custom Manufacturing
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Link
-              href="/blog/how-to-choose-a-custom-apparel-manufacturer-in-pakistan"
-              className="block bg-gray-50 hover:bg-blue-50/50 border border-gray-200 hover:border-blue-200 rounded-xl p-5 transition-colors"
-            >
-              <p className="font-bold text-brand-dark text-sm mb-1">
-                How to Choose a Custom Apparel Manufacturer in Pakistan
+
+      {/* Final CTA */}
+      <section className="bg-black py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-[32px] border border-brand-navy/40 bg-brand-navy px-6 py-12 sm:px-10 md:px-14 md:py-16">
+            <div
+              className="absolute right-[-7rem] top-[-10rem] h-80 w-80 rounded-full border-[42px] border-white/10"
+              aria-hidden="true"
+            />
+            <div className="relative max-w-3xl">
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-white/75">
+                Start a conversation
               </p>
-              <p className="text-xs text-brand-slate">
-                A vetting checklist for evaluating factories vs. agents.
+              <h2 className="mt-4 text-4xl font-black leading-[0.98] text-white sm:text-5xl">
+                Have a garment in mind?
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-7 text-white/80 sm:text-lg">
+                Share your reference garment, artwork, sizing plan, or product idea.
+                We will help you define the next clear step.
               </p>
-            </Link>
-            <Link
-              href="/blog/understanding-moqs-for-private-label-sportswear"
-              className="block bg-gray-50 hover:bg-blue-50/50 border border-gray-200 hover:border-blue-200 rounded-xl p-5 transition-colors"
-            >
-              <p className="font-bold text-brand-dark text-sm mb-1">
-                Understanding MOQs for Private Label Sportswear
-              </p>
-              <p className="text-xs text-brand-slate">
-                Why minimum order quantities exist and how to work within them.
-              </p>
-            </Link>
-            <Link
-              href="/blog/oem-vs-odm-whats-the-difference"
-              className="block bg-gray-50 hover:bg-blue-50/50 border border-gray-200 hover:border-blue-200 rounded-xl p-5 transition-colors"
-            >
-              <p className="font-bold text-brand-dark text-sm mb-1">
-                OEM vs ODM: What&apos;s the Difference?
-              </p>
-              <p className="text-xs text-brand-slate">
-                Which manufacturing model fits your brand.
-              </p>
-            </Link>
+              <Link
+                href="/contact"
+                className="mt-8 inline-flex min-h-14 items-center gap-3 rounded-full bg-white px-7 text-sm font-black text-black transition-colors hover:bg-black hover:text-white"
+              >
+                Discuss your project
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

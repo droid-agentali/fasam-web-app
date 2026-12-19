@@ -29,7 +29,7 @@ export async function generateMetadata({
 
   const url = `https://www.helanza.com/products/${slug}`;
   const title = `${product.name} - ${product["item-code"]}`;
-  const description = `Custom ${product.name} manufacturing from Helanza Ind. - direct OEM/ODM factory in Sialkot, Pakistan. Your fabric, colors, and branding. Style ${product["item-code"]}.`;
+  const description = `Custom ${product.name} manufacturing from Fasam International - direct OEM/ODM factory in Sialkot, Pakistan. Your fabric, colors, and branding. Style ${product["item-code"]}.`;
 
   return {
     title,
@@ -38,10 +38,10 @@ export async function generateMetadata({
       canonical: url,
     },
     openGraph: {
-      title: `${title} | Helanza Ind.`,
+      title: `${title} | Fasam International`,
       description,
       url,
-      siteName: "Helanza Ind.",
+      siteName: "Fasam International",
       images: [
         {
           url: product.image,
@@ -55,7 +55,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | Helanza Ind.`,
+      title: `${title} | Fasam International`,
       description,
       images: [product.image],
     },
@@ -91,14 +91,14 @@ export default async function ProductDetailPage({
     "@type": "Service",
     serviceType: `Custom ${product.name} Manufacturing`,
     name: `${product.name} - ${product["item-code"]}`,
-    description: `Custom ${product.name} manufacturing from Helanza Ind., style ${product["item-code"]}. Made to order with your choice of fabric, colors, and branding.`,
+    description: `Custom ${product.name} manufacturing from Fasam International, style ${product["item-code"]}. Made to order with your choice of fabric, colors, and branding.`,
     category: product.category,
     image: `https://www.helanza.com${product.image}`,
     url,
     areaServed: "Worldwide",
     provider: {
       "@type": "Organization",
-      name: "Helanza Ind.",
+      name: "Fasam International",
       url: "https://www.helanza.com",
     },
   };
@@ -114,7 +114,7 @@ export default async function ProductDetailPage({
   ]);
 
   return (
-    <main className="w-full py-12 sm:py-16 min-h-screen">
+    <main className="w-full py-12 sm:py-16 min-h-screen bg-black text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
@@ -125,7 +125,7 @@ export default async function ProductDetailPage({
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav className="text-sm text-brand-slate mb-8 flex flex-wrap items-center gap-1.5">
+        <nav className="text-sm text-gray-300 mb-8 flex flex-wrap items-center gap-1.5">
           <Link href="/" className="hover:text-brand-navy transition-colors">
             Home
           </Link>
@@ -137,13 +137,13 @@ export default async function ProductDetailPage({
             Products
           </Link>
           <span>/</span>
-          <span className="text-brand-dark font-semibold">
+          <span className="text-white font-semibold">
             {product.category}
           </span>
         </nav>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="relative aspect-[4/5] w-full bg-[#f8fafc] rounded-2xl overflow-hidden border border-gray-100" data-protected-image="true">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-6 lg:gap-10">
+          <div className="relative aspect-[4/5] w-full bg-[#343C46] rounded-[32px] overflow-hidden border border-white/10" data-protected-image="true">
             <Image
               src={product.image}
               alt={`Custom ${product.name} - Style ${product["item-code"]}`}
@@ -157,27 +157,26 @@ export default async function ProductDetailPage({
             <div className="absolute inset-0 z-10 bg-transparent select-none pointer-events-auto" />
           </div>
 
-          <div className="flex flex-col">
+          <div className="flex flex-col rounded-[32px] border border-white/10 bg-[#343C46] p-6 sm:p-8 lg:p-10">
             <span className="text-xs font-black tracking-[0.2em] text-brand-navy uppercase mb-3">
               {product.category}
             </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-dark mb-3">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-3">
               {product.name}
             </h1>
-            <span className="inline-block w-fit text-sm font-mono text-brand-navy bg-blue-50 px-3 py-1.5 rounded-md border border-blue-100 mb-6">
+            <span className="inline-block w-fit text-sm font-mono text-brand-navy bg-red-50 px-3 py-1.5 rounded-md border border-red-100 mb-6">
               Style: {product["item-code"]}
             </span>
 
-            <p className="text-brand-slate leading-relaxed mb-6">
+            <p className="text-white leading-relaxed mb-6">
               This item is manufactured to order at our direct OEM/ODM factory
               in Sialkot, Pakistan - your choice of fabric, colors, sizing, and
               branding (woven labels, heat-press logos, custom packaging).
-              MOQs for new private label collections typically start at
-              15-30 pieces per design.
+              MOQs for new private label collections are 30 pieces per design.
             </p>
 
             {categoryDescription && (
-              <p className="text-brand-slate text-lg leading-relaxed mb-8">
+              <p className="text-gray-300 text-lg leading-relaxed mb-8">
                 {categoryDescription}
               </p>
             )}
@@ -185,23 +184,17 @@ export default async function ProductDetailPage({
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
               <Link
                 href={`/contact?item=${product["item-code"]}`}
-                className="inline-block text-center bg-brand-navy hover:bg-brand-dark text-white font-extrabold px-8 py-4 rounded-xl shadow-lg transition-all"
+                className="inline-block text-center rounded-full bg-white border-2 border-white text-black font-black px-7 py-4 hover:bg-brand-navy hover:border-brand-navy hover:text-white transition-colors"
               >
-                Request a Quote for This Item
-              </Link>
-              <Link
-                href="/products"
-                className="inline-block text-center bg-white border-2 border-brand-navy text-brand-navy font-bold px-8 py-4 rounded-xl hover:bg-brand-navy hover:text-white transition-all"
-              >
-                Back to Catalog
+                Request Quick Quote
               </Link>
             </div>
           </div>
         </div>
 
         {relatedProducts.length > 0 && (
-          <section className="mt-20 pt-12 border-t border-gray-200">
-            <h2 className="text-2xl font-bold text-brand-dark mb-8">
+          <section className="mt-20 pt-12 border-t border-white/10">
+            <h2 className="text-2xl font-bold text-brand-navy mb-8">
               More {product.category}
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
@@ -209,9 +202,9 @@ export default async function ProductDetailPage({
                 <Link
                   key={related.id}
                   href={`/products/${slugifyProduct(related)}`}
-                  className="group bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all"
+                  className="group bg-white border-2 border-brand-navy rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all"
                 >
-                  <div className="relative aspect-[4/5] w-full bg-[#f8fafc]" data-protected-image="true">
+                  <div className="relative aspect-[4/5] w-full bg-[#343C46]" data-protected-image="true">
                     <Image
                       src={related.image}
                       alt={`Custom ${related.name} - Style ${related["item-code"]}`}
@@ -223,10 +216,10 @@ export default async function ProductDetailPage({
                     <div className="absolute inset-0 z-10 bg-transparent select-none pointer-events-auto" />
                   </div>
                   <div className="p-3">
-                    <p className="text-sm font-bold text-brand-dark line-clamp-1 group-hover:text-brand-navy transition-colors">
+                    <p className="text-sm font-bold text-white line-clamp-1 group-hover:text-brand-navy transition-colors">
                       {related.name}
                     </p>
-                    <p className="text-xs text-brand-slate font-mono">
+                    <p className="text-xs text-white font-mono">
                       {related["item-code"]}
                     </p>
                   </div>

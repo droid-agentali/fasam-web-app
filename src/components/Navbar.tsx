@@ -20,19 +20,19 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-gray-200/80 shadow-xs transition-all duration-300">
+    <nav className="sticky top-0 z-50 w-full bg-[#111111]/96 backdrop-blur-xl border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center h-18 md:h-20">
           {/* --- LOGO SECTION --- */}
           <Link
             href="/"
             className="flex-shrink-0 flex items-center gap-3 group"
           >
             {/* The Logo Image */}
-            <div className="relative w-10 h-10 md:w-12 md:h-12 overflow-hidden rounded-xl border border-gray-100 shadow-2xs flex-shrink-0 bg-white p-1">
+            <div className="relative w-10 h-10 overflow-hidden rounded-full border border-white/15 flex-shrink-0 bg-white p-1.5">
               <Image
                 src="/images/social-preview.png"
-                alt="Helanza Ind. Logo"
+                alt="Fasam International Logo"
                 fill
                 sizes="(max-width: 768px) 40px, 48px"
                 className="object-contain group-hover:scale-105 transition-transform duration-300"
@@ -40,8 +40,8 @@ export default function Navbar() {
               />
             </div>
             {/* The Brand Text */}
-            <span className="font-extrabold text-xl md:text-2xl text-brand-dark tracking-tight group-hover:text-brand-navy transition-colors">
-              Helanza Ind.
+            <span className="font-extrabold text-base md:text-lg text-white tracking-tight group-hover:text-brand-navy transition-colors">
+              Fasam International
             </span>
           </Link>
 
@@ -59,8 +59,8 @@ export default function Navbar() {
                   href={item.href}
                   className={`font-semibold text-sm px-4 py-2 rounded-xl transition-all duration-200 ${
                     isActive
-                      ? "bg-brand-navy text-white shadow-xs font-bold"
-                      : "text-brand-dark hover:text-brand-navy hover:bg-gray-100/70"
+                      ? "rounded-full bg-brand-navy text-white font-bold"
+                      : "rounded-full text-gray-300 hover:text-white hover:bg-white/10"
                   }`}
                 >
                   {item.name}
@@ -71,7 +71,7 @@ export default function Navbar() {
             {/* Request Quote Desktop CTA Button */}
             <Link
               href="/contact"
-              className="ml-2 bg-brand-navy hover:bg-brand-dark text-white font-extrabold text-xs lg:text-sm px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-1.5 active:scale-95"
+              className="ml-2 rounded-full bg-white px-5 py-3 text-brand-navy font-black text-xs lg:text-sm hover:bg-brand-navy hover:text-white transition-colors flex items-center gap-1.5"
             >
               <span>Request Quote</span>
               <svg
@@ -95,7 +95,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={toggleMenu}
-              className="text-brand-dark hover:text-brand-navy focus:outline-none p-2 rounded-xl hover:bg-gray-100/60 transition-colors"
+              className="text-white hover:text-brand-navy focus:outline-none p-2 rounded-xl hover:bg-white/10 transition-colors"
               aria-label="Toggle Navigation Menu"
             >
               <svg
@@ -133,7 +133,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden absolute top-full inset-x-0 w-full bg-white/95 backdrop-blur-xl border-b border-gray-200/90 shadow-2xl z-50 overflow-hidden"
+            className="md:hidden absolute top-full inset-x-0 w-full bg-[#111111] border-b border-white/10 z-50"
           >
             <div className="px-4 pt-3 pb-6 space-y-2">
               {navItems.map((item) => {
@@ -149,8 +149,8 @@ export default function Navbar() {
                     onClick={() => setIsOpen(false)}
                     className={`block font-semibold text-base px-4 py-3 rounded-xl transition-all ${
                       isActive
-                        ? "bg-brand-navy text-white shadow-xs font-bold"
-                        : "text-brand-dark hover:bg-gray-100/70"
+                        ? "bg-brand-navy text-white font-bold"
+                        : "text-white hover:bg-white/10"
                     }`}
                   >
                     {item.name}

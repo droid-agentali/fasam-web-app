@@ -10,22 +10,22 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get a custom manufacturing quote from Helanza Ind. Reach our Sialkot, Pakistan factory directly by email, WhatsApp, or our contact form.",
+    "Get a custom manufacturing quote from Fasam International. Reach our Sialkot, Pakistan factory directly by email, WhatsApp, or our contact form.",
   alternates: {
     canonical: "https://www.helanza.com/contact",
   },
   openGraph: {
-    title: "Contact Helanza Ind. | Request a Custom Manufacturing Quote",
+    title: "Contact Fasam International | Request a Custom Manufacturing Quote",
     description:
       "Reach our Sialkot, Pakistan factory directly by email, WhatsApp, or our contact form.",
     url: "https://www.helanza.com/contact",
-    siteName: "Helanza Ind.",
+    siteName: "Fasam International",
     images: [
       {
         url: "/icon.png",
         width: 512,
         height: 512,
-        alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
+        alt: "Fasam International - Custom Apparel Manufacturer Sialkot Pakistan",
       },
     ],
     locale: "en_US",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Contact Helanza Ind. | Request a Custom Manufacturing Quote",
+    title: "Contact Fasam International | Request a Custom Manufacturing Quote",
     description:
       "Reach our Sialkot, Pakistan factory directly by email, WhatsApp, or our contact form.",
     images: ["/icon.png"],

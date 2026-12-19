@@ -264,10 +264,10 @@ export default function ProductsClientWrapper({
   }, [lastScrollY]);
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-black text-white">
       {/* --- FIXED SEARCH & HEADER SECTION --- */}
       <div
-        className={`sticky top-[80px] z-30 bg-white border-b border-gray-100 mb-6 pb-4 pt-2 shadow-xs w-full transition-all duration-300 ease-in-out ${
+        className={`sticky top-[80px] z-30 mb-6 rounded-b-[28px] border-b border-white/10 bg-[#111111]/95 px-0 pb-5 pt-4 backdrop-blur-xl w-full transition-all duration-300 ease-in-out ${
           isHeaderVisible
             ? "md:translate-y-0 md:opacity-100"
             : "md:-translate-y-full md:opacity-0 md:pointer-events-none"
@@ -275,13 +275,13 @@ export default function ProductsClientWrapper({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-dark">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white">
               Products Catalog
             </h1>
-            <p className="text-brand-slate text-xs sm:text-sm mt-1">
+            <p className="text-white text-xs sm:text-sm mt-1">
               {filteredProducts.length} items found
             </p>
-            <p className="text-brand-slate/60 text-xs mt-1">
+            <p className="text-gray-300 text-xs mt-1">
               Last updated:{" "}
               {new Date(lastUpdated).toLocaleDateString("en-US", {
                 year: "numeric",
@@ -300,7 +300,7 @@ export default function ProductsClientWrapper({
                 placeholder="Search by name, category, or code..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-9 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-navy outline-none shadow-xs transition-all text-sm text-brand-dark placeholder-gray-400 bg-gray-50/50"
+                className="w-full pl-10 pr-9 py-3 rounded-xl border border-white/10 focus:ring-2 focus:ring-brand-navy outline-none shadow-xs transition-all text-sm text-white placeholder-gray-400 bg-[#111111]"
               />
               <svg
                 className="absolute left-3.5 top-3.5 w-4 h-4 text-gray-400"
@@ -358,8 +358,8 @@ export default function ProductsClientWrapper({
       {/* --- ACTIVE FILTER CHIPS / BADGES --- */}
       {activeFiltersCount > 0 && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
-          <div className="flex flex-wrap items-center gap-2 bg-gray-50/80 p-3 rounded-xl border border-gray-100">
-            <span className="text-xs font-bold text-brand-slate uppercase tracking-wider">
+          <div className="flex flex-wrap items-center gap-2 bg-[#111111] p-3 rounded-xl border border-white/10">
+            <span className="text-xs font-bold text-gray-300 uppercase tracking-wider">
               Active Filters:
             </span>
 
@@ -379,7 +379,7 @@ export default function ProductsClientWrapper({
             )}
 
             {activeSubCategory !== "All" && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white shadow-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white shadow-xs">
                 Sub: {activeSubCategory}
                 <button
                   onClick={() => setActiveSubCategory("All")}
@@ -431,15 +431,15 @@ export default function ProductsClientWrapper({
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 250 }}
-              className="fixed inset-x-0 bottom-0 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 max-h-[85vh] sm:max-w-lg sm:mx-auto bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col z-50 overflow-hidden"
+              className="fixed inset-x-0 bottom-0 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 max-h-[85vh] sm:max-w-lg sm:mx-auto bg-black text-white rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col z-50 overflow-hidden"
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/80">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#111111]">
                 <div>
-                  <h2 className="text-lg font-bold text-brand-dark">
+                  <h2 className="text-lg font-bold text-brand-navy">
                     Category &amp; Filters
                   </h2>
-                  <p className="text-xs text-brand-slate">
+                  <p className="text-xs text-gray-300">
                     Select categories and sub-menu options
                   </p>
                 </div>
@@ -463,8 +463,8 @@ export default function ProductsClientWrapper({
                       <div
                         key={mainCat}
                         className={`rounded-2xl border transition-all overflow-hidden ${isSelected
-                          ? "border-brand-navy bg-blue-50/20 shadow-xs"
-                          : "border-gray-200 bg-white"
+                          ? "border-brand-navy bg-red-50/20 shadow-xs"
+                          : "border-white/10 bg-[#111111]"
                           }`}
                       >
                         {/* Main Category Header Button */}
@@ -472,7 +472,7 @@ export default function ProductsClientWrapper({
                           onClick={() => handleMainCategoryClick(mainCat)}
                           className={`w-full flex items-center justify-between px-4 py-3.5 text-left font-bold text-sm transition-colors ${isSelected
                             ? "bg-brand-navy text-white"
-                            : "text-brand-dark hover:bg-gray-50"
+                            : "text-white hover:bg-white/10"
                             }`}
                         >
                           <span className="flex items-center gap-2">
@@ -507,7 +507,7 @@ export default function ProductsClientWrapper({
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            className="p-3 bg-blue-50/40 border-t border-blue-100"
+                            className="p-3 bg-red-50/40 border-t border-red-100"
                           >
                             <p className="text-[11px] font-bold tracking-wider uppercase text-brand-navy mb-2 px-1">
                               Sub-Categories Sub-Menu:
@@ -517,7 +517,7 @@ export default function ProductsClientWrapper({
                                 onClick={() => setActiveSubCategory("All")}
                                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${activeSubCategory === "All"
                                   ? "bg-brand-dark text-white shadow-xs"
-                                  : "bg-white text-brand-dark border border-gray-200 hover:bg-gray-100"
+                                  : "bg-black text-white border border-white/10 hover:bg-white/10"
                                   }`}
                               >
                                 All {mainCat}
@@ -528,7 +528,7 @@ export default function ProductsClientWrapper({
                                   onClick={() => setActiveSubCategory(subCat)}
                                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${activeSubCategory === subCat
                                     ? "bg-brand-dark text-white shadow-xs"
-                                    : "bg-white text-brand-dark border border-gray-200 hover:bg-gray-100"
+                                    : "bg-black text-white border border-white/10 hover:bg-white/10"
                                     }`}
                                 >
                                   {subCat}
@@ -544,10 +544,10 @@ export default function ProductsClientWrapper({
               </div>
 
               {/* Modal Footer */}
-              <div className="p-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between gap-3">
+              <div className="p-4 bg-[#111111] border-t border-white/10 flex items-center justify-between gap-3">
                 <button
                   onClick={handleResetFilters}
-                  className="px-4 py-2.5 text-xs font-bold text-brand-slate hover:text-brand-dark transition-colors"
+                  className="px-4 py-2.5 text-xs font-bold text-gray-300 hover:text-white transition-colors"
                 >
                   Reset All
                 </button>
@@ -568,11 +568,11 @@ export default function ProductsClientWrapper({
           {/* --- DESKTOP SIDEBAR --- */}
           <div className="hidden lg:block w-64 flex-shrink-0">
             <div
-              className={`sticky transition-all duration-300 ease-in-out bg-gray-50 p-5 rounded-2xl border border-gray-200 shadow-xs max-h-[calc(100vh-110px)] overflow-y-auto ${
+              className={`sticky transition-all duration-300 ease-in-out bg-[#343C46] p-5 rounded-[24px] border border-white/10 max-h-[calc(100vh-110px)] overflow-y-auto ${
                 isHeaderVisible ? "top-[190px]" : "top-[96px]"
               }`}
             >
-              <h2 className="text-sm font-bold tracking-widest text-brand-dark uppercase mb-4 border-b border-gray-200 pb-2">
+              <h2 className="text-sm font-bold tracking-widest text-brand-navy uppercase mb-4 border-b border-white/10 pb-2">
                 Categories
               </h2>
               <ul className="flex flex-col gap-1.5">
@@ -582,7 +582,7 @@ export default function ProductsClientWrapper({
                       onClick={() => handleMainCategoryClick(mainCat)}
                       className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${activeMainCategory === mainCat
                         ? "bg-brand-navy text-white shadow-md scale-[1.02]"
-                        : "text-brand-slate hover:bg-gray-200/70"
+                        : "text-gray-300 hover:bg-white/10"
                         }`}
                     >
                       {mainCat}
@@ -597,7 +597,7 @@ export default function ProductsClientWrapper({
           <div className="flex-1">
             {/* Category Description */}
             {CATEGORY_DESCRIPTIONS[activeMainCategory] && (
-              <p className="text-brand-slate text-sm sm:text-base leading-relaxed mb-6 max-w-3xl">
+              <p className="text-white text-sm sm:text-base leading-relaxed mb-6 max-w-3xl">
                 {CATEGORY_DESCRIPTIONS[activeMainCategory]}
               </p>
             )}
@@ -605,8 +605,8 @@ export default function ProductsClientWrapper({
             {/* Desktop Sub-Category Filter Bar */}
             {activeMainCategory !== "All Products" &&
               currentSubCategories.length > 0 && (
-                <div className="hidden lg:block mb-8 bg-white p-3 rounded-xl border border-gray-100 shadow-xs">
-                  <p className="text-xs font-bold uppercase tracking-wider text-brand-slate mb-2">
+                <div className="hidden lg:block mb-8 bg-[#111111] p-3 rounded-xl border border-white/10 shadow-xs">
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
                     Sub-Categories:
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -614,7 +614,7 @@ export default function ProductsClientWrapper({
                       onClick={() => setActiveSubCategory("All")}
                       className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${activeSubCategory === "All"
                         ? "bg-brand-dark text-white"
-                        : "bg-gray-100 text-brand-slate hover:bg-gray-200"
+                        : "bg-[#111111] text-gray-300 hover:bg-white/10"
                         }`}
                     >
                       All {activeMainCategory}
@@ -625,7 +625,7 @@ export default function ProductsClientWrapper({
                         onClick={() => setActiveSubCategory(subCat)}
                         className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${activeSubCategory === subCat
                           ? "bg-brand-dark text-white"
-                          : "bg-gray-100 text-brand-slate hover:bg-gray-200"
+                          : "bg-[#111111] text-gray-300 hover:bg-white/10"
                           }`}
                       >
                         {subCat}
@@ -648,10 +648,10 @@ export default function ProductsClientWrapper({
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.3, delay: index * 0.05 }}
                     key={product.id}
-                    className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col group border-b-4 border-b-transparent hover:border-b-brand-navy"
+                    className="bg-[#343C46] border border-white/10 rounded-[24px] overflow-hidden shadow-sm hover:-translate-y-1 hover:border-brand-navy transition-all duration-300 flex flex-col group"
                   >
                     <Link href={`/products/${slugifyProduct(product)}`}>
-                      <div className="relative aspect-[4/5] w-full bg-[#f8fafc] overflow-hidden flex-shrink-0" data-protected-image="true">
+                      <div className="relative aspect-[4/5] w-full bg-[#343C46] overflow-hidden flex-shrink-0" data-protected-image="true">
                         <Image
                           src={product.image}
                           alt={`Custom ${product.name} - Style ${product["item-code"]}`}
@@ -667,22 +667,22 @@ export default function ProductsClientWrapper({
                     </Link>
                     <div className="p-5 flex flex-col flex-grow">
                       <Link href={`/products/${slugifyProduct(product)}`}>
-                        <h3 className="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-navy transition-colors line-clamp-1">
+                        <h3 className="text-lg font-bold text-white mb-1 group-hover:text-brand-navy transition-colors line-clamp-1">
                           {product.name} — {product["item-code"]}
                         </h3>
                       </Link>
-                      <p className="text-[10px] font-black tracking-[0.2em] text-brand-slate uppercase mb-3">
+                      <p className="text-[10px] font-black tracking-[0.2em] text-white uppercase mb-3">
                         {product.category}
                       </p>
                       <div className="mt-auto">
-                        <span className="text-[11px] font-mono text-brand-navy bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100">
+                        <span className="text-[11px] font-mono text-brand-navy bg-red-50 px-2.5 py-1 rounded-md border border-red-100">
                           Code: {product["item-code"]}
                         </span>
                         <Link
                           href={`/products/${slugifyProduct(product)}`}
                           className="mt-5 block w-full"
                         >
-                          <button className="w-full bg-white border-2 border-brand-navy text-brand-navy font-bold py-3 rounded-xl hover:bg-brand-navy hover:text-white transition-all duration-300 text-sm active:scale-95 shadow-sm">
+                          <button className="w-full bg-white border-2 border-white text-black font-black py-3 rounded-full hover:bg-brand-navy hover:border-brand-navy hover:text-white transition-colors text-sm">
                             View Details
                           </button>
                         </Link>
@@ -779,7 +779,7 @@ export default function ProductsClientWrapper({
                         scroll={false}
                         className={`w-9 h-9 text-xs sm:w-12 sm:h-12 sm:text-base rounded-xl font-bold transition-all flex-shrink-0 flex items-center justify-center ${currentPage === pageNum
                           ? "bg-brand-navy text-white shadow-lg"
-                          : "bg-white border border-gray-200 text-brand-slate hover:border-brand-navy"
+                          : "bg-[#111111] border border-white/10 text-gray-300 hover:border-brand-navy"
                           }`}
                       >
                         {pageNum}
@@ -829,9 +829,9 @@ export default function ProductsClientWrapper({
             )}
 
             {filteredProducts.length === 0 && (
-              <div className="text-center py-32 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200 mt-6">
+              <div className="text-center py-32 bg-[#111111] rounded-3xl border-2 border-dashed border-white/10 mt-6">
                 <div className="text-5xl mb-4">🔍</div>
-                <p className="text-brand-slate text-lg font-medium mb-4">
+                <p className="text-gray-300 text-lg font-medium mb-4">
                   No products found matching your criteria.
                 </p>
                 <button

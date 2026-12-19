@@ -1,15 +1,140 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-navy: #1e3a8a;
-  --color-brand-slate: #475569;
-  --color-brand-amber: #f59e0b;
-  --color-brand-dark: #1f2937;
+  --color-brand-navy: #bd1314;
+  --color-brand-slate: #a55e5e;
+  --color-brand-light: #f4eaea;
+  --color-brand-amber: #bd1314;
+  --color-brand-dark: #111111;
 }
 
 body {
-  background-color: #ffffff;
-  color: var(--color-brand-dark);
+  background-color: #111111;
+  color: #ffffff;
+  min-width: 320px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #bd1314;
+  color: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 180ms;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(189, 19, 20, 0.75);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+main {
+  background: #111111;
+  color: #ffffff;
+}
+
+main.bg-white,
+.bg-white:where(main *) {
+  background: #111111 !important;
+}
+
+main h1,
+main h2,
+main h3 {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+main p {
+  text-wrap: pretty;
+}
+
+.text-brand-dark,
+.text-\[\#111111\],
+.text-slate-900,
+.text-slate-800 {
+  color: #ffffff !important;
+}
+
+.text-brand-slate,
+.text-\[\#A55E5E\],
+.text-slate-500,
+.text-slate-600,
+.text-slate-700 {
+  color: #d1d5db !important;
+}
+
+.border-gray-100,
+.border-gray-200,
+.border-slate-100,
+.border-slate-200,
+.divide-gray-100,
+.divide-slate-100 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.bg-gray-50,
+.bg-gray-50\/80,
+.bg-gray-50\/70,
+.bg-slate-50,
+.bg-slate-50\/80,
+.bg-slate-50\/70 {
+  background-color: #343c46 !important;
+}
+
+main .bg-white,
+main .bg-white\/95,
+main .bg-slate-50,
+main .bg-slate-100 {
+  background-color: #343c46 !important;
+  color: #ffffff;
+}
+
+main input,
+main textarea,
+main select {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: #111111;
+  color: #ffffff;
+}
+
+main input::placeholder,
+main textarea::placeholder {
+  color: #9ca3af;
+}
+
+main input:focus,
+main textarea:focus,
+main select:focus {
+  border-color: #bd1314;
+  box-shadow: 0 0 0 3px rgba(189, 19, 20, 0.18);
 }
 
 /* ── Image Protection Rules ────────────────────────────────────────────── */

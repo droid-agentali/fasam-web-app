@@ -13,22 +13,22 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Product Catalog",
   description:
-    "Browse Helanza Ind.'s custom apparel catalog: tracksuits, jackets, team uniforms, activewear, and more. OEM/ODM manufacturing from our Sialkot, Pakistan factory.",
+    "Browse Fasam International's custom apparel catalog: tracksuits, jackets, team uniforms, activewear, and more. OEM/ODM manufacturing from our Sialkot, Pakistan factory.",
   alternates: {
     canonical: "https://www.helanza.com/products",
   },
   openGraph: {
-    title: "Product Catalog | Helanza Ind. Custom Apparel Manufacturing",
+    title: "Product Catalog | Fasam International Custom Apparel Manufacturing",
     description:
       "Browse our custom apparel catalog: tracksuits, jackets, team uniforms, activewear, and more.",
     url: "https://www.helanza.com/products",
-    siteName: "Helanza Ind.",
+    siteName: "Fasam International",
     images: [
       {
         url: "/icon.png",
         width: 512,
         height: 512,
-        alt: "Helanza Ind. - Custom Apparel Manufacturer Sialkot Pakistan",
+        alt: "Fasam International - Custom Apparel Manufacturer Sialkot Pakistan",
       },
     ],
     locale: "en_US",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Product Catalog | Helanza Ind. Custom Apparel Manufacturing",
+    title: "Product Catalog | Fasam International Custom Apparel Manufacturing",
     description:
       "Browse our custom apparel catalog: tracksuits, jackets, team uniforms, activewear, and more.",
     images: ["/icon.png"],
@@ -74,14 +74,14 @@ const lastUpdated = "2026-07-28";
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Product Catalog | Helanza Ind.",
+  name: "Product Catalog | Fasam International",
   url: "https://www.helanza.com/products",
   dateModified: lastUpdated,
 };
 
 export default function ProductsPage() {
   return (
-    <main className="w-full py-6 sm:py-10 min-h-screen">
+    <main className="w-full py-6 sm:py-10 min-h-screen bg-black text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}

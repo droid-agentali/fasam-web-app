@@ -131,7 +131,7 @@ export default function ImageProtection() {
           transition={{ duration: 0.2 }}
           className="fixed bottom-24 right-6 z-[99999] max-w-sm bg-slate-900/95 text-white px-4 py-3 rounded-xl shadow-2xl backdrop-blur-md border border-slate-700/60 flex items-center gap-3 text-sm pointer-events-none select-none"
         >
-          <div className="w-7 h-7 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 font-bold text-xs">
+          <div className="w-7 h-7 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center shrink-0 font-bold text-xs">
             ©
           </div>
           <div>

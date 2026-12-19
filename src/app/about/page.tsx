@@ -7,22 +7,22 @@ import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema";
 export const metadata: Metadata = {
   title: "About Us | Direct Apparel Manufacturing Factory",
   description:
-    "Helanza Ind. is a direct OEM/ODM apparel factory in Sialkot, Pakistan, manufacturing custom sportswear, team uniforms, and private label clothing.",
+    "Fasam International is a direct OEM/ODM apparel factory in Sialkot, Pakistan, manufacturing custom sportswear, team uniforms, and private label clothing.",
   alternates: {
     canonical: "https://www.helanza.com/about",
   },
   openGraph: {
-    title: "About Helanza Ind. | OEM/ODM Apparel Factory in Sialkot, Pakistan",
+    title: "About Fasam International | OEM/ODM Apparel Factory in Sialkot, Pakistan",
     description:
       "Direct apparel manufacturing for brands worldwide. Explore our cut-and-sew production, quality control, and global logistics.",
     url: "https://www.helanza.com/about",
-    siteName: "Helanza Ind.",
+    siteName: "Fasam International",
     images: [
       {
         url: "/icon.png",
         width: 512,
         height: 512,
-        alt: "Helanza Ind. - Direct Apparel Manufacturer Sialkot Pakistan",
+        alt: "Fasam International - Direct Apparel Manufacturer Sialkot Pakistan",
       },
     ],
     locale: "en_US",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "About Helanza Ind. | OEM/ODM Apparel Factory in Sialkot, Pakistan",
+    title: "About Fasam International | OEM/ODM Apparel Factory in Sialkot, Pakistan",
     description:
       "Direct apparel manufacturing for brands worldwide. Explore our cut-and-sew production, quality control, and global logistics.",
     images: ["/icon.png"],
@@ -53,9 +53,9 @@ const faqSchema = {
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "Helanza Ind. Manufacturing Process",
+  name: "Fasam International Manufacturing Process",
   description:
-    "How Helanza Ind. manufactures custom apparel and sportswear, from pattern cutting to global shipping.",
+    "How Fasam International manufactures custom apparel and sportswear, from pattern cutting to global shipping.",
   step: manufacturingSteps.map((step, index) => ({
     "@type": "HowToStep",
     position: index + 1,
@@ -76,12 +76,12 @@ const lastUpdated = "2026-07-28";
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  name: "About Helanza Ind.",
+  name: "About Fasam International",
   url: "https://www.helanza.com/about",
   dateModified: lastUpdated,
   mainEntity: {
     "@type": ["Organization", "LocalBusiness"],
-    name: "Helanza Ind.",
+    name: "Fasam International",
     url: "https://www.helanza.com",
   },
 };

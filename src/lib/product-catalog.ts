@@ -78,24 +78,24 @@ export function matchesSubCategory(
     const codeUpper = itemCode.toUpperCase();
     if (
       mainCat === "Fitness Wear (Men)" &&
-      (codeUpper.startsWith("HL-WS") ||
-        codeUpper.startsWith("HL-WT") ||
-        codeUpper.startsWith("HL-CT") ||
-        codeUpper.startsWith("HL-GB") ||
-        codeUpper.startsWith("HL-CL") ||
-        codeUpper.startsWith("HL-LL") ||
-        codeUpper.startsWith("HL-YW"))
+      (codeUpper.startsWith("FI-WS") ||
+        codeUpper.startsWith("FI-WT") ||
+        codeUpper.startsWith("FI-CT") ||
+        codeUpper.startsWith("FI-GB") ||
+        codeUpper.startsWith("FI-CL") ||
+        codeUpper.startsWith("FI-LL") ||
+        codeUpper.startsWith("FI-YW"))
     ) {
       return false;
     }
     if (
       mainCat === "Women Wear" &&
-      (codeUpper.startsWith("HL-GS") ||
-        codeUpper.startsWith("HL-MT") ||
-        codeUpper.startsWith("HL-RT") ||
-        codeUpper.startsWith("HL-SM") ||
-        codeUpper.startsWith("HL-SR") ||
-        codeUpper.startsWith("HL-TR"))
+      (codeUpper.startsWith("FI-GS") ||
+        codeUpper.startsWith("FI-MT") ||
+        codeUpper.startsWith("FI-RT") ||
+        codeUpper.startsWith("FI-SM") ||
+        codeUpper.startsWith("FI-SR") ||
+        codeUpper.startsWith("FI-TR"))
     ) {
       return false;
     }
@@ -167,3 +167,5 @@ export function findProductBySlug<T extends Product>(
 ): T | undefined {
   return products.find((product) => slugifyProduct(product) === slug);
 }
+
+

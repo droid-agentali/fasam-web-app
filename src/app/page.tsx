@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import ContactSection from "@/components/ContactSection";
+import { aboutFaqs } from "@/data/about-faqs";
 import productsData from "@/data/products.json";
 import { slugifyProduct, type Product } from "@/lib/product-catalog";
 import Image from "next/image";
@@ -14,6 +15,7 @@ let sessionFeaturedProducts: Product[] | null = null;
 export default function Home() {
   // --- HERO SLIDER STATE ---
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [activeHomeFaq, setActiveHomeFaq] = useState<number | null>(0);
 
   const slides = [
     {
@@ -86,7 +88,7 @@ export default function Home() {
     const baseClass =
       variant === "primary"
         ? "bg-brand-navy hover:bg-brand-dark text-white font-extrabold text-sm sm:text-base px-6 py-3 rounded-xl shadow-lg transition-all duration-300 inline-flex items-center gap-2.5 group active:scale-95 cursor-pointer select-none"
-        : "bg-white border-2 border-brand-dark hover:bg-brand-dark hover:text-white text-brand-dark font-bold text-sm sm:text-base px-6 py-3 rounded-xl shadow-md transition-all duration-300 inline-flex items-center active:scale-95 cursor-pointer select-none";
+        : "bg-black border-2 border-white/40 hover:bg-brand-navy hover:border-brand-navy hover:text-white text-white font-bold text-sm sm:text-base px-6 py-3 rounded-xl shadow-md transition-all duration-300 inline-flex items-center active:scale-95 cursor-pointer select-none";
 
     const content = (
       <>
@@ -144,21 +146,25 @@ export default function Home() {
       icon: "🏭",
       title: "Direct OEM/ODM Factory",
       desc: "Genuine Sialkot apparel factory with complete cut & sew, sublimation, and tech-pack execution — no middlemen markup.",
+      image: "/images/factory-hero.jpg",
     },
     {
       icon: "📦",
       title: "Low MOQ & Fast Samples",
       desc: "Low minimum order quantities starting from small batches to scale with emerging brands, teams, and private labels.",
+      image: "/images/cutting.png",
     },
     {
       icon: "✅",
       title: "Export-Grade Quality",
       desc: "Strict multi-stage quality control checking fabric GSM, stitching strength, color accuracy, and fit before dispatch.",
+      image: "/images/quality.png",
     },
     {
       icon: "🌎",
       title: "Worldwide Fast Shipping",
       desc: "Fast production turnaround with reliable door-to-door global shipping, customs support, and export documentation.",
+      image: "/images/shipping.png",
     },
   ];
 
@@ -166,15 +172,14 @@ export default function Home() {
     { name: "Jackets", image: "/images/jackets.png", href: "/products?category=Jackets" },
     { name: "Tracksuits", image: "/images/tracksuits.png", href: "/products?category=Tracksuits" },
     { name: "Uniforms", image: "/images/uniforms.png", href: "/products?category=Uniforms" },
-    { name: "Shortsets", image: "/images/shortsets.png", href: "/products?category=Shortsets" },
     { name: "Fitness", image: "/images/fitness.png", href: "/products?category=Fitness" },
     { name: "Women wear", image: "/images/women-wear.png", href: "/products?category=Women+wear" },
   ];
 
   return (
-    <div className="w-full bg-white text-brand-dark">
+    <div className="w-full bg-black text-white">
       {/* 1. HERO SLIDER */}
-      <section className="relative w-full min-h-[85vh] lg:h-[90vh] overflow-hidden bg-white">
+      <section className="relative w-full min-h-[78vh] lg:min-h-[720px] lg:h-[82vh] overflow-hidden bg-black">
         {/* SLIDE BACKGROUND & CONTENT */}
         <AnimatePresence mode="wait">
           <motion.div
@@ -220,19 +225,21 @@ export default function Home() {
                 />
               </motion.div>
 
-              {/* WHITE TRANSPARENCY OVERLAY FOR MOBILE ONLY - ZERO OVERLAY ON DESKTOP */}
-              <div className="block sm:hidden absolute inset-0 bg-white/75 pointer-events-none z-10" />
+              {/* Layered black/white lighting keeps white text readable while preserving the hero photo. */}
+              <div className="block sm:hidden absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-white/10 pointer-events-none z-10" />
+              <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-black/95 via-black/45 to-white/10 pointer-events-none z-10" />
+              <div className="hidden lg:block absolute bottom-0 inset-x-0 h-48 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none z-10" />
             </div>
 
             {/* HERO TEXT & CONTENT OVERLAY WITH BLACK FONT */}
-            <div className="relative z-20 h-full max-w-2xl mx-6 sm:mx-12 px-0 lg:px-16 flex flex-col justify-center pt-16 pb-28 md:pb-24">
+            <div className="relative z-20 h-full max-w-3xl mx-6 sm:mx-12 px-0 lg:px-16 flex flex-col justify-center pt-16 pb-28 md:pb-24">
               <div className="max-w-2xl text-left">
                 {/* BADGE TAG */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15, duration: 0.5 }}
-                  className="hidden lg:inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-gray-300 text-xs sm:text-sm font-extrabold text-brand-dark mb-6 shadow-md"
+                  className="hidden lg:inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/85 border border-white/20 text-xs sm:text-sm font-extrabold text-brand-navy mb-6 shadow-md"
                 >
                   {slides[currentSlide].badge}
                 </motion.div>
@@ -242,7 +249,7 @@ export default function Home() {
                   initial={{ opacity: 0, y: 25 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.25, duration: 0.5 }}
-                  className="text-3xl lg:text-4xl font-black text-brand-dark tracking-tight leading-[1.1] mb-6 drop-shadow-sm"
+                  className="text-3xl lg:text-4xl font-black text-brand-navy tracking-tight leading-[1.1] mb-6 drop-shadow-sm"
                 >
                   {slides[currentSlide].title}
                 </motion.h1>
@@ -252,7 +259,7 @@ export default function Home() {
                   initial={{ opacity: 0, y: 25 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.35, duration: 0.5 }}
-                  className="text-sm sm:text-base lg:text-lg lg:mr-12 text-gray-900 mb-8 leading-relaxed drop-shadow-xs"
+                  className="text-sm sm:text-base lg:text-lg lg:mr-12 text-white mb-8 leading-relaxed drop-shadow-xs"
                 >
                   {slides[currentSlide].subtitle}
                 </motion.p>
@@ -283,7 +290,7 @@ export default function Home() {
         {/* MANUAL NAVIGATION CONTROLS (DESKTOP PREV / NEXT ARROWS) */}
         <button
           onClick={prevSlide}
-          className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white hover:bg-gray-100 border border-gray-300 text-brand-dark items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-lg cursor-pointer"
+          className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/85 hover:bg-brand-navy border border-white/30 text-white items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-lg cursor-pointer"
           aria-label="Previous slide"
         >
           <svg
@@ -303,7 +310,7 @@ export default function Home() {
 
         <button
           onClick={nextSlide}
-          className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white hover:bg-gray-100 border border-gray-300 text-brand-dark items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-lg cursor-pointer"
+          className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/85 hover:bg-brand-navy border border-white/30 text-white items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-lg cursor-pointer"
           aria-label="Next slide"
         >
           <svg
@@ -358,165 +365,237 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. THE HELANZA IND. ADVANTAGE */}
-      <section className="py-20 bg-gray-50 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1F2937] mb-4">
-            The Helanza Ind. Advantage
-          </h2>
-          <p className="text-[#475569] text-lg mb-12">
-            Your trusted partner for high-quality, custom apparel.
-          </p>
+      {/* 2. ADVANTAGES BENTO */}
+      <section className="py-20 bg-[#111111] border-y border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+            <div className="max-w-2xl">
+              <span className="text-xs font-black tracking-[0.22em] text-brand-navy uppercase">Built for serious brands</span>
+              <h2 className="mt-3 text-3xl md:text-5xl font-black tracking-tight text-white">
+                Manufacturing, engineered around your brand.
+              </h2>
+            </div>
+            <p className="max-w-md text-gray-300 text-base leading-relaxed">
+              Direct factory communication, controlled sampling, and export-ready production in one workflow.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
             {advantages.map((adv, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
+              <motion.article
+                key={adv.title}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100"
+                transition={{ delay: idx * 0.06 }}
+                className={`group relative min-h-[220px] overflow-hidden rounded-[28px] border border-white/10 bg-[#343C46] p-7 md:p-8 hover:border-brand-navy transition-colors ${
+                  idx === 0 ? "lg:col-span-6 lg:row-span-2" : idx === 1 ? "lg:col-span-6" : "lg:col-span-3"
+                }`}
               >
-                <div className="text-5xl mb-4">{adv.icon}</div>
-                <h3 className="text-xl font-bold text-[#1F2937] mb-3">
-                  {adv.title}
-                </h3>
-                <p className="text-[#475569]">{adv.desc}</p>
-              </motion.div>
+                <Image
+                  src={adv.image}
+                  alt=""
+                  fill
+                  sizes={idx === 0 || idx === 1 ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 100vw, 25vw"}
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/20" />
+                <div className="relative z-10 flex h-full min-h-[164px] flex-col justify-between">
+                  <div className="flex items-start justify-between">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/15 bg-black/20 text-2xl">
+                      {adv.icon}
+                    </span>
+                    <span className="text-xs font-black text-white/40">0{idx + 1}</span>
+                  </div>
+                  <div className="mt-10">
+                    <h3 className="text-xl md:text-2xl font-black text-white group-hover:text-brand-navy transition-colors">
+                      {adv.title}
+                    </h3>
+                    <p className="mt-3 text-sm md:text-base leading-relaxed text-gray-200">{adv.desc}</p>
+                  </div>
+                </div>
+              </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. FEATURED PRODUCTS (SIMPLE LINK TO /PRODUCTS) */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1F2937] mb-4">
-            Featured Products
-          </h2>
-          <p className="text-[#475569] text-lg">
-            A look at some of our most popular manufacturing items.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {featuredProductsList.map((product, idx) => (
-            <Link href={`/products/${slugifyProduct(product)}`} key={`${product.id}-${idx}`}>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="group cursor-pointer bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 overflow-hidden flex flex-col"
-              >
-                <div className="relative aspect-[4/5] bg-gray-50 flex items-center justify-center p-4 overflow-hidden" data-protected-image="true">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    draggable={false}
-                    className="object-contain p-4 group-hover:scale-105 transition-transform duration-500 select-none pointer-events-none"
-                  />
-                  <div className="absolute inset-0 z-10 bg-transparent select-none pointer-events-auto" />
-                </div>
-                <div className="p-4 text-center border-t border-gray-100 mt-auto">
-                  <h3 className="text-lg font-bold text-[#1F2937] group-hover:text-[#1E3A8A] transition-colors">
-                    {product.name}
-                  </h3>
-                  <p className="text-xs font-mono text-brand-slate mt-1">
-                    {product["item-code"]}
-                  </p>
-                </div>
-              </motion.div>
+      {/* 3. FEATURED PRODUCTS */}
+      <section className="py-20 bg-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
+            <div>
+              <span className="text-xs font-black tracking-[0.22em] text-brand-navy uppercase">Selected styles</span>
+              <h2 className="mt-3 text-3xl md:text-5xl font-black text-white">Featured products</h2>
+            </div>
+            <Link href="/products" className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white hover:border-brand-navy hover:text-brand-navy transition-colors">
+              View full catalog <span aria-hidden="true">→</span>
             </Link>
-          ))}
-        </div>
-      </section>
+          </div>
 
-      {/* 4. OUR FULL MANUFACTURING RANGE (SIMPLE LINK TO /PRODUCTS) */}
-      <section className="py-20 bg-transparent">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1F2937] mb-4">
-            Our Full Manufacturing Range
-          </h2>
-          <p className="text-[#475569] text-lg mb-12">
-            Explore all the product categories we can produce for your brand.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
-            {manufacturingRange.map((cat, idx) => (
-              <Link href={cat.href} key={idx}>
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {featuredProductsList.map((product, idx) => (
+              <Link href={`/products/${slugifyProduct(product)}`} key={`${product.id}-${idx}`} className="group">
+                <motion.article
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.05 }}
-                  className="relative h-64 md:h-80 rounded-xl overflow-hidden group shadow-lg cursor-pointer bg-gray-200"
+                  transition={{ delay: idx * 0.06 }}
+                  className="overflow-hidden rounded-[24px] border border-white/10 bg-[#343C46] transition-[border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-brand-navy"
                 >
-                  <div data-protected-image="true" className="relative w-full h-full">
+                  <div className="relative aspect-[4/5] bg-[#343C46]" data-protected-image="true">
                     <Image
-                      src={cat.image}
-                      alt={cat.name}
+                      src={product.image}
+                      alt={product.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       draggable={false}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100 select-none pointer-events-none"
+                      className="object-contain p-5 transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                   </div>
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center p-6 z-10">
-                    <h3 className="text-xl md:text-2xl font-bold text-white group-hover:-translate-y-2 transition-transform duration-300 drop-shadow-md text-center">
-                      {cat.name}
+                  <div className="border-t border-white/10 bg-[#4B5460] p-5">
+                    <h3 className="text-base font-black text-white group-hover:text-brand-navy transition-colors">
+                      {product.name}
                     </h3>
+                    <p className="mt-1 text-xs font-mono text-gray-200">{product["item-code"]}</p>
                   </div>
-                </motion.div>
+                </motion.article>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. DEDICATED CTA SECTION */}
-      <section className="w-full bg-[#1E3A8A] py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-extrabold text-white mb-6"
-          >
-            Ready to Start Manufacturing?
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-blue-100 text-lg md:text-xl mb-10"
-          >
-            Get a free quote today. We guarantee high quality, fast turnaround,
-            and direct communication.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
-            <a
-              href="#contact"
-              className="inline-block bg-white text-[#1E3A8A] font-extrabold text-lg px-10 py-4 rounded-xl shadow-lg hover:bg-gray-100 hover:scale-105 active:scale-95 transition-all"
-            >
-              Get Your Custom Quote
-            </a>
-          </motion.div>
+      {/* 4. CATEGORY MOSAIC */}
+      <section className="py-20 bg-[#111111] border-y border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex items-end justify-between gap-6">
+            <div>
+              <span className="text-xs font-black tracking-[0.22em] text-brand-navy uppercase">Explore manufacturing</span>
+              <h2 className="mt-3 text-3xl md:text-5xl font-black text-white">Built across every category</h2>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {manufacturingRange.map((cat, idx) => (
+              <Link href={cat.href} key={cat.name} className="group">
+                <motion.article
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.05 }}
+                  className="relative h-[360px] sm:h-[390px] lg:h-[420px] overflow-hidden rounded-[24px] border border-white/10 bg-[#343C46]"
+                >
+                  <Image
+                    src={cat.image}
+                    alt={cat.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/15 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between p-5 md:p-7">
+                    <h3 className="text-xl md:text-2xl font-black text-white">{cat.name}</h3>
+                    <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-navy text-white transition-transform group-hover:translate-x-1">→</span>
+                  </div>
+                </motion.article>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. FAQ */}
+      <section id="faq" className="border-y border-white/10 bg-[#111111] py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-9 grid gap-5 md:grid-cols-[.7fr_1.3fr] md:items-end">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-brand-navy">
+                Buyer information
+              </p>
+              <h2 className="mt-3 text-3xl font-black leading-none text-white sm:text-4xl">
+                Questions before production.
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm leading-6 text-gray-300 sm:text-base">
+              Clear answers for brands planning custom apparel, sampling, MOQs,
+              sizing, materials, payments, and delivery.
+            </p>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-2">
+            {aboutFaqs.slice(0, 6).map((faq, index) => {
+              const isOpen = activeHomeFaq === index;
+
+              return (
+                <article
+                  key={faq.q}
+                  className={`overflow-hidden rounded-[22px] border transition-colors ${
+                    isOpen
+                      ? "border-brand-navy bg-[#343C46]"
+                      : "border-white/10 bg-[#343C46] hover:border-white/20"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActiveHomeFaq(isOpen ? null : index)}
+                    className="flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6 sm:py-6"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="text-sm font-black leading-6 text-white sm:text-base">
+                      {faq.q}
+                    </span>
+                    <span
+                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 text-xl transition-transform ${
+                        isOpen ? "rotate-45 bg-brand-navy text-white" : "text-gray-300"
+                      }`}
+                    >
+                      +
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                      >
+                        <p className="border-t border-white/10 px-5 py-5 text-sm leading-6 text-gray-300 sm:px-6 sm:text-base">
+                          {faq.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CTA */}
+      <section className="py-16 md:py-20 bg-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-[32px] border border-brand-navy/50 bg-brand-navy px-6 py-12 md:px-12 md:py-16">
+            <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full border-[40px] border-white/10" />
+            <div className="relative max-w-3xl">
+              <span className="text-xs font-black tracking-[0.22em] text-white/80 uppercase">Start a production run</span>
+              <h2 className="mt-4 text-3xl md:text-5xl font-black leading-tight text-white">
+                Ready to turn your next collection into reality?
+              </h2>
+              <p className="mt-5 max-w-2xl text-base md:text-lg text-white/80">
+                Share your style, target quantity, and timeline. Our team will help you plan the fastest path to production.
+              </p>
+              <a href="#contact" className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-black text-black hover:bg-black hover:text-white transition-colors">
+                Get a custom quote <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* 6. CONTACT SECTION */}
-      <div className="bg-white">
+      <div className="bg-black text-white">
         <ContactSection />
       </div>
     </div>

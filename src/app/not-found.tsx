@@ -4,23 +4,23 @@ import { motion } from "framer-motion";
 
 export default function NotFound() {
   return (
-    <main className="min-h-[70vh] flex items-center justify-center bg-white px-6">
+    <main className="min-h-[70vh] flex items-center justify-center bg-black px-6 text-white">
       <div className="text-center">
         {/* Animated Icon/Number */}
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="text-9xl font-extrabold text-[#0F172A] opacity-10 mb-4"
+          className="text-9xl font-extrabold text-brand-navy/20 mb-4"
         >
           404
         </motion.div>
 
-        <h1 className="text-3xl md:text-4xl font-bold text-[#0F172A] mb-4">
+        <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
           Page Not Found
         </h1>
 
-        <p className="text-gray-600 mb-8 max-w-md mx-auto">
+        <p className="text-gray-300 mb-8 max-w-md mx-auto">
           The page you&apos;re looking for doesn&apos;t exist or has been moved. Let&apos;s get
           you back to browsing our custom apparel.
         </p>
@@ -30,7 +30,7 @@ export default function NotFound() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-[#0F172A] text-white px-8 py-3 rounded-xl font-bold transition-colors"
+              className="bg-brand-navy text-white px-8 py-3 rounded-xl font-bold hover:bg-white hover:text-black"
             >
               Back to Home
             </motion.button>

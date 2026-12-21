@@ -1,6 +1,7 @@
 "use client";
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import Image from "next/image";
 
 function ContactFormFields({
   headingLevel = "h2",
@@ -35,8 +36,7 @@ function ContactFormFields({
       return;
     }
 
-    const formId = process.env.NEXT_PUBLIC_FORMSPREE_KEY || "mdardybv";
-    const formEndpoint = `https://formspree.io/f/${formId}`;
+    const formEndpoint = `https://formspree.io/f/xoewkkbd`;
 
     try {
       const response = await fetch(formEndpoint, {
@@ -96,7 +96,7 @@ function ContactFormFields({
             <p className="font-bold text-white flex items-center gap-3">
               WhatsApp:{" "}
               <span className="font-normal text-gray-300">
-                +92-346-6818926
+                +92-3229899003
               </span>
             </p>
           </div>
@@ -106,19 +106,38 @@ function ContactFormFields({
               Our Location
             </h3>
             <p className="text-gray-300 mb-4">
-              Abdullah Street, Mohalla Fateh Garh, Sialkot, Pakistan
+              Taj Mazil, Bajwa Street, Shahab Pura, Sialkot, Pakistan
             </p>
-            <div className="w-full h-64 rounded-xl overflow-hidden border border-gray-200 shadow-sm">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3365.800718360069!2d74.51786609999999!3d32.4780216!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391eeba535d58c3f%3A0x782b156c4fc0d663!2sFasam%20Ind.!5e0!3m2!1sen!2s!4v1775851018305!5m2!1sen!2s"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen={false}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=32.49063864680973,74.52548794631943"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative block h-64 w-full overflow-hidden rounded-xl border border-white/10 bg-[#343C46] shadow-sm"
+              aria-label="Open Fasam International location in Google Maps"
+            >
+              <Image
+                src="/images/factory-hero.jpg"
+                alt="Fasam International manufacturing facility in Sialkot"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/10" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-brand-navy">
+                    Manufacturing in Sialkot
+                  </p>
+                  <p className="mt-1 text-base font-black text-white">
+                    Fasam International
+                  </p>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-navy px-4 py-2 text-xs font-black text-white transition-colors group-hover:bg-white group-hover:text-black">
+                  View Map
+                  <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+            </a>
           </div>
         </div>
 

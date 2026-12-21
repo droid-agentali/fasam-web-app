@@ -242,39 +242,44 @@ export default function ProductsClientWrapper({
       : CATEGORY_MAP[activeMainCategory];
 
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
+    let frameId = 0;
+
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY <= 80) {
-        setIsHeaderVisible(true);
-      } else if (
-        currentScrollY > lastScrollY &&
-        currentScrollY - lastScrollY > 5
-      ) {
-        setIsHeaderVisible(false);
-      } else if (
-        currentScrollY < lastScrollY &&
-        lastScrollY - currentScrollY > 5
-      ) {
-        setIsHeaderVisible(true);
-      }
-      setLastScrollY(currentScrollY);
+      window.cancelAnimationFrame(frameId);
+      frameId = window.requestAnimationFrame(() => {
+        const currentScrollY = window.scrollY;
+        const distanceMoved = currentScrollY - lastScrollY.current;
+
+        if (currentScrollY <= 80) {
+          setIsHeaderVisible(true);
+        } else if (distanceMoved > 8) {
+          setIsHeaderVisible(false);
+        } else if (distanceMoved < -8) {
+          setIsHeaderVisible(true);
+        }
+
+        lastScrollY.current = currentScrollY;
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
     <div className="w-full bg-black text-white">
       {/* --- FIXED SEARCH & HEADER SECTION --- */}
       <div
-        className={`sticky top-[80px] z-30 mb-6 rounded-b-[28px] border-b border-white/10 bg-[#111111]/95 px-0 pb-5 pt-4 backdrop-blur-xl w-full transition-all duration-300 ease-in-out ${
+        className={`sticky top-[72px] md:top-[80px] z-30 mb-6 rounded-b-[28px] border-b border-white/10 bg-[#111111]/95 px-0 pb-5 pt-4 backdrop-blur-xl w-full transition-all duration-300 ease-in-out ${
           isHeaderVisible
-            ? "md:translate-y-0 md:opacity-100"
-            : "md:-translate-y-full md:opacity-0 md:pointer-events-none"
+            ? "translate-y-0 opacity-100"
+            : "-translate-y-full opacity-0 pointer-events-none"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">

@@ -51,7 +51,7 @@ export default function NotFound() {
           <p className="text-sm text-gray-400">
             Need immediate help?{" "}
             <a
-              href="https://wa.me/923466818926"
+              href="https://wa.me/923229899003"
               className="text-brand-navy font-bold underline"
             >
               WhatsApp Us

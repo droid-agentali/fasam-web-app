@@ -99,26 +99,38 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
                   <span className="h-2 w-2 rounded-full bg-brand-navy" />
                   Sialkot, Pakistan
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#f90]/40 bg-[#f90]/10 px-4 py-2 text-[11px] font-black uppercase tracking-[0.14em] text-[#ffb84d]">
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[#f90] text-[10px] text-black">
-                    A
+                <Link
+                  href="https://fasaminternational.m.trustpass.alibaba.com/?wx_navbar_transparent=true&wx_screen_direc=portrait&_aplus_page_enable=true&tracelog=sellerapp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#f90]/40 bg-[#f90]/10 px-4 py-2 text-[11px] font-black uppercase tracking-[0.14em] text-[#ffb84d] transition-colors hover:border-[#f90] hover:bg-[#f90]/20"
+                  aria-label="Visit Fasam International on Alibaba"
+                >
+                  <span className="relative h-5 w-5 shrink-0 overflow-hidden rounded-[6px]">
+                    <Image
+                      src="/images/alibaba-official-icon.png"
+                      alt=""
+                      fill
+                      sizes="20px"
+                      className="object-cover"
+                    />
                   </span>
                   Alibaba Basic Plus Account
-                </span>
+                </Link>
                 <span className="text-xs font-bold uppercase tracking-[0.16em] text-gray-400">
                   Factory profile · {updatedLabel}
                 </span>
               </div>
 
               <h1 className="max-w-3xl text-[clamp(2.55rem,5.4vw,4.85rem)] font-black leading-[0.9] tracking-[-0.055em] text-white">
-                Apparel
-                <span className="block text-brand-navy">made with intent.</span>
+                Your vision.
+                <span className="block text-brand-navy">Precisely made.</span>
               </h1>
 
               <p className="mt-6 max-w-xl text-sm leading-6 text-gray-300 sm:text-base sm:leading-7">
-                Fasam International is an OEM/ODM apparel factory partnering with
-                sportswear labels, teams, gyms, and private brands around the world.
-                Your design remains the focus—from first pattern to final export.
+                Fasam International brings labels, teams, and growing brands closer to
+                their ideal garment—from the first approved pattern to the final export.
+                Our approach stays personal, practical, and built around your requirements.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -191,20 +203,19 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
               Built in Sialkot
             </p>
             <p className="mt-5 hidden max-w-[190px] text-sm leading-6 text-gray-400 md:block">
-              Complete development and export support for custom apparel brands.
+              Development, production, and export support shaped for your next collection.
             </p>
           </div>
           <p className="max-w-4xl text-2xl font-bold leading-snug text-white sm:text-3xl md:text-3xl">
-            From a physical reference or a complete production pack, we build
-            accurate samples, maintain clear approvals, and move qualified orders
-            into repeatable bulk production.
+            Whether you arrive with a physical sample or a complete production pack,
+            we turn the brief into a clear approval process and a repeatable production plan.
           </p>
         </div>
       </section>
 
       {/* Metrics strip */}
       <section className="border-b border-white/10 bg-[#111111]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[
             ["30", "pieces per style"],
             ["7–10", "sample days"],
@@ -213,11 +224,14 @@ export default function AboutContent({ lastUpdated }: { lastUpdated: string }) {
           ].map(([value, label], index) => (
             <div
               key={label}
-              className={`py-7 sm:py-9 ${
-                index % 2 === 0 ? "border-r border-white/10" : ""
-              } ${index < 2 ? "border-b border-white/10 lg:border-b-0" : ""} ${
-                index > 0 ? "lg:border-l lg:border-white/10" : ""
-              } ${index % 2 === 1 ? "pl-5 sm:pl-8" : "pr-5 sm:pr-8"}`}
+              className={[
+                "min-h-36 flex flex-col justify-center px-5 py-8 sm:min-h-44 sm:px-8 sm:py-10",
+                index % 2 === 0 ? "border-r border-white/10" : "",
+                index < 2 ? "border-b border-white/10" : "",
+                index > 1 ? "sm:border-b-0" : "",
+                "lg:border-b-0",
+                index > 0 ? "lg:border-l lg:border-white/10" : "",
+              ].join(" ")}
             >
               <p className="text-3xl font-black text-white sm:text-4xl">{value}</p>
               <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-gray-400">

@@ -117,7 +117,7 @@ export default function RootLayout({
                 "Fasam International is a direct sportswear and OEM/ODM custom apparel manufacturer based in Sialkot, Pakistan. We produce tracksuits, jackets, uniforms, activewear, and women's wear for global brands.",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Abdullah Street, Mohalla Fateh Garh",
+                streetAddress: "Taj Mazil, Bajwa Street, Shahab Pura",
                 addressLocality: "Sialkot",
                 addressRegion: "Punjab",
                 postalCode: "51350",
@@ -125,20 +125,21 @@ export default function RootLayout({
               },
               geo: {
                 "@type": "GeoCoordinates",
-                latitude: 32.478175,
-                longitude: 74.517919,
+                latitude: 32.49063864680973,
+                longitude: 74.52548794631943,
               },
               contactPoint: {
                 "@type": "ContactPoint",
                 email: "info@fasaminternational.com",
-                telephone: "+92 346 6818926",
+                telephone: "+923229899003",
                 contactType: "sales",
                 availableLanguage: "English",
               },
               sameAs: [
-                "https://www.facebook.com/profile.php?id=61582720753301",
+                "https://www.facebook.com/share/1KWkdD296Q/?mibextid=wwXIfr",
+                "https://www.instagram.com/fasam_international_01?bqrl=ZWVuanE4emVvejQ0&utm_source=qr",
+                "https://fasaminternational.m.trustpass.alibaba.com/?wx_navbar_transparent=true&wx_screen_direc=portrait&_aplus_page_enable=true&tracelog=sellerapp",
                 "https://x.com/FasamInd",
-                "https://web.facebook.com/it5hassan",
               ],
               knowsAbout: [
                 "Custom Apparel Manufacturing",

@@ -8,10 +8,6 @@ import productsData from "@/data/products.json";
 import { slugifyProduct, type Product } from "@/lib/product-catalog";
 import Image from "next/image";
 
-// Module-level cache: keeps featured products identical while navigating between pages during a session,
-// but generates a fresh random set whenever the user refreshes/reloads the page.
-let sessionFeaturedProducts: Product[] | null = null;
-
 export default function Home() {
   // --- HERO SLIDER STATE ---
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -20,10 +16,10 @@ export default function Home() {
   const slides = [
     {
       badge: "⚽ High Performance • Pro Sublimation & Teamwear",
-      title: "Custom Sportswear & Team Uniform Manufacturer",
+      title: "Teamwear Built for Performance",
       subtitle:
-        "Pro-grade OEM sportswear factory manufacturing sublimated jerseys, team kits, and athletic wear for soccer, basketball, baseball, and fitness brands.",
-      button: "Inquire Team Kits",
+        "From club colors to match-day details, we manufacture coordinated jerseys and athletic kits for teams, leagues, and sports brands.",
+      button: "Explore Teamwear",
       link: "/products?category=Uniforms",
       secondaryButton: "Get Fast Quote",
       secondaryLink: "#contact",
@@ -32,10 +28,10 @@ export default function Home() {
     },
     {
       badge: "✨ Genuine Factory Direct • Sialkot, Pakistan",
-      title: "Custom Apparel & Tracksuit Manufacturer",
+      title: "Apparel Made Around Your Label",
       subtitle:
-        "Leading OEM & ODM cut & sew factory in Pakistan. Custom tracksuits, fleece hoodies, sweatsuits, and private label apparel crafted for global brands.",
-      button: "Start Custom Order",
+        "Work directly with our Sialkot production team on tracksuits, fleece, sweatsuits, and private-label pieces shaped around your brand.",
+      button: "Plan a Custom Order",
       link: "#contact",
       secondaryButton: "Explore Tracksuits",
       secondaryLink: "/products?category=Tracksuits",
@@ -44,9 +40,9 @@ export default function Home() {
     },
     {
       badge: "❄️ Premium Outerwear • Cut & Sew Specialists",
-      title: "Custom Winter Wear & Jacket Manufacturer",
+      title: "Outerwear Designed to Stand Apart",
       subtitle:
-        "Custom puffer jackets, varsity jackets, bomber jackets, and winter outerwear engineered with high-density warmth, custom embroidery, and premium trims.",
+        "Build distinctive puffer, varsity, and bomber jackets with considered warmth, precise construction, custom embroidery, and finish options.",
       button: "View Jacket Options",
       link: "/products?category=Jackets",
       secondaryButton: "Request Quote",
@@ -126,40 +122,35 @@ export default function Home() {
     );
   };
 
-  // --- FEATURED PRODUCTS (STAYS SAME ON PAGE NAVIGATION, REFRESHES ON PAGE RELOAD) ---
-  const [featuredProductsList] = useState<Product[]>(() => {
-    if (!sessionFeaturedProducts) {
-      const allProducts = productsData as Product[];
-      const shuffled = [...allProducts].sort(() => 0.5 - Math.random());
-      sessionFeaturedProducts = shuffled.slice(0, 4);
-    }
-    return sessionFeaturedProducts;
-  });
+  // A stable server/client value prevents hydration mismatches.
+  const [featuredProductsList] = useState<Product[]>(() =>
+    (productsData as Product[]).slice(0, 4)
+  );
 
   // --- CONTENT ARRAYS ---
   const advantages = [
     {
       icon: "🏭",
-      title: "Direct OEM/ODM Factory",
-      desc: "Genuine Sialkot apparel factory with complete cut & sew, sublimation, and tech-pack execution — no middlemen markup.",
+      title: "Your Factory Connection",
+      desc: "Work directly with a Sialkot cut-and-sew team for patterns, fabrics, sublimation, and production—without unnecessary layers.",
       image: "/images/factory-hero.jpg",
     },
     {
       icon: "📦",
-      title: "Low MOQ & Fast Samples",
-      desc: "Low minimum order quantities starting from small batches to scale with emerging brands, teams, and private labels.",
+      title: "Small Starts, Clear Progress",
+      desc: "Practical MOQs and focused sampling help emerging labels test, refine, and grow collections at a comfortable pace.",
       image: "/images/cutting.png",
     },
     {
       icon: "✅",
-      title: "Export-Grade Quality",
-      desc: "Strict multi-stage quality control checking fabric GSM, stitching strength, color accuracy, and fit before dispatch.",
+      title: "Details Checked at Every Step",
+      desc: "Fabric, GSM, stitching, color, sizing, and finishing are reviewed through controlled stages before export.",
       image: "/images/quality.png",
     },
     {
       icon: "🌎",
-      title: "Worldwide Fast Shipping",
-      desc: "Fast production turnaround with reliable door-to-door global shipping, customs support, and export documentation.",
+      title: "Ready for Global Delivery",
+      desc: "Efficient production planning, export documentation, and coordinated shipping support keep worldwide orders moving.",
       image: "/images/shipping.png",
     },
   ];
@@ -175,7 +166,7 @@ export default function Home() {
   return (
     <div className="w-full bg-black text-white">
       {/* 1. HERO SLIDER */}
-      <section className="relative w-full min-h-[78vh] lg:min-h-[720px] lg:h-[82vh] overflow-hidden bg-black">
+      <section className="relative w-full min-h-[88svh] sm:min-h-[68vh] lg:min-h-[620px] lg:h-[72vh] overflow-hidden bg-black">
         {/* SLIDE BACKGROUND & CONTENT */}
         <AnimatePresence mode="wait">
           <motion.div
@@ -364,12 +355,21 @@ export default function Home() {
       {/* Alibaba account verification */}
       <section className="border-b border-white/10 bg-black">
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center gap-3 rounded-2xl border border-[#f90]/30 bg-[#f90]/10 px-4 py-4 text-center sm:justify-start">
-            <span
-              aria-hidden="true"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f90] text-lg font-black text-black"
-            >
-              A
+          <a
+            href="https://fasaminternational.m.trustpass.alibaba.com/?wx_navbar_transparent=true&wx_screen_direc=portrait&_aplus_page_enable=true&tracelog=sellerapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-3 rounded-2xl border border-[#f90]/30 bg-[#f90]/10 px-4 py-4 text-center transition-colors hover:border-[#f90] hover:bg-[#f90]/20 sm:justify-start"
+            aria-label="Visit Fasam International on Alibaba"
+          >
+            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl">
+              <Image
+                src="/images/alibaba-official-icon.png"
+                alt="Alibaba"
+                fill
+                sizes="40px"
+                className="object-cover"
+              />
             </span>
             <div>
               <p className="text-xs font-black uppercase tracking-[0.18em] text-[#ffb84d]">
@@ -378,9 +378,9 @@ export default function Home() {
               <p className="mt-1 text-sm font-bold text-white sm:text-base">
                 Fasam International has an Alibaba Basic Plus account
               </p>
-            </div>
+              </div>
+            </a>
           </div>
-        </div>
       </section>
 
       {/* 2. ADVANTAGES BENTO */}
@@ -388,13 +388,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
             <div className="max-w-2xl">
-              <span className="text-xs font-black tracking-[0.22em] text-brand-navy uppercase">Built for serious brands</span>
+              <span className="text-xs font-black tracking-[0.22em] text-brand-navy uppercase">Made for brand builders</span>
               <h2 className="mt-3 text-3xl md:text-5xl font-black tracking-tight text-white">
-                Manufacturing, engineered around your brand.
+                A production partner that understands your vision.
               </h2>
             </div>
             <p className="max-w-md text-gray-300 text-base leading-relaxed">
-              Direct factory communication, controlled sampling, and export-ready production in one workflow.
+              From the first technical detail to the final packed carton, we keep communication direct and decisions clear.
             </p>
           </div>
 
@@ -443,8 +443,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
             <div>
-              <span className="text-xs font-black tracking-[0.22em] text-brand-navy uppercase">Selected styles</span>
-              <h2 className="mt-3 text-3xl md:text-5xl font-black text-white">Featured products</h2>
+              <span className="text-xs font-black tracking-[0.22em] text-brand-navy uppercase">Explore our craft</span>
+              <h2 className="mt-3 text-3xl md:text-5xl font-black text-white">Popular starting points</h2>
             </div>
             <Link href="/products" className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white hover:border-brand-navy hover:text-brand-navy transition-colors">
               View full catalog <span aria-hidden="true">→</span>
@@ -597,12 +597,12 @@ export default function Home() {
           <div className="relative overflow-hidden rounded-[32px] border border-brand-navy/50 bg-brand-navy px-6 py-12 md:px-12 md:py-16">
             <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full border-[40px] border-white/10" />
             <div className="relative max-w-3xl">
-              <span className="text-xs font-black tracking-[0.22em] text-white/80 uppercase">Start a production run</span>
+              <span className="text-xs font-black tracking-[0.22em] text-white/80 uppercase">Create your first run</span>
               <h2 className="mt-4 text-3xl md:text-5xl font-black leading-tight text-white">
-                Ready to turn your next collection into reality?
+                Have an idea worth wearing?
               </h2>
               <p className="mt-5 max-w-2xl text-base md:text-lg text-white/80">
-                Share your style, target quantity, and timeline. Our team will help you plan the fastest path to production.
+                Share the style, quantity, and timeline you are considering. We will map out a practical route from concept to shipment.
               </p>
               <a href="#contact" className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-black text-black hover:bg-black hover:text-white transition-colors">
                 Get a custom quote <span aria-hidden="true">→</span>

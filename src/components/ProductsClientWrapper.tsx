@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo, useRef, useEffect, startTransition } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -137,13 +137,17 @@ export default function ProductsClientWrapper({
 
     if (catParam || subParam || itemParam || searchParam) {
       const resolved = resolveCategoryFromUrl(catParam, subParam);
-      setActiveMainCategory(resolved.mainCategory);
-      setActiveSubCategory(resolved.subCategory);
-      setSearchQuery(itemParam || searchParam || resolved.search);
+      startTransition(() => {
+        setActiveMainCategory(resolved.mainCategory);
+        setActiveSubCategory(resolved.subCategory);
+        setSearchQuery(itemParam || searchParam || resolved.search);
+      });
     } else if (searchParams.toString() === "") {
-      setActiveMainCategory("All Products");
-      setActiveSubCategory("All");
-      setSearchQuery("");
+      startTransition(() => {
+        setActiveMainCategory("All Products");
+        setActiveSubCategory("All");
+        setSearchQuery("");
+      });
     }
   }, [searchParams]);
 

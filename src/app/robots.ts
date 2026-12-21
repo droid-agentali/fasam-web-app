@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/private/",
     },
-    sitemap: "https://www.helanza.com/sitemap.xml",
+    sitemap: "https://fasam-international.vercel.app/sitemap.xml",
   };
 }

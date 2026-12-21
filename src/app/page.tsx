@@ -127,18 +127,14 @@ export default function Home() {
   };
 
   // --- FEATURED PRODUCTS (STAYS SAME ON PAGE NAVIGATION, REFRESHES ON PAGE RELOAD) ---
-  const [featuredProductsList, setFeaturedProductsList] = useState<Product[]>(() =>
-    sessionFeaturedProducts ?? (productsData as Product[]).slice(0, 4)
-  );
-
-  useEffect(() => {
+  const [featuredProductsList] = useState<Product[]>(() => {
     if (!sessionFeaturedProducts) {
       const allProducts = productsData as Product[];
       const shuffled = [...allProducts].sort(() => 0.5 - Math.random());
       sessionFeaturedProducts = shuffled.slice(0, 4);
     }
-    setFeaturedProductsList(sessionFeaturedProducts);
-  }, []);
+    return sessionFeaturedProducts;
+  });
 
   // --- CONTENT ARRAYS ---
   const advantages = [

@@ -259,7 +259,7 @@ export default async function BlogPostPage({
                   </div>
                 </div>
                 <p className="text-gray-300 text-sm leading-relaxed italic">
-                  &ldquo;Their tech pack assistance and fast 7-day sampling turned our initial mockups into production-ready team uniforms in record time. We couldn't be happier with the bulk quality and export delivery.&rdquo;
+                  &ldquo;Their tech pack assistance and fast 7-day sampling turned our initial mockups into production-ready team uniforms in record time. We couldn&apos;t be happier with the bulk quality and export delivery.&rdquo;
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-white/10 flex items-center text-brand-navy text-xs gap-1 font-bold">

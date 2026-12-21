@@ -136,9 +136,6 @@ export default function RootLayout({
                 availableLanguage: "English",
               },
               sameAs: [
-                "https://www.linkedin.com/company/helanza-industry",
-                "https://www.instagram.com/helanza_ind",
-                "https://www.instagram.com/helanza_sports",
                 "https://www.facebook.com/profile.php?id=61582720753301",
                 "https://x.com/FasamInd",
                 "https://web.facebook.com/it5hassan",

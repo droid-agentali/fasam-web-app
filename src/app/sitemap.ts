@@ -5,7 +5,7 @@ import { slugifyProduct, type Product } from "@/lib/product-catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Use your real domain here
-  const baseUrl = "https://www.helanza.com";
+  const baseUrl = "https://fasam-international.vercel.app";
 
   // Bump this when page content actually changes — a dynamic new Date()
   // here regenerates on every build/request and makes lastmod meaningless
